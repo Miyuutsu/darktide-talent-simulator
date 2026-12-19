@@ -19,6 +19,34 @@ const DRAFTS_KEY = "modular_talent_sim_drafts_v1";
 const HAVOC_STORAGE_KEY = "modular_talent_sim_havoc_v1";
 let havocData = null;
 let currentHavocRank = localStorage.getItem(HAVOC_STORAGE_KEY) || "";
+let curiosData = null;
+let curios = [
+  { b: 0, p: [0, 0, 0] },
+  { b: 0, p: [0, 0, 0] },
+  { b: 0, p: [0, 0, 0] },
+];
+
+function makeEmptyCurios() {
+  const n = curiosData?.slots || 3;
+  const p = curiosData?.perksPerSlot || 3;
+  return Array.from({ length: n }, () => ({ b: 0, p: Array(p).fill(0) }));
+}
+
+function cloneCurios(src = curios) {
+  const out = makeEmptyCurios();
+  if (!Array.isArray(src)) return out;
+  out.forEach((slot, i) => {
+    const s = src[i];
+    if (!s) return;
+    slot.b = Number(s.b || 0);
+    for (let j = 0; j < slot.p.length; j++) slot.p[j] = Number(s.p?.[j] || 0);
+  });
+  return out;
+}
+
+function hasAnyCurios(src = curios) {
+  return Array.isArray(src) && src.some(c => (c?.b || 0) > 0 || (c?.p || []).some(v => v > 0));
+}
 
 function getDraftKey() {
   if (!config.nodes.length) return null;
@@ -38,9 +66,14 @@ function saveCurrentDraft() {
     if (r > 0 && !nodeMap.get(id)?.autoActive) compact[id] = r;
   }
   const hasGear = Object.keys(loadout).length > 0;
+  const hasCur = hasAnyCurios();
   const drafts = getAllDrafts();
-  if (Object.keys(compact).length > 0 || hasGear) {
-    drafts[key] = { ranks: compact, loadout: { ...loadout } };
+  if (Object.keys(compact).length > 0 || hasGear || hasCur) {
+    drafts[key] = {
+      ranks: compact,
+      loadout: { ...loadout },
+      ...(hasCur ? { curios: cloneCurios() } : {}),
+    };
   } else {
     delete drafts[key];
   }
@@ -64,7 +97,9 @@ function restoreDraftForCurrent() {
     const v = Number((saved.loadout || {})[slot.id] || 0);
     if (v > 0 && v <= (slot.options?.length || 0)) loadout[slot.id] = v;
   }
+  curios = saved.curios ? cloneCurios(saved.curios) : makeEmptyCurios();
   renderLoadoutBar();
+  renderCuriosPanel();
   render();
   return true;
 }
@@ -155,6 +190,21 @@ async function loadHavocData() {
   }
 }
 
+async function loadCuriosData() {
+  try {
+    const res = await fetch(`${PRESETS_DIR}/curios.json`, { cache: "no-store" });
+    if (!res.ok) return;
+    const parsed = await res.json();
+    if (!Array.isArray(parsed?.blessings)) return;
+    curiosData = parsed;
+    curios = cloneCurios(curios);
+    renderCuriosPanel();
+    renderStatsTable();
+  } catch {
+    curiosData = null;
+  }
+}
+
 async function loadPresetById(presetId, silent = false, restoreDraft = true) {
   saveCurrentDraft();
   if (!presetId) {
@@ -226,9 +276,20 @@ function encodeBuildCode(state = ranks, presetId = currentPresetId, gear = loado
   const gearStr = gearVals.some(v => v > 0)
     ? "~" + gearVals.map(v => v.toString(36)).join(".")
     : "";
+  const curioStr = encodeCuriosPayload();
   const prefix = presetId || "custom";
-  const body = payload + gearStr;
+  const body = payload + gearStr + curioStr;
   return body ? `${prefix}:${body}` : prefix;
+}
+
+function encodeCuriosPayload(cList = curios) {
+  if (!curiosData || !Array.isArray(cList)) return "";
+  const parts = cList.map(c => {
+    const vals = [c?.b || 0, ...(c?.p || [0, 0, 0]).slice(0, 3)];
+    return vals.some(v => v > 0) ? vals.map(v => v.toString(36)).join("") : "";
+  });
+  while (parts.length > 0 && parts[parts.length - 1] === "") parts.pop();
+  return parts.length ? "!" + parts.join(".") : "";
 }
 
 function decodeBitPayload(payload) {
@@ -272,6 +333,22 @@ function decodeGearPayload(gearPayload) {
   return out;
 }
 
+function decodeCuriosPayload(curioPayload) {
+  const out = makeEmptyCurios();
+  if (!curioPayload || !curiosData) return out;
+  const maxB = curiosData.blessings?.length || 0;
+  const maxP = curiosData.perks?.length || 0;
+  curioPayload.split(".").slice(0, out.length).forEach((seg, i) => {
+    if (!seg) return;
+    const b = parseInt(seg[0] || "0", 36);
+    if (!Number.isNaN(b) && b > 0 && b <= maxB) out[i].b = b;
+    for (let j = 0; j < out[i].p.length; j++) {
+      const p = parseInt(seg[j + 1] || "0", 36);
+      if (!Number.isNaN(p) && p > 0 && p <= maxP) out[i].p[j] = p;
+    }
+  });
+  return out;
+}
 
 async function applyBuildCode(rawInput, toastLabel = "Build loaded from code.") {
   let str = String(rawInput || "").trim();
@@ -282,9 +359,12 @@ async function applyBuildCode(rawInput, toastLabel = "Build loaded from code.") 
   const sep = str.indexOf(":");
   const prefix = sep >= 0 ? str.slice(0, sep) : str;
   const rest = sep >= 0 ? str.slice(sep + 1) : "";
-  const tilde = rest.indexOf("~");
-  const talentPayload = tilde >= 0 ? rest.slice(0, tilde) : rest;
-  const gearPayload = tilde >= 0 ? rest.slice(tilde + 1) : "";
+  const bang = rest.indexOf("!");
+  const beforeCurio = bang >= 0 ? rest.slice(0, bang) : rest;
+  const curioPayload = bang >= 0 ? rest.slice(bang + 1) : "";
+  const tilde = beforeCurio.indexOf("~");
+  const talentPayload = tilde >= 0 ? beforeCurio.slice(0, tilde) : beforeCurio;
+  const gearPayload = tilde >= 0 ? beforeCurio.slice(tilde + 1) : "";
 
   if (prefix && prefix !== "custom" && prefix !== currentPresetId) {
     const ok = await loadPresetById(prefix, true, false);
@@ -302,7 +382,12 @@ async function applyBuildCode(rawInput, toastLabel = "Build loaded from code.") 
   }
 
   try {
-    loadBuildState(decodeBitPayload(talentPayload), toastLabel, decodeGearPayload(gearPayload));
+    loadBuildState(
+      decodeBitPayload(talentPayload),
+      toastLabel,
+      decodeGearPayload(gearPayload),
+      decodeCuriosPayload(curioPayload)
+    );
     return true;
   } catch {
     showToast("Invalid build code.");
@@ -372,6 +457,7 @@ function initConfig(newCfg, keepRanks = false) {
   rebuildIndexes();
   if (!keepRanks) ranks = {};
   if (!keepRanks) loadout = {};
+  if (!keepRanks) curios = makeEmptyCurios();
   for (const id of Object.keys(ranks)) if (!nodeMap.has(id)) delete ranks[id];
   applyAutoActiveRoots();
 
@@ -389,6 +475,7 @@ function initConfig(newCfg, keepRanks = false) {
 
   syncTreeEditorFields();
   renderLoadoutBar();
+  renderCuriosPanel();
   render();
   renderSavedBuilds();
 }
@@ -902,17 +989,123 @@ window.focusNode = (id) => {
   renderInspector(id);
 };
 
+function updateCuriosSummaryTag() {
+  const tag = document.getElementById("curios-summary-tag");
+  if (!tag || !curiosData) return;
+  const labels = curios
+    .map(c => (c.b > 0 ? curiosData.blessings[c.b - 1]?.label : null))
+    .filter(Boolean);
+  if (labels.length) {
+    tag.textContent = labels.join(" • ");
+  } else if (hasAnyCurios()) {
+    tag.textContent = "Perks only";
+  } else {
+    tag.textContent = "None";
+  }
+}
+
+function renderCuriosPanel() {
+  const panel = document.getElementById("curios-panel");
+  const body = document.getElementById("curios-body");
+  if (!panel || !body) return;
+
+  const canUse = !!(curiosData && config.nodes.length && config.disableCurios !== true);
+  panel.classList.toggle("hidden", !canUse);
+  if (!canUse) {
+    body.innerHTML = "";
+    return;
+  }
+
+  const bOpts = (curiosData.blessings || []).map((item, i) =>
+    `<option value="${i + 1}">${escapeHtml(item.label)}</option>`
+  ).join("");
+  const pOpts = (curiosData.perks || []).map((item, i) =>
+    `<option value="${i + 1}">${escapeHtml(item.label)}</option>`
+  ).join("");
+
+  body.innerHTML = curios.map((c, idx) => `
+    <div class="curio-card" data-cidx="${idx}">
+      <div class="curio-card-title">Curio ${idx + 1}</div>
+      <select class="curio-main" data-cidx="${idx}" data-role="b">
+        <option value="0">-- Main Stat --</option>
+        ${bOpts}
+      </select>
+      ${c.p.map((_, pidx) => `
+        <select data-cidx="${idx}" data-role="p" data-pidx="${pidx}">
+          <option value="0">-- Perk ${pidx + 1} --</option>
+          ${pOpts}
+        </select>
+      `).join("")}
+    </div>
+  `).join("") + `<div class="curios-footer"><button type="button" id="btn-clear-curios">Clear Curios</button></div>`;
+
+  body.querySelectorAll("select").forEach(sel => {
+    const cidx = Number(sel.dataset.cidx);
+    if (sel.dataset.role === "b") sel.value = String(curios[cidx]?.b || 0);
+    else sel.value = String(curios[cidx]?.p?.[Number(sel.dataset.pidx)] || 0);
+
+    sel.addEventListener("change", e => {
+      const val = parseInt(e.target.value, 10) || 0;
+      if (e.target.dataset.role === "b") curios[cidx].b = val;
+      else curios[cidx].p[Number(e.target.dataset.pidx)] = val;
+      updateCuriosSummaryTag();
+      saveCurrentDraft();
+      syncUrlHashQuiet();
+      renderStatsTable();
+    });
+  });
+
+  document.getElementById("btn-clear-curios")?.addEventListener("click", () => {
+    curios = makeEmptyCurios();
+    renderCuriosPanel();
+    saveCurrentDraft();
+    syncUrlHashQuiet();
+    renderStatsTable();
+  });
+
+  updateCuriosSummaryTag();
+}
+
+function computeCurioStats() {
+  const out = { hasAny: false, flat: {}, pct: {}, mult: {} };
+  if (!curiosData || config.disableCurios === true) return out;
+
+  const applyItem = (item) => {
+    if (!item?.stat) return;
+    out.hasAny = true;
+    if (item.pct != null) {
+      out.pct[item.stat] = (out.pct[item.stat] || 0) + Number(item.pct);
+    } else if (item.stack === "mult") {
+      out.mult[item.stat] = (out.mult[item.stat] ?? 1) * (1 - Number(item.flat) / 100);
+    } else if (item.flat != null) {
+      out.flat[item.stat] = (out.flat[item.stat] || 0) + Number(item.flat);
+    }
+  };
+
+  for (const c of curios) {
+    if (c.b > 0) applyItem(curiosData.blessings[c.b - 1]);
+    for (const pidx of (c.p || [])) {
+      if (pidx > 0) applyItem(curiosData.perks[pidx - 1]);
+    }
+  }
+  return out;
+}
+
 function renderStatsTable() {
   const tbody = document.getElementById("stats-tbody");
   const havocControl = document.getElementById("havoc-control");
   const havocSummary = document.getElementById("havoc-summary");
   const havocTh = document.getElementById("stats-th-havoc");
+  const curiosTh = document.getElementById("stats-th-curios");
 
   const canUseHavoc = !!(havocData && config.nodes.length && config.disableHavoc !== true);
   if (havocControl) havocControl.classList.toggle("hidden", !canUseHavoc);
 
   const activeHavoc = (canUseHavoc && currentHavocRank) ? havocData.ranks[currentHavocRank] : null;
   if (havocTh) havocTh.classList.toggle("hidden", !activeHavoc);
+
+  const curioStats = computeCurioStats();
+  if (curiosTh) curiosTh.classList.toggle("hidden", !curioStats.hasAny);
 
   if (havocSummary) {
     if (activeHavoc) {
@@ -940,8 +1133,11 @@ function renderStatsTable() {
       bonus[k] = (bonus[k] || 0) + num * r;
     }
   }
+  for (const k of [...Object.keys(curioStats.flat), ...Object.keys(curioStats.pct), ...Object.keys(curioStats.mult)]) {
+    keys.add(k);
+  }
 
-  const colSpan = activeHavoc ? 5 : 4;
+  const colSpan = 4 + (curioStats.hasAny ? 1 : 0) + (activeHavoc ? 1 : 0);
   if (!keys.size) {
     tbody.innerHTML = `<tr><td colspan="${colSpan}" style="color:var(--muted);">No stats defined for this tree.</td></tr>`;
     return;
@@ -967,15 +1163,39 @@ function renderStatsTable() {
       havocCls = havocDelta > 0 ? "bonus-pos" : (havocDelta < 0 ? "bonus-neg" : "");
     }
 
-    const total = +(base + add + havocDelta).toFixed(2);
+    let curioDelta = 0;
+    let curioLabel = "—";
+    let curioTitle = "";
+    let curioCls = "";
+    if (curioStats.pct[k]) {
+      const pctVal = curioStats.pct[k];
+      const pool = (k === "Toughness") ? Math.max(0, base + add + havocDelta) : base;
+      curioDelta = +(pool * (pctVal / 100)).toFixed(2);
+      curioLabel = `${curioDelta > 0 ? "+" : ""}${curioDelta}`;
+      curioTitle = ` title="${pctVal > 0 ? "+" : ""}${pctVal}% from curios"`;
+      curioCls = curioDelta > 0 ? "bonus-pos" : (curioDelta < 0 ? "bonus-neg" : "");
+    } else if (curioStats.mult[k] != null) {
+      curioDelta = +((1 - curioStats.mult[k]) * 100).toFixed(1);
+      curioLabel = `+${curioDelta}`;
+      curioTitle = ` title="Stacks multiplicatively"`;
+      curioCls = "bonus-pos";
+    } else if (curioStats.flat[k]) {
+      curioDelta = +curioStats.flat[k].toFixed(2);
+      curioLabel = `${curioDelta > 0 ? "+" : ""}${curioDelta}`;
+      curioCls = curioDelta > 0 ? "bonus-pos" : (curioDelta < 0 ? "bonus-neg" : "");
+    }
+
+    const total = +(base + add + curioDelta + havocDelta).toFixed(2);
     const cls = add > 0 ? "bonus-pos" : (add < 0 ? "bonus-neg" : "");
     const addStr = add === 0 ? "—" : `${add > 0 ? "+" : ""}${+add.toFixed(2)}`;
+    const curioTd = curioStats.hasAny ? `<td class="num ${curioCls}"${curioTitle}>${curioLabel}</td>` : "";
     const havocTd = activeHavoc ? `<td class="num ${havocCls}">${havocLabel}</td>` : "";
 
     return `<tr>
       <td>${escapeHtml(k)}</td>
       <td class="num">${base}</td>
       <td class="num ${cls}">${addStr}</td>
+      ${curioTd}
       ${havocTd}
       <td class="num"><strong>${total}</strong></td>
     </tr>`;
@@ -1177,7 +1397,7 @@ function serializeCleanConfig() {
   };
 }
 
-function loadBuildState(sel, msg, gearSel = {}) {
+function loadBuildState(sel, msg, gearSel = {}, curioSel = null) {
   ranks = {};
   applyAutoActiveRoots();
   for (const [id, r] of Object.entries(sel || {})) {
@@ -1189,7 +1409,9 @@ function loadBuildState(sel, msg, gearSel = {}) {
     const v = Number((gearSel || {})[slot.id] || 0);
     if (v > 0 && v <= (slot.options?.length || 0)) loadout[slot.id] = v;
   }
+  curios = curioSel ? cloneCurios(curioSel) : makeEmptyCurios();
   renderLoadoutBar();
+  renderCuriosPanel();
   saveCurrentDraft();
   syncUrlHashQuiet();
   render();
@@ -1375,8 +1597,10 @@ document.getElementById("btn-save-build").addEventListener("click", () => {
 document.getElementById("btn-reset").addEventListener("click", () => {
   ranks = {};
   loadout = {};
+  curios = makeEmptyCurios();
   applyAutoActiveRoots();
   renderLoadoutBar();
+  renderCuriosPanel();
   saveCurrentDraft();
   syncUrlHashQuiet();
   render();
@@ -1535,7 +1759,7 @@ window.addEventListener("hashchange", () => {
  * ============================================================================ */
 (async function boot() {
   initConfig(EMPTY_CONFIG, false);
-  await Promise.all([loadPresetManifest(), loadHavocData()]);
+  await Promise.all([loadPresetManifest(), loadHavocData(), loadCuriosData()]);
   if (location.hash.length > 1) {
     await applyBuildCode(location.hash, "Loaded build from link.");
   }

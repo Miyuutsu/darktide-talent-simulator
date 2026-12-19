@@ -4,10 +4,20 @@
   "maxPoints": 30,
   "baseStats": {
     "Health": 150,
-    "Crit Chance %": 10,
     "Toughness": 120,
+    "Wounds": 2,
+    "Stamina": 2,
+    "Crit Chance %": 10,
     "Coherency Radius (m)": 8,
-    "Stamina": 2
+    "Ranged Damage %": 25,
+    "Melee Damage %": 0,
+    "Weakspot Damage %": 0,
+    "Rending %": 0,
+    "Ammo Reserve %": 0,
+    "Reload Speed %": 0,
+    "Clip Size %": 0,
+    "Weapon Swap Speed %": 0,
+    "Toughness DR %": 0
   },
   "exclusiveGroups": {
     "blitz": {
@@ -98,6 +108,9 @@
       "img": "icons/veteran/veteran_increased_damage_coherency.png",
       "exclusiveGroup": "aura",
       "description": "+7.5% Damage for you and Allies in Coherency.",
+      "stats": {
+        "Damage %": 7.5
+      },
       "notes": "stat buff: damage\n\nIncreases any damage by 7.5% for Veteran and allies who are in coherency with Veteran. Stacks additively with other damage buffs, and multiplicatively with power level buffs. Does not stack with the same aura from another Veteran."
     },
     {
@@ -109,6 +122,9 @@
       "img": "icons/veteran/veteran_movement_speed_coherency.png",
       "exclusiveGroup": "aura",
       "description": "+7.5% Movement Speed for you and Allies in Coherency.",
+      "stats": {
+        "Movement Speed %": 7.5
+      },
       "notes": "stat buff: movement_speed\n\nIncreases movement speed by 7.5% for Veteran and allies who are in coherency with Veteran. Stacks additively with movement speed buffs from Duck and Dive, Infiltrate, Leave No One Behind, and weapon blessings like Rev it Up. Does not stack with the same aura from another Veteran."
     },
     {
@@ -152,6 +168,9 @@
       "y": 6.56,
       "img": "icons/veteran/veteran_extra_grenade.png",
       "description": "You can carry 1 extra Grenade(s). 20% chance to throw an additional Grenade (this still only consumes a single Grenade).",
+      "stats": {
+        "Max Grenades": 1
+      },
       "notes": "stat buffs: \nextra_max_amount_of_grenades\nextra_grenade_throw_chance\n\nThis talent does two things:\n\n(1) Allows Veteran to carry 1 more grenade; stacks additively with the 'Enhanced Blitz' difficulty mutator that adds another 2 grenades to Veteran's maximum grenade capacity.\n\n(2) Grants Veteran a 20% chance to throw one additional grenade when throwing grenades; does not interact with the 'Enhanced Blitz' difficulty mutator. The twinned grenade's fuse time is increased by 0.3s."
     },
     {
@@ -378,6 +397,9 @@
       "y": 2.97,
       "img": "icons/veteran/veteran_reduce_swap_time.png",
       "description": "+50% Weapon Swap Speed.",
+      "stats": {
+        "Weapon Swap Speed %": 50
+      },
       "notes": "stat buff: wield_speed\n\nIncreases wield speed by 50%. This reduces the time of wielding actions when swapping item slots (weapons, grenades, stimms, med packs, ammo crates, books, etc).\n\nFor example, when switching to Boltgun or Helbore Lasguns in order to enter alt fire (right-click), it takes 1.25s (Boltgun) or 0.83s (Helbore Lasgun) until the shooting/charging actions can be started. These times are reduced by the talent to 0.83s and 0.55s respectively. For other weapons, this talent does not provide significant wield time reductions."
     },
     {
@@ -408,6 +430,9 @@
       "y": 7.73,
       "img": "icons/veteran/veteran_increase_damage_vs_elites.png",
       "description": "+15% Base Damage (Elite Enemies).",
+      "stats": {
+        "Damage vs Elites %": 15
+      },
       "notes": "stat buff: damage_vs_elites\n\nIncreases any damage against elites by 15%; stacks additively with other damage buffs, and multiplicatively with power level buffs."
     },
     {
@@ -428,6 +453,9 @@
       "y": 7.73,
       "img": "icons/veteran/veteran_attack_speed.png",
       "description": "+10% Melee Attack Speed.",
+      "stats": {
+        "Melee Attack Speed %": 10
+      },
       "notes": "stat buff: melee_attack_speed\n\nIncreases melee weapon attack animation speed by 10%. Stacks additively with related buffs from Weapons Specialist and Celerity Stimm."
     },
     {
@@ -448,6 +476,9 @@
       "y": 9.81,
       "img": "icons/veteran/veteran_increased_ranged_cleave.png",
       "description": "+50% Ranged Cleave.",
+      "stats": {
+        "Ranged Cleave %": 50
+      },
       "notes": "stat buff: ranged_max_hit_mass_attack_modifier\n\nIncreases the maximum hit mass limit of ranged attacks by 50%, thereby allowing ranged attacks to cleave more enemies; stacks additively with other related cleave buffs, and multiplicatively with power level buffs."
     },
     {
@@ -498,6 +529,9 @@
       "y": 13.37,
       "img": "icons/veteran/base_toughness_damage_reduction_node_buff_medium_1.png",
       "description": "+10% Toughness Damage Reduction.",
+      "stats": {
+        "Toughness DR %": 10
+      },
       "notes": "stat buff: toughness_damage_taken_modifier\n\nGrants 10% toughness damage reduction. Stacks multiplicatively with other damage reduction buffs.\n\nAvailability on tree: 1"
     },
     {
@@ -508,6 +542,9 @@
       "y": 13.37,
       "img": "icons/veteran/base_toughness_node_buff_medium_2.png",
       "description": "+25 Toughness.",
+      "stats": {
+        "Toughness": 25
+      },
       "notes": "stat buff: toughness\n\nAdds 25 to Veteran's base maximum toughness of 120 thereby increasing Veteran's max toughness.\n\nCurrent max toughness is multiplied by the toughness percentage buffs from curios. For example, at 145 max toughness (Veteran's base 120 and the +25 toughness node) with one +15% toughness curio with a +4% toughness perk, Veteran's max toughness of 145 is increased by 145×(0.15+0.04)=27.55 to 172.55 toughness (HUD rounds up: 173).\n\nA character's maximum toughness is the base value that is used in toughness replenished calculations of most talents and blessings.\n\nAvailability on tree: 1"
     },
     {
@@ -518,6 +555,9 @@
       "y": 13.37,
       "img": "icons/veteran/base_melee_damage_node_buff_high_2.png",
       "description": "+15% Melee Damage.",
+      "stats": {
+        "Melee Damage %": 15
+      },
       "notes": "stat buff: melee_damage\n\nIncreases the damage of melee attacks by 15%. This also applies to melee special actions of ranged weapons. Stacks additively with other related damage buffs, and multiplicatively with power level buffs.\n\nAvailability on tree: 1"
     },
     {
@@ -538,6 +578,9 @@
       "y": 17.24,
       "img": "icons/veteran/veteran_increased_weakspot_damage.png",
       "description": "+30% Weak Spot Damage.",
+      "stats": {
+        "Weakspot Damage %": 30
+      },
       "notes": "stat buff: weakspot_damage\n\nIncreases the weakspot damage of melee and ranged attacks by 30%; stacks additively with other finesse damage buffs, and multiplicatively with non-finesse damage buffs and power level buffs."
     },
     {
@@ -548,6 +591,9 @@
       "y": 17.24,
       "img": "icons/veteran/veteran_big_game_hunter.png",
       "description": "+20% Damage (Ogryns & Monstrosities).",
+      "stats": {
+        "Damage vs Ogryns & Monsters %": 20
+      },
       "notes": "stat buff: damage_vs_ogryn_and_monsters\n\nIncreases any damage by 20% against enemies with the ogryn tag (Bulwark, Crusher, Pack Master, Reaper) or against enemies with the monster tag (Beast of Nurgle, Chaos Spawn, Daemonhost, Pack Master, Plague Ogryn, Prophet of Decay). Stacks additively with other damage buffs, and multiplicatively with power level buffs. \n\nDoes not buff damage against Captains/Twins who do not have the monster tag."
     },
     {
@@ -578,6 +624,9 @@
       "y": 18.42,
       "img": "icons/veteran/veteran_clip_size.png",
       "description": "+25% Clip Size, rounded up.",
+      "stats": {
+        "Clip Size %": 25
+      },
       "notes": "stat buff: clip_size_modifier\n\nIncreases Veteran's maximum ammo in clip by 25%, rounds up. For example, Veteran with a weapon that has a max clip size of 45 bullets will now have a clip size of 42×1.25=52.5 bullets which is rounded up to 53."
     },
     {
@@ -588,6 +637,9 @@
       "y": 18.42,
       "img": "icons/veteran/veteran_ammo_increase.png",
       "description": "+25% Ammo.",
+      "stats": {
+        "Ammo Reserve %": 25
+      },
       "notes": "stat buff: ammo_reserve_capacity\n\nIncreases Veteran's maximum ammo in reserve by 25%, rounds down."
     },
     {
@@ -598,6 +650,9 @@
       "y": 18.42,
       "img": "icons/veteran/veteran_allies_in_coherency_share_toughness_gain.png",
       "description": "Allies in Coherency Replenish 20% of any Toughness that you Replenish. +50% Coherency radius.",
+      "stats": {
+        "Coherency Radius (m)": 4
+      },
       "notes": "function: recover_flat_toughness\n\nstat buff: coherency_radius_modifier\n\nThis talent does two things:\n\n(1) Increases Veteran's base coherency radius of 8m by 50% to 12m.\n\n(2) Spreads 20% of the amount of toughness actively generated by Veteran to allies who are in coherency with Veteran. This effect is always active, even while Veteran is at 100% of maximum toughness, and considers all toughness replenished by melee kills, talents, and weapon blessings. Toughness replenished by coherency regeneration can only be spread if Veteran is not at 100% toughness. Does not stack with the same talent from another Veteran, each Veteran spreads their amounts separately.\n\nThe effectiveness of this talent's toughness replenishment is affected by Tunnel Vision and certain player debuffs like toxic gas."
     },
     {
@@ -608,6 +663,9 @@
       "y": 18.42,
       "img": "icons/veteran/veteran_rending_bonus.png",
       "description": "Gives +10% Rending to all weapons.",
+      "stats": {
+        "Rending %": 10
+      },
       "notes": "stat buff: rending_multiplier\n\nGrants 10% rending to all attacks boosting damage against armor types Carapace, Flak, Maniac, Unyielding (including damage of explosions and DoTs like Bleed and Burn applied by Veteran). Only affects Veteran's own damage. Stacks additively with other rending buffs ('rending') and with rending debuffs that are applied to enemies ('brittleness')."
     },
     {
@@ -618,6 +676,9 @@
       "y": 18.42,
       "img": "icons/veteran/veteran_movement_speed_towards_downed.png",
       "description": "+20% Assist Speed & Revive Speed. +20% Movement Speed and Stun Immunity when moving towards a Knocked Down or Incapacitated Ally. Whenever you Revive a Knocked Down Ally, they receive +33% Damage Reduction for 5s.",
+      "stats": {
+        "Revive Speed %": 20
+      },
       "notes": "stat buffs: \nrevive_speed_modifier\nmovement_speed\ndamage_taken_multiplier\n\nbuff keyword: stun_immune\n\nThis talent does three things:\n\n(1) Always increases Veteran's interaction speed by 20% when reviving knocked down allies, rescuing respawned allies, pulling allies up from ledges, or freeing allies from nets; stacks additively with Revive Speed (Ally) from curios.\n\n(2) Additionally, if an ally is knocked down or incapacitated, grants Veteran immunity to stuns from both melee and ranged attacks and increases movement speed by 20% as long as Veteran is looking towards the ally. The knocked down ally has to be within a 120° angle in front of Veteran; this view check ignores map geometry. The movement speed buff stacks additively with related buffs from Duck and Dive, Infiltrate, aura Close and Kill, and weapon blessings like Rev it Up.\n\n'Incapacitated' includes: netted (by Trapper), pounce"
     },
     {
@@ -628,6 +689,10 @@
       "y": 18.42,
       "img": "icons/veteran/veteran_increased_melee_crit_chance_and_melee_finesse.png",
       "description": "+10% Melee Critical Hit Chance & +25% Melee Finesse Bonus.",
+      "stats": {
+        "Melee Crit Chance %": 10,
+        "Melee Finesse %": 25
+      },
       "notes": "stat buffs: \nmelee_critical_strike_chance\nmelee_finesse_modifier_bonus\n\nGrants 10% additional crit chance to melee attacks and a finesse damage bonus of 25% to melee attacks boosting crit and weakspot damage; only the finesse bonus also applies to melee special actions of ranged weapons. Crit chance stacks additively with other sources of crit chance; finesse bonus stacks additively with other finesse damage buffs, and multiplicatively with non-finesse damage buffs and power level buffs."
     },
     {
@@ -688,6 +753,9 @@
       "y": 20.8,
       "img": "icons/veteran/veteran_increase_suppression.png",
       "description": "+75% Ranged Attack Suppression.",
+      "stats": {
+        "Suppression %": 75
+      },
       "notes": "stat buff: suppression_dealt\n\nIncreases the amount of suppression dealt to enemies by 75%; stacks additively with related buff from Competitive Urge, Ogryn's aura Coward Culling, and the weapon blessing Powderburn."
     },
     {
@@ -718,6 +786,9 @@
       "y": 20.8,
       "img": "icons/veteran/veteran_dodging_grants_stamina.png",
       "description": "+5% Movement Speed. +30% Stamina on avoiding Ranged Attacks by Dodging, Sprinting or Sliding.",
+      "stats": {
+        "Movement Speed %": 5
+      },
       "notes": "function: add_stamina_percent\n\nstat buff: movement_speed\n\nThis talent does two things:\n\n(1) Increases movement speed by 5%; stacks additively with movement speed buffs from Infiltrate, Leave No One Behind, aura Close and Kill, and weapon blessings like Rev it Up.\n\n(2) Replenishes 30% of maximum stamina per dodged ranged attack; has an internal cooldown of 3s. Procs on regular dodges, sliding dodges, and dodges while sprint dodging (note that the is_sprint_dodging[i.imgur.com]condition requires the character to have more than 0 stamina).\n\nThe Ghost, Hit & Run, and Stripped Down weapon blessings can also proc this talent."
     },
     {

@@ -1144,6 +1144,234 @@ def sync_havoc_json(repo: Path, out_dir: Path) -> Path:
     return out_path
 
 
+# Baseline class-specific stats always shown in the Stats tab
+ARCHETYPE_CLASS_STATS: dict[str, dict[str, int | float]] = {
+    "psyker": {
+        "Quell Speed %": 0,
+        "Peril Generation %": 0,
+        "Passive Quelling %": 0,
+        "Warp Damage %": 0,
+        "Blitz Damage %": 0,
+        "Ability Cooldown Reduction %": 0,
+        "Toughness DR %": 0,
+        "Toughness Replenishment %": 0,
+        "Effective Dodges": 0,
+    },
+    "veteran": {
+        "Ranged Damage %": 25,  # Class Iconic: Guardsman
+        "Melee Damage %": 0,
+        "Weakspot Damage %": 0,
+        "Rending %": 0,
+        "Ammo Reserve %": 0,
+        "Reload Speed %": 0,
+        "Clip Size %": 0,
+        "Weapon Swap Speed %": 0,
+        "Toughness DR %": 0,
+    },
+    "zealot": {
+        "Melee Attack Speed %": 0,
+        "Melee Damage %": 0,
+        "Toughness DR %": 0,
+        "Corruption Resistance %": 0,
+        "Sprint Speed %": 0,
+        "Movement Speed %": 0,
+    },
+    "ogryn": {
+        "Toughness DR %": 0,
+        "Damage Resistance %": 0,
+        "Melee Damage %": 0,
+        "Ammo Reserve %": 0,
+        "Reload Speed %": 0,
+    },
+    "dauntless": {
+        "Max Faith": 100,
+        "Faith Regen /s": 1,
+        "Faith Cost Reduction %": 0,
+        "Toughness DR %": 0,
+        "Toughness Replenishment %": 0,
+        "Corruption Resistance %": 0,
+    },
+}
+
+# Explicit passive stats for nodes with non-standard tooltips (e.g. "+X%" or subnodes)
+TALENT_STATS_OVERRIDES: dict[str, dict[str, int | float]] = {
+    "psyker_cooldown_aura_improved": {"Ability Cooldown Reduction %": 10},
+    "psyker_increased_blitz_damage": {"Blitz Damage %": 20},
+    "veteran_extra_grenade": {"Max Grenades": 1},
+}
+
+_CONDITIONAL_RE = re.compile(
+    r"\b(?:when|while|after|if|until|unless|whenever|during|based on|up to|"
+    r"per stack|for each|stacks?\s+\d+|lasts?\s+\d|for\s+\d+(?:\.\d+)?s\b|"
+    r"over\s+\d+(?:\.\d+)?s\b|cooldown|chance\s+to|next\s+\w+|first\s+\d+%?|"
+    r"killing|hitting|dodging|blocking|sprinting|sliding|reloading|quelling|"
+    r"on\s+(?:kill|hit|melee|ranged|weakspot|crit|critical|dodge|successful|"
+    r"reload|leaving|gaining|using|taking|ability|elite|specialist))\b",
+    re.IGNORECASE,
+)
+
+
+def _clean_num(s: str) -> int | float:
+    val = float(s)
+    return int(val) if val.is_integer() else val
+
+
+def extract_passive_stats(
+    talent_id: str,
+    node_type: str,
+    desc: str,
+    base_stats: dict[str, int | float],
+) -> dict[str, int | float]:
+    """Extract unconditional passive numeric stats from resolved tooltip text."""
+    if talent_id in TALENT_STATS_OVERRIDES:
+        return dict(TALENT_STATS_OVERRIDES[talent_id])
+    if (
+        node_type not in {"stat", "talent", "aura"}
+        or not desc
+        or desc.startswith("[TODO:")
+    ):
+        return {}
+
+    stats: dict[str, int | float] = {}
+    clauses = re.split(r"(?<=[.!?])\s+|\n+|,\s+in addition,\s+", desc.strip())
+
+    pct_patterns: list[tuple[str, str]] = [
+        (
+            r"([+-]?\d+(?:\.\d+)?)%\s+(?:Reduced\s+)?Toughness\s+Damage\s+Reduction",
+            "Toughness DR %",
+        ),
+        (r"([+-]?\d+(?:\.\d+)?)%\s+Damage\s+Resistance", "Damage Resistance %"),
+        (r"([+-]?\d+(?:\.\d+)?)%\s+Max(?:imum)?\s+Health", "Health %"),
+        (
+            r"([+-]?\d+(?:\.\d+)?)%\s+Toughness\s+Replenish(?:ment|ed)",
+            "Toughness Replenishment %",
+        ),
+        (r"([+-]?\d+(?:\.\d+)?)%\s+Corruption\s+Resistance", "Corruption Resistance %"),
+        (
+            r"([+-]?\d+(?:\.\d+)?)%\s+Melee\s+Critical\s+(?:Hit\s+)?Chance",
+            "Melee Crit Chance %",
+        ),
+        (
+            r"([+-]?\d+(?:\.\d+)?)%\s+Ranged\s+Critical\s+(?:Hit\s+)?Chance",
+            "Ranged Crit Chance %",
+        ),
+        (r"([+-]?\d+(?:\.\d+)?)%\s+Critical\s+(?:Hit\s+)?Chance", "Crit Chance %"),
+        (r"([+-]?\d+(?:\.\d+)?)%\s+Melee\s+Finesse", "Melee Finesse %"),
+        (r"([+-]?\d+(?:\.\d+)?)%\s+Weak\s*spot\s+Damage", "Weakspot Damage %"),
+        (r"([+-]?\d+(?:\.\d+)?)%\s+Melee\s+Attack\s+Speed", "Melee Attack Speed %"),
+        (r"([+-]?\d+(?:\.\d+)?)%\s+Melee\s+Damage", "Melee Damage %"),
+        (r"([+-]?\d+(?:\.\d+)?)%\s+Ranged\s+Damage", "Ranged Damage %"),
+        (r"([+-]?\d+(?:\.\d+)?)%\s+Ranged\s+Cleave", "Ranged Cleave %"),
+        (r"([+-]?\d+(?:\.\d+)?)%\s+Ranged\s+Attack\s+Suppression", "Suppression %"),
+        (r"([+-]?\d+(?:\.\d+)?)%\s+Damage\s+on\s+Warp[- ]Attacks?", "Warp Damage %"),
+        (
+            r"([+-]?\d+(?:\.\d+)?)%\s+(?:Base\s+)?Damage\s+(?:against|vs\.?|\()\s*Elites?",
+            "Damage vs Elites %",
+        ),
+        (
+            r"([+-]?\d+(?:\.\d+)?)%\s+(?:Base\s+)?Damage\s+(?:against|vs\.?|\()\s*Ogryns?",
+            "Damage vs Ogryns & Monsters %",
+        ),
+        (r"([+-]?\d+(?:\.\d+)?)%\s+Rending", "Rending %"),
+        (r"([+-]?\d+(?:\.\d+)?)%\s+Peril\s+Generation", "Peril Generation %"),
+        (r"([+-]?\d+(?:\.\d+)?)%\s+Passive\s+Quelling", "Passive Quelling %"),
+        (
+            r"(?:([+-]?\d+(?:\.\d+)?)%\s+Quell\s+Speed|Quell\s+Speed\s+by\s+([+-]?\d+(?:\.\d+)?)%)",
+            "Quell Speed %",
+        ),
+        (r"([+-]?\d+(?:\.\d+)?)%\s+Movement\s+Speed", "Movement Speed %"),
+        (r"([+-]?\d+(?:\.\d+)?)%\s+Sprint\s+Speed", "Sprint Speed %"),
+        (r"([+-]?\d+(?:\.\d+)?)%\s+Dodge\s+duration", "Dodge Duration %"),
+        (r"([+-]?\d+(?:\.\d+)?)%\s+Weapon\s+Swap\s+Speed", "Weapon Swap Speed %"),
+        (r"([+-]?\d+(?:\.\d+)?)%\s+Reload\s+Speed", "Reload Speed %"),
+        (r"([+-]?\d+(?:\.\d+)?)%\s+Clip\s+Size", "Clip Size %"),
+        (r"([+-]?\d+(?:\.\d+)?)%\s+Ammo(?:\s+Reserve)?\b", "Ammo Reserve %"),
+        (
+            r"([+-]?\d+(?:\.\d+)?)%\s+(?:Assist\s+Speed\s*&\s*)?Revive\s+Speed",
+            "Revive Speed %",
+        ),
+        (r"([+-]?\d+(?:\.\d+)?)%\s+Stamina\s+Regen", "Stamina Regen %"),
+    ]
+
+    for clause in clauses:
+        c = clause.strip()
+        if not c or _CONDITIONAL_RE.search(c):
+            continue
+
+        # Flat stats
+        if (
+            m := re.search(
+                r"([+-]?\d+(?:\.\d+)?)\s+Toughness\b(?!\s*(?:Damage|Replenish|Regen))",
+                c,
+                re.IGNORECASE,
+            )
+        ) and f"{m.group(1)}%" not in c:
+            stats["Toughness"] = _clean_num(
+                f"{stats.get('Toughness', 0) + _clean_num(m.group(1)):.2f}"
+            )
+
+        if (
+            m := re.search(
+                r"([+-]?\d+(?:\.\d+)?)\s+Stamina\b(?!\s*(?:Regen|Cost))",
+                c,
+                re.IGNORECASE,
+            )
+        ) and f"{m.group(1)}%" not in c:
+            stats["Stamina"] = _clean_num(
+                f"{stats.get('Stamina', 0) + _clean_num(m.group(1)):.2f}"
+            )
+
+        if m := re.search(r"([+-]?\d+)\s+Wounds?\b", c, re.IGNORECASE):
+            stats["Wounds"] = stats.get("Wounds", 0) + int(m.group(1))
+
+        if m := re.search(
+            r"(?:([+-]?\d+)\s+Effective\s+Dodges?|number of Dodges[^.]*?by\s+(\d+))",
+            c,
+            re.IGNORECASE,
+        ):
+            stats["Effective Dodges"] = stats.get("Effective Dodges", 0) + int(
+                m.group(1) or m.group(2)
+            )
+
+        if m := re.search(
+            r"([+-]?\d+(?:\.\d+)?)%\s+(?:Radius\s+for\s+your\s+Coherency|Coherency\s+(?:Aura\s+)?radius)",
+            c,
+            re.IGNORECASE,
+        ):
+            base_r = float(base_stats.get("Coherency Radius (m)", 8))
+            stats["Coherency Radius (m)"] = _clean_num(
+                f"{base_r * float(m.group(1)) / 100:.2f}"
+            )
+
+        # Percentage stats
+        matched_dmg = False
+        for pat, label in pct_patterns:
+            if m := re.search(pat, c, re.IGNORECASE):
+                raw_num = next(g for g in m.groups() if g is not None)
+                stats[label] = _clean_num(
+                    f"{stats.get(label, 0) + _clean_num(raw_num):.2f}"
+                )
+                if "Damage" in label:
+                    matched_dmg = True
+
+        if (
+            not matched_dmg
+            and "Overload" not in c
+            and (
+                m := re.search(
+                    r"([+-]?\d+(?:\.\d+)?)%\s+(?:Base\s+)?Damage\b(?!\s+(?:Reduction|Resistance|Taken|to\s+Ranged\s+Backstab))",
+                    c,
+                    re.IGNORECASE,
+                )
+            )
+        ):
+            stats["Damage %"] = _clean_num(
+                f"{stats.get('Damage %', 0) + _clean_num(m.group(1)):.2f}"
+            )
+
+    return stats
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -1356,6 +1584,25 @@ def main() -> None:
             "max": choice_max,
         }
 
+    base_stats = dict(steam_base_stats)
+    for k, v in ARCHETYPE_CLASS_STATS.get(archetype, {}).items():
+        base_stats.setdefault(k, v)
+    base_stats.update(existing_cfg.get("baseStats", {}))
+    if "Wounds" not in base_stats:
+        base_stats["Wounds"] = 3 if archetype == "ogryn" else 2
+    preferred_order = [
+        "Health",
+        "Toughness",
+        "Wounds",
+        "Stamina",
+        "Crit Chance %",
+        "Coherency Radius (m)",
+    ]
+    base_stats = {
+        **{k: base_stats[k] for k in preferred_order if k in base_stats},
+        **{k: v for k, v in base_stats.items() if k not in preferred_order},
+    }
+
     out_nodes: list[dict[str, Any]] = []
     icon_jobs: list[tuple[str, str]] = []
     added_ids: list[str] = []
@@ -1511,9 +1758,6 @@ def main() -> None:
             kept_incompat = [x for x in prev["incompatibleWith"] if x in id_to_lua]
             if kept_incompat:
                 node["incompatibleWith"] = kept_incompat
-        if prev and prev.get("stats"):
-            node["stats"] = prev["stats"]
-
         prev_desc = (prev or {}).get("description")
         has_good_prev_desc = bool(prev_desc and not str(prev_desc).startswith("[TODO:"))
         if has_good_prev_desc and not args.refresh_text:
@@ -1535,6 +1779,16 @@ def main() -> None:
         if ltype == "start" and str(desc).startswith("[TODO:"):
             desc = f"Starting node for {archetype.title()}."
         node["description"] = desc
+
+        prev_stats = (prev or {}).get("stats")
+        auto_stats = extract_passive_stats(raw_talent, ntype, str(desc), base_stats)
+        final_stats = (
+            prev_stats
+            if (prev_stats and not args.refresh_text)
+            else (auto_stats or prev_stats)
+        )
+        if final_stats:
+            node["stats"] = final_stats
 
         prev_notes = (prev or {}).get("notes")
         if prev_notes and not args.refresh_text:
@@ -1594,9 +1848,6 @@ def main() -> None:
         print(
             f"Icons saved locally: {len(local_map)}/{len(icon_jobs)} (failed: {failed})"
         )
-
-    base_stats = dict(steam_base_stats)
-    base_stats.update(existing_cfg.get("baseStats", {}))
 
     out_edges = [list(e) for e in sorted(edge_set)]
     out_filename = args.out_file or (

@@ -456,3 +456,66 @@ dialog textarea {
 }
 .havoc-summary strong { color: #ff9c99; }
 .havoc-summary ul { margin: 4px 0 0 16px; padding: 0; }
+/* Stats Tab Curios Selector */
+.curios-panel {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 9px;
+  margin-bottom: 10px;
+}
+.curios-panel summary {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text);
+  list-style: none;
+}
+.curios-panel summary::-webkit-details-marker { display: none; }
+.curios-tag {
+  font-weight: 400;
+  font-size: 0.71rem;
+  color: var(--muted);
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.curios-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.curio-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 7px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.curio-card-title {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--gold);
+  font-weight: 600;
+}
+.curio-card select {
+  width: 100%;
+  padding: 3px 6px;
+  font-size: 0.74rem;
+}
+.curio-card select.curio-main {
+  border-color: var(--gold);
+}
+.curios-footer {
+  display: flex;
+  justify-content: flex-end;
+}

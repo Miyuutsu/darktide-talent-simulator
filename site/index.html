@@ -100,6 +100,13 @@
       <p style="font-size:0.73rem; color:var(--muted); margin:6px 0 8px 0;">
         Base stats plus passive numeric bonuses from selected nodes.
       </p>
+      <details id="curios-panel" class="curios-panel hidden">
+        <summary>
+          <span>Curios</span>
+          <span id="curios-summary-tag" class="curios-tag">None</span>
+        </summary>
+        <div id="curios-body" class="curios-body"></div>
+      </details>
       <div id="havoc-summary" class="havoc-summary hidden"></div>
       <table class="stats-table">
         <thead>
@@ -107,6 +114,7 @@
             <th>Stat</th>
             <th class="num">Base</th>
             <th class="num">Talents</th>
+            <th id="stats-th-curios" class="num hidden">Curios</th>
             <th id="stats-th-havoc" class="num hidden">Havoc</th>
             <th class="num">Total</th>
           </tr>

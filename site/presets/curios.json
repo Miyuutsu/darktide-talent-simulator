@@ -1,0 +1,32 @@
+{
+  "slots": 3,
+  "perksPerSlot": 3,
+  "blessings": [
+    { "id": "hp21", "label": "+21% Max Health", "stat": "Health", "pct": 21 },
+    { "id": "hp20", "label": "+20% Max Health", "stat": "Health", "pct": 20 },
+    { "id": "t17",  "label": "+17% Toughness",  "stat": "Toughness", "pct": 17 },
+    { "id": "t16",  "label": "+16% Toughness",  "stat": "Toughness", "pct": 16 },
+    { "id": "s3",   "label": "+3 Max Stamina",  "stat": "Stamina", "flat": 3 },
+    { "id": "s2",   "label": "+2 Max Stamina",  "stat": "Stamina", "flat": 2 },
+    { "id": "w1",   "label": "+1 Wound",        "stat": "Wounds", "flat": 1 }
+  ],
+  "perks": [
+    { "id": "hp5",   "label": "+5% Health",                 "stat": "Health", "pct": 5 },
+    { "id": "hp4",   "label": "+4% Health",                 "stat": "Health", "pct": 4 },
+    { "id": "t5",    "label": "+5% Toughness",              "stat": "Toughness", "pct": 5 },
+    { "id": "t4",    "label": "+4% Toughness",              "stat": "Toughness", "pct": 4 },
+    { "id": "cdr4",  "label": "+4% Combat Ability Regen",   "stat": "Ability Cooldown Reduction %", "flat": 4 },
+    { "id": "sr12",  "label": "+12% Stamina Regeneration",  "stat": "Stamina Regen %", "flat": 12 },
+    { "id": "tr30",  "label": "+30% Toughness Regen Speed", "stat": "Toughness Regen Speed %", "flat": 30 },
+    { "id": "be12",  "label": "+12% Block Efficiency",      "stat": "Block Efficiency %", "flat": 12, "stack": "mult" },
+    { "id": "se15",  "label": "+15% Sprint Efficiency",     "stat": "Sprint Efficiency %", "flat": 15, "stack": "mult" },
+    { "id": "cr15",  "label": "+15% Corruption Resistance", "stat": "Corruption Resistance %", "flat": 15 },
+    { "id": "rev12", "label": "+12% Revive Speed (Ally)",   "stat": "Revive Speed %", "flat": 12 },
+    { "id": "drg20", "label": "+20% DR (Gunners)",          "stat": "DR vs Gunners %", "flat": 20, "stack": "mult" },
+    { "id": "drs20", "label": "+20% DR (Snipers)",          "stat": "DR vs Snipers %", "flat": 20, "stack": "mult" },
+    { "id": "drf20", "label": "+20% DR (Flamers)",          "stat": "DR vs Flamers %", "flat": 20, "stack": "mult" },
+    { "id": "drb20", "label": "+20% DR (Bombers)",          "stat": "DR vs Bombers %", "flat": 20, "stack": "mult" },
+    { "id": "drm20", "label": "+20% DR (Mutants)",          "stat": "DR vs Mutants %", "flat": 20, "stack": "mult" },
+    { "id": "drh20", "label": "+20% DR (Pox Hounds)",       "stat": "DR vs Pox Hounds %", "flat": 20, "stack": "mult" }
+  ]
+}
