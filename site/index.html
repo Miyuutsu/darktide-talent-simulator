@@ -90,13 +90,26 @@
     </div>
 
     <div id="tab-stats" class="tab-pane">
-      <h2 class="section-title">Stats Summary</h2>
-      <p style="font-size:0.73rem; color:var(--muted); margin-top:0;">
+      <div class="stats-header-row">
+        <h2 class="section-title" style="margin:0;">Stats Summary</h2>
+        <label id="havoc-control" class="havoc-control hidden">
+          <span>Havoc</span>
+          <select id="havoc-select" title="Apply Havoc rank player debuffs"></select>
+        </label>
+      </div>
+      <p style="font-size:0.73rem; color:var(--muted); margin:6px 0 8px 0;">
         Base stats plus passive numeric bonuses from selected nodes.
       </p>
+      <div id="havoc-summary" class="havoc-summary hidden"></div>
       <table class="stats-table">
         <thead>
-          <tr><th>Stat</th><th class="num">Base</th><th class="num">Talents</th><th class="num">Total</th></tr>
+          <tr>
+            <th>Stat</th>
+            <th class="num">Base</th>
+            <th class="num">Talents</th>
+            <th id="stats-th-havoc" class="num hidden">Havoc</th>
+            <th class="num">Total</th>
+          </tr>
         </thead>
         <tbody id="stats-tbody"></tbody>
       </table>

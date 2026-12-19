@@ -1,0 +1,735 @@
+{
+  "ranks": {
+    "1": {
+      "label": "Havoc 1",
+      "modifiers": {
+        "Health": {
+          "pct": -15
+        }
+      },
+      "notes": []
+    },
+    "2": {
+      "label": "Havoc 2",
+      "modifiers": {
+        "Health": {
+          "pct": -15
+        },
+        "Toughness": {
+          "flat": -10
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -15%"
+      ]
+    },
+    "3": {
+      "label": "Havoc 3",
+      "modifiers": {
+        "Health": {
+          "pct": -15
+        },
+        "Toughness": {
+          "flat": -10
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -15%",
+        "Ammo Pickup Capacity: 85%",
+        "Psyker Quell Interval: 115% (slower active quelling)"
+      ]
+    },
+    "4": {
+      "label": "Havoc 4",
+      "modifiers": {
+        "Health": {
+          "pct": -15
+        },
+        "Toughness": {
+          "flat": -10
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -15%",
+        "Ammo Pickup Capacity: 85%",
+        "Psyker Quell Interval: 115% (slower active quelling)"
+      ]
+    },
+    "5": {
+      "label": "Havoc 5",
+      "modifiers": {
+        "Health": {
+          "pct": -15
+        },
+        "Toughness": {
+          "flat": -10
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -15%",
+        "Ammo Pickup Capacity: 85%",
+        "Psyker Quell Interval: 115% (slower active quelling)",
+        "Elite / Specialist HP: +10%"
+      ]
+    },
+    "6": {
+      "label": "Havoc 6",
+      "modifiers": {
+        "Health": {
+          "pct": -15
+        },
+        "Toughness": {
+          "flat": -10
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -15%",
+        "Ammo Pickup Capacity: 85%",
+        "Psyker Quell Interval: 115% (slower active quelling)",
+        "Elite / Specialist HP: +10%"
+      ]
+    },
+    "7": {
+      "label": "Havoc 7",
+      "modifiers": {
+        "Health": {
+          "pct": -15
+        },
+        "Toughness": {
+          "flat": -10
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -15%",
+        "Ammo Pickup Capacity: 85%",
+        "Psyker Quell Interval: 115% (slower active quelling)",
+        "Elite / Specialist HP: +10%"
+      ]
+    },
+    "8": {
+      "label": "Havoc 8",
+      "modifiers": {
+        "Health": {
+          "pct": -15
+        },
+        "Toughness": {
+          "flat": -10
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -15%",
+        "Ammo Pickup Capacity: 85%",
+        "Psyker Quell Interval: 115% (slower active quelling)",
+        "Elite / Specialist HP: +10%"
+      ]
+    },
+    "9": {
+      "label": "Havoc 9",
+      "modifiers": {
+        "Health": {
+          "pct": -15
+        },
+        "Toughness": {
+          "flat": -10
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -15%",
+        "Ammo Pickup Capacity: 85%",
+        "Psyker Quell Interval: 115% (slower active quelling)",
+        "Enemy Melee Corruption: 10%",
+        "Enemy Melee Damage: +10%",
+        "Elite / Specialist HP: +10%"
+      ]
+    },
+    "10": {
+      "label": "Havoc 10",
+      "modifiers": {
+        "Health": {
+          "pct": -15
+        },
+        "Toughness": {
+          "flat": -10
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -15%",
+        "Ammo Pickup Capacity: 85%",
+        "Psyker Quell Interval: 115% (slower active quelling)",
+        "Enemy Melee Corruption: 10%",
+        "Enemy Melee Damage: +10%",
+        "Elite / Specialist HP: +10%"
+      ]
+    },
+    "11": {
+      "label": "Havoc 11",
+      "modifiers": {
+        "Health": {
+          "pct": -20
+        },
+        "Toughness": {
+          "flat": -10
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -15%",
+        "Ammo Pickup Capacity: 85%",
+        "Psyker Quell Interval: 115% (slower active quelling)",
+        "Enemy Melee Corruption: 10%",
+        "Enemy Melee Damage: +10%",
+        "Elite / Specialist HP: +10%"
+      ]
+    },
+    "12": {
+      "label": "Havoc 12",
+      "modifiers": {
+        "Health": {
+          "pct": -20
+        },
+        "Toughness": {
+          "flat": -15
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -15%",
+        "Ammo Pickup Capacity: 85%",
+        "Psyker Quell Interval: 115% (slower active quelling)",
+        "Enemy Melee Corruption: 10%",
+        "Enemy Melee Damage: +10%",
+        "Elite / Specialist HP: +10%"
+      ]
+    },
+    "13": {
+      "label": "Havoc 13",
+      "modifiers": {
+        "Health": {
+          "pct": -20
+        },
+        "Toughness": {
+          "flat": -15
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -20%",
+        "Ammo Pickup Capacity: 85%",
+        "Psyker Quell Interval: 115% (slower active quelling)",
+        "Enemy Melee Corruption: 10%",
+        "Enemy Melee Damage: +10%",
+        "Elite / Specialist HP: +10%"
+      ]
+    },
+    "14": {
+      "label": "Havoc 14",
+      "modifiers": {
+        "Health": {
+          "pct": -20
+        },
+        "Toughness": {
+          "flat": -15
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -20%",
+        "Ammo Pickup Capacity: 65%",
+        "Psyker Quell Interval: 135% (slower active quelling)",
+        "Enemy Melee Corruption: 10%",
+        "Enemy Melee Damage: +20%",
+        "Elite / Specialist HP: +10%"
+      ]
+    },
+    "15": {
+      "label": "Havoc 15",
+      "modifiers": {
+        "Health": {
+          "pct": -20
+        },
+        "Toughness": {
+          "flat": -15
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -20%",
+        "Ammo Pickup Capacity: 65%",
+        "Psyker Quell Interval: 135% (slower active quelling)",
+        "Enemy Melee Corruption: 10%",
+        "Enemy Melee Damage: +20%",
+        "Elite / Specialist HP: +10%"
+      ]
+    },
+    "16": {
+      "label": "Havoc 16",
+      "modifiers": {
+        "Health": {
+          "pct": -20
+        },
+        "Toughness": {
+          "flat": -15
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -30%",
+        "Ammo Pickup Capacity: 65%",
+        "Psyker Quell Interval: 135% (slower active quelling)",
+        "Enemy Melee Corruption: 10%",
+        "Enemy Melee Damage: +30%",
+        "Elite / Specialist HP: +10%"
+      ]
+    },
+    "17": {
+      "label": "Havoc 17",
+      "modifiers": {
+        "Health": {
+          "pct": -20
+        },
+        "Toughness": {
+          "flat": -15
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -30%",
+        "Ammo Pickup Capacity: 65%",
+        "Psyker Quell Interval: 135% (slower active quelling)",
+        "Enemy Melee Corruption: 10%",
+        "Enemy Melee Damage: +30%",
+        "Elite / Specialist HP: +10%"
+      ]
+    },
+    "18": {
+      "label": "Havoc 18",
+      "modifiers": {
+        "Health": {
+          "pct": -20
+        },
+        "Toughness": {
+          "flat": -15
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -30%",
+        "Ammo Pickup Capacity: 65%",
+        "Psyker Quell Interval: 135% (slower active quelling)",
+        "Enemy Melee Corruption: 15%",
+        "Enemy Melee Damage: +30%",
+        "Elite / Specialist HP: +15%"
+      ]
+    },
+    "19": {
+      "label": "Havoc 19",
+      "modifiers": {
+        "Health": {
+          "pct": -20
+        },
+        "Toughness": {
+          "flat": -30
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -30%",
+        "Ammo Pickup Capacity: 65%",
+        "Psyker Quell Interval: 135% (slower active quelling)",
+        "Enemy Melee Corruption: 15%",
+        "Enemy Melee Damage: +30%",
+        "Elite / Specialist HP: +15%"
+      ]
+    },
+    "20": {
+      "label": "Havoc 20",
+      "modifiers": {
+        "Health": {
+          "pct": -20
+        },
+        "Toughness": {
+          "flat": -30
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -30%",
+        "Ammo Pickup Capacity: 65%",
+        "Psyker Quell Interval: 135% (slower active quelling)",
+        "Enemy Melee Corruption: 15%",
+        "Enemy Melee Damage: +30%",
+        "Elite / Specialist HP: +15%"
+      ]
+    },
+    "21": {
+      "label": "Havoc 21",
+      "modifiers": {
+        "Health": {
+          "pct": -25
+        },
+        "Toughness": {
+          "flat": -30
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -30%",
+        "Ammo Pickup Capacity: 50%",
+        "Psyker Quell Interval: 150% (slower active quelling)",
+        "Enemy Melee Corruption: 15%",
+        "Enemy Melee Damage: +30%",
+        "Elite / Specialist HP: +15%"
+      ]
+    },
+    "22": {
+      "label": "Havoc 22",
+      "modifiers": {
+        "Health": {
+          "pct": -25
+        },
+        "Toughness": {
+          "flat": -30
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -30%",
+        "Ammo Pickup Capacity: 50%",
+        "Psyker Quell Interval: 150% (slower active quelling)",
+        "Enemy Melee Corruption: 20%",
+        "Enemy Melee Damage: +30%",
+        "Elite / Specialist HP: +15%"
+      ]
+    },
+    "23": {
+      "label": "Havoc 23",
+      "modifiers": {
+        "Health": {
+          "pct": -30
+        },
+        "Toughness": {
+          "flat": -30
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -30%",
+        "Ammo Pickup Capacity: 50%",
+        "Psyker Quell Interval: 150% (slower active quelling)",
+        "Enemy Melee Corruption: 20%",
+        "Enemy Melee Damage: +30%",
+        "Elite / Specialist HP: +20%"
+      ]
+    },
+    "24": {
+      "label": "Havoc 24",
+      "modifiers": {
+        "Health": {
+          "pct": -30
+        },
+        "Toughness": {
+          "flat": -40
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -30%",
+        "Ammo Pickup Capacity: 45%",
+        "Psyker Quell Interval: 175% (slower active quelling)",
+        "Enemy Melee Corruption: 20%",
+        "Enemy Melee Damage: +30%",
+        "Elite / Specialist HP: +20%"
+      ]
+    },
+    "25": {
+      "label": "Havoc 25",
+      "modifiers": {
+        "Health": {
+          "pct": -30
+        },
+        "Toughness": {
+          "flat": -40
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -40%",
+        "Ammo Pickup Capacity: 45%",
+        "Psyker Quell Interval: 175% (slower active quelling)",
+        "Enemy Melee Corruption: 25%",
+        "Enemy Melee Damage: +30%",
+        "Elite / Specialist HP: +20%"
+      ]
+    },
+    "26": {
+      "label": "Havoc 26",
+      "modifiers": {
+        "Health": {
+          "pct": -35
+        },
+        "Toughness": {
+          "flat": -40
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -40%",
+        "Ammo Pickup Capacity: 45%",
+        "Psyker Quell Interval: 175% (slower active quelling)",
+        "Enemy Melee Corruption: 25%",
+        "Enemy Melee Damage: +30%",
+        "Elite / Specialist HP: +20%"
+      ]
+    },
+    "27": {
+      "label": "Havoc 27",
+      "modifiers": {
+        "Health": {
+          "pct": -35
+        },
+        "Toughness": {
+          "flat": -40
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -40%",
+        "Ammo Pickup Capacity: 45%",
+        "Psyker Quell Interval: 175% (slower active quelling)",
+        "Enemy Melee Corruption: 25%",
+        "Enemy Melee Damage: +30%",
+        "Elite / Specialist HP: +20%"
+      ]
+    },
+    "28": {
+      "label": "Havoc 28",
+      "modifiers": {
+        "Health": {
+          "pct": -35
+        },
+        "Toughness": {
+          "flat": -40
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -40%",
+        "Ammo Pickup Capacity: 45%",
+        "Psyker Quell Interval: 175% (slower active quelling)",
+        "Enemy Melee Corruption: 25%",
+        "Enemy Melee Damage: +40%",
+        "Elite / Specialist HP: +20%"
+      ]
+    },
+    "29": {
+      "label": "Havoc 29",
+      "modifiers": {
+        "Health": {
+          "pct": -35
+        },
+        "Toughness": {
+          "flat": -40
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -40%",
+        "Ammo Pickup Capacity: 45%",
+        "Psyker Quell Interval: 175% (slower active quelling)",
+        "Enemy Melee Corruption: 25%",
+        "Enemy Melee Damage: +40%",
+        "Elite / Specialist HP: +25%"
+      ]
+    },
+    "30": {
+      "label": "Havoc 30",
+      "modifiers": {
+        "Health": {
+          "pct": -35
+        },
+        "Toughness": {
+          "flat": -40
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -40%",
+        "Ammo Pickup Capacity: 40%",
+        "Psyker Quell Interval: 185% (slower active quelling)",
+        "Enemy Melee Corruption: 25%",
+        "Enemy Melee Damage: +40%",
+        "Elite / Specialist HP: +25%"
+      ]
+    },
+    "31": {
+      "label": "Havoc 31",
+      "modifiers": {
+        "Health": {
+          "pct": -35
+        },
+        "Toughness": {
+          "flat": -40
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -40%",
+        "Ammo Pickup Capacity: 40%",
+        "Psyker Quell Interval: 185% (slower active quelling)",
+        "Enemy Melee Corruption: 25%",
+        "Enemy Melee Damage: +40%",
+        "Elite / Specialist HP: +25%"
+      ]
+    },
+    "32": {
+      "label": "Havoc 32",
+      "modifiers": {
+        "Health": {
+          "pct": -35
+        },
+        "Toughness": {
+          "flat": -40
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -40%",
+        "Ammo Pickup Capacity: 40%",
+        "Psyker Quell Interval: 185% (slower active quelling)",
+        "Enemy Melee Corruption: 25%",
+        "Enemy Melee Damage: +50%",
+        "Elite / Specialist HP: +25%"
+      ]
+    },
+    "33": {
+      "label": "Havoc 33",
+      "modifiers": {
+        "Health": {
+          "pct": -35
+        },
+        "Toughness": {
+          "flat": -45
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -40%",
+        "Ammo Pickup Capacity: 40%",
+        "Psyker Quell Interval: 185% (slower active quelling)",
+        "Enemy Melee Corruption: 30%",
+        "Enemy Melee Damage: +50%",
+        "Elite / Specialist HP: +25%"
+      ]
+    },
+    "34": {
+      "label": "Havoc 34",
+      "modifiers": {
+        "Health": {
+          "pct": -35
+        },
+        "Toughness": {
+          "flat": -45
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -50%",
+        "Ammo Pickup Capacity: 40%",
+        "Psyker Quell Interval: 185% (slower active quelling)",
+        "Enemy Melee Corruption: 30%",
+        "Enemy Melee Damage: +50%",
+        "Elite / Specialist HP: +25%"
+      ]
+    },
+    "35": {
+      "label": "Havoc 35",
+      "modifiers": {
+        "Health": {
+          "pct": -35
+        },
+        "Toughness": {
+          "flat": -45
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -50%",
+        "Ammo Pickup Capacity: 40%",
+        "Psyker Quell Interval: 185% (slower active quelling)",
+        "Enemy Melee Corruption: 30%",
+        "Enemy Melee Damage: +50%",
+        "Elite / Specialist HP: +25%"
+      ]
+    },
+    "36": {
+      "label": "Havoc 36",
+      "modifiers": {
+        "Health": {
+          "pct": -35
+        },
+        "Toughness": {
+          "flat": -45
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -50%",
+        "Ammo Pickup Capacity: 40%",
+        "Psyker Quell Interval: 185% (slower active quelling)",
+        "Enemy Melee Corruption: 30%",
+        "Enemy Melee Damage: +50%",
+        "Elite / Specialist HP: +25%"
+      ]
+    },
+    "37": {
+      "label": "Havoc 37",
+      "modifiers": {
+        "Health": {
+          "pct": -35
+        },
+        "Toughness": {
+          "flat": -45
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -50%",
+        "Ammo Pickup Capacity: 40%",
+        "Psyker Quell Interval: 185% (slower active quelling)",
+        "Enemy Melee Corruption: 30%",
+        "Enemy Melee Damage: +50%",
+        "Elite / Specialist HP: +25%"
+      ]
+    },
+    "38": {
+      "label": "Havoc 38",
+      "modifiers": {
+        "Health": {
+          "pct": -35
+        },
+        "Toughness": {
+          "flat": -45
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -50%",
+        "Ammo Pickup Capacity: 40%",
+        "Psyker Quell Interval: 185% (slower active quelling)",
+        "Enemy Melee Corruption: 30%",
+        "Enemy Melee Damage: +50%",
+        "Elite / Specialist HP: +25%"
+      ]
+    },
+    "39": {
+      "label": "Havoc 39",
+      "modifiers": {
+        "Health": {
+          "pct": -35
+        },
+        "Toughness": {
+          "flat": -45
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -50%",
+        "Ammo Pickup Capacity: 40%",
+        "Psyker Quell Interval: 185% (slower active quelling)",
+        "Enemy Melee Corruption: 30%",
+        "Enemy Melee Damage: +50%",
+        "Elite / Specialist HP: +50%"
+      ]
+    },
+    "40": {
+      "label": "Havoc 40",
+      "modifiers": {
+        "Health": {
+          "pct": -35
+        },
+        "Toughness": {
+          "flat": -45
+        }
+      },
+      "notes": [
+        "Coherency Toughness Regen: -50%",
+        "Ammo Pickup Capacity: 40%",
+        "Psyker Quell Interval: 185% (slower active quelling)",
+        "Enemy Melee Corruption: 30%",
+        "Enemy Melee Damage: +50%",
+        "Elite / Specialist HP: +50%"
+      ]
+    }
+  }
+}

@@ -16,6 +16,9 @@ const EMPTY_CONFIG = {
 const PRESETS_DIR = "presets";
 const STORAGE_KEY = "modular_talent_sim_builds_v3";
 const DRAFTS_KEY = "modular_talent_sim_drafts_v1";
+const HAVOC_STORAGE_KEY = "modular_talent_sim_havoc_v1";
+let havocData = null;
+let currentHavocRank = localStorage.getItem(HAVOC_STORAGE_KEY) || "";
 
 function getDraftKey() {
   if (!config.nodes.length) return null;
@@ -118,6 +121,37 @@ async function loadPresetManifest() {
     console.error("Failed to load presets/index.json:", err);
     presets = [];
     select.innerHTML = `<option value="">-- Presets (${escapeHtml(err.message)}) --</option>`;
+  }
+}
+
+async function loadHavocData() {
+  const select = document.getElementById("havoc-select");
+  if (!select) return;
+  try {
+    const res = await fetch(`${PRESETS_DIR}/havoc.json`, { cache: "no-store" });
+    if (!res.ok) return;
+    const parsed = await res.json();
+    if (!parsed?.ranks) return;
+    havocData = parsed;
+
+    const rankKeys = Object.keys(havocData.ranks).sort((a, b) => Number(a) - Number(b));
+    select.innerHTML = `<option value="">Off</option>` +
+      rankKeys.map(r => `<option value="${escapeHtml(r)}">Rank ${escapeHtml(r)}</option>`).join("");
+
+    if (currentHavocRank && !havocData.ranks[currentHavocRank]) currentHavocRank = "";
+    select.value = currentHavocRank;
+
+    select.addEventListener("change", e => {
+      currentHavocRank = e.target.value;
+      try {
+        if (currentHavocRank) localStorage.setItem(HAVOC_STORAGE_KEY, currentHavocRank);
+        else localStorage.removeItem(HAVOC_STORAGE_KEY);
+      } catch {}
+      renderStatsTable();
+    });
+    renderStatsTable();
+  } catch {
+    havocData = null;
   }
 }
 
@@ -870,6 +904,29 @@ window.focusNode = (id) => {
 
 function renderStatsTable() {
   const tbody = document.getElementById("stats-tbody");
+  const havocControl = document.getElementById("havoc-control");
+  const havocSummary = document.getElementById("havoc-summary");
+  const havocTh = document.getElementById("stats-th-havoc");
+
+  const canUseHavoc = !!(havocData && config.nodes.length && config.disableHavoc !== true);
+  if (havocControl) havocControl.classList.toggle("hidden", !canUseHavoc);
+
+  const activeHavoc = (canUseHavoc && currentHavocRank) ? havocData.ranks[currentHavocRank] : null;
+  if (havocTh) havocTh.classList.toggle("hidden", !activeHavoc);
+
+  if (havocSummary) {
+    if (activeHavoc) {
+      const notesHtml = (activeHavoc.notes || []).length
+        ? `<ul>${activeHavoc.notes.map(n => `<li>${escapeHtml(n)}</li>`).join("")}</ul>`
+        : "";
+      havocSummary.innerHTML = `<strong>${escapeHtml(activeHavoc.label || `Havoc ${currentHavocRank}`)}</strong>${notesHtml}`;
+      havocSummary.classList.remove("hidden");
+    } else {
+      havocSummary.classList.add("hidden");
+      havocSummary.innerHTML = "";
+    }
+  }
+
   const keys = new Set(Object.keys(config.baseStats || {}));
   const bonus = {};
 
@@ -884,18 +941,44 @@ function renderStatsTable() {
     }
   }
 
+  const colSpan = activeHavoc ? 5 : 4;
   if (!keys.size) {
-    tbody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">No stats defined for this tree.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="${colSpan}" style="color:var(--muted);">No stats defined for this tree.</td></tr>`;
     return;
   }
 
   tbody.innerHTML = [...keys].map(k => {
     const base = Number(config.baseStats?.[k] || 0);
     const add = Number(bonus[k] || 0);
-    const total = +(base + add).toFixed(2);
+    const mod = activeHavoc?.modifiers?.[k];
+
+    let havocDelta = 0;
+    let havocLabel = "—";
+    let havocCls = "";
+    if (mod) {
+      if (mod.flat != null) {
+        havocDelta = Number(mod.flat);
+        havocLabel = `${havocDelta > 0 ? "+" : ""}${havocDelta}`;
+      } else if (mod.pct != null) {
+        const pct = Number(mod.pct);
+        havocDelta = +(base * (pct / 100)).toFixed(2);
+        havocLabel = `${pct > 0 ? "+" : ""}${pct}%`;
+      }
+      havocCls = havocDelta > 0 ? "bonus-pos" : (havocDelta < 0 ? "bonus-neg" : "");
+    }
+
+    const total = +(base + add + havocDelta).toFixed(2);
     const cls = add > 0 ? "bonus-pos" : (add < 0 ? "bonus-neg" : "");
     const addStr = add === 0 ? "—" : `${add > 0 ? "+" : ""}${+add.toFixed(2)}`;
-    return `<tr><td>${escapeHtml(k)}</td><td class="num">${base}</td><td class="num ${cls}">${addStr}</td><td class="num"><strong>${total}</strong></td></tr>`;
+    const havocTd = activeHavoc ? `<td class="num ${havocCls}">${havocLabel}</td>` : "";
+
+    return `<tr>
+      <td>${escapeHtml(k)}</td>
+      <td class="num">${base}</td>
+      <td class="num ${cls}">${addStr}</td>
+      ${havocTd}
+      <td class="num"><strong>${total}</strong></td>
+    </tr>`;
   }).join("");
 }
 
@@ -1452,7 +1535,7 @@ window.addEventListener("hashchange", () => {
  * ============================================================================ */
 (async function boot() {
   initConfig(EMPTY_CONFIG, false);
-  await loadPresetManifest();
+  await Promise.all([loadPresetManifest(), loadHavocData()]);
   if (location.hash.length > 1) {
     await applyBuildCode(location.hash, "Loaded build from link.");
   }

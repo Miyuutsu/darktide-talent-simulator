@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Sync Darktide *_tree.lua layouts into local talent-simulator presets.
 
 Writes strictly to a local output directory (default: ./dist) and ./state,
@@ -563,12 +562,15 @@ def load_enhanced_descriptions(
     comment_names: dict[str, str] = {}
     if class_file.exists():
         pending_title: str | None = None
-        for line in class_file.read_text(encoding="utf-8", errors="replace").splitlines():
+        for line in class_file.read_text(
+            encoding="utf-8", errors="replace"
+        ).splitlines():
             cm = re.search(r"--\[\+\s*(.+?)\s*\+\]--", line)
             if cm:
                 parts = [p.strip() for p in cm.group(1).split(" - ") if p.strip()]
                 eng_parts = [
-                    p for p in parts[1:]
+                    p
+                    for p in parts[1:]
                     if not re.search(r"[А-Яа-яЁё]", p) and not p.isdigit()
                 ]
                 if eng_parts:
@@ -680,14 +682,14 @@ class KuliGuideParser(HTMLParser):
                 self.row_img = src
 
         elif tag == "meta" and attr_map.get("property") == "og:image":
-         content = attr_map.get("content") or ""
-         if "steamusercontent.com/ugc/" in content:
-             self.entries["__guide_preview__"] = {
-                 "name": "",
-                 "img": content.split("?", 1)[0],
-                 "tooltip": "",
-                 "notes": "",
-             }
+            content = attr_map.get("content") or ""
+            if "steamusercontent.com/ugc/" in content:
+                self.entries["__guide_preview__"] = {
+                    "name": "",
+                    "img": content.split("?", 1)[0],
+                    "tooltip": "",
+                    "notes": "",
+                }
 
         elif tag == "br":
             if self.in_blockquote:
@@ -1020,6 +1022,128 @@ def assign_stable_node_ids(
     return widget_to_id, id_to_lua
 
 
+def sync_havoc_json(repo: Path, out_dir: Path) -> Path:
+    """Generate <out-dir>/presets/havoc.json for all Havoc ranks from Darktide-Source-Code."""
+    cfg_path = repo / "scripts/settings/havoc/havoc_modifier_config.lua"
+    buff_path = repo / "scripts/settings/buff/havoc_modifier_buff_templates.lua"
+    settings_path = repo / "scripts/settings/havoc_settings.lua"
+    for p in (cfg_path, buff_path, settings_path):
+        if not p.exists():
+            raise FileNotFoundError(f"Missing Havoc Lua file: {p}")
+
+    # 1. Parse cumulative per-rank modifier upgrades (ranks 1..40)
+    cfg_text = cfg_path.read_text(encoding="utf-8")
+    m_cfg = re.search(r"havoc_modifier_config\s*=\s*\{", cfg_text)
+    if not m_cfg:
+        raise ValueError(f"Could not locate havoc_modifier_config table in {cfg_path}")
+    rank_configs = parse_lua_table(cfg_text[m_cfg.end() - 1 :])
+
+    # 2. Parse actual tiered player/minion buff values
+    buff_text = buff_path.read_text(encoding="utf-8")
+    tiered_buffs: dict[str, dict[str, Any]] = {}
+    for m in re.finditer(
+        r'_add_tiered_stat_buff_templates\(\s*"([^"]+)"\s*,', buff_text
+    ):
+        brace = buff_text.find("{", m.end())
+        if brace != -1:
+            parsed = parse_lua_table(buff_text[brace:])
+            if isinstance(parsed, dict):
+                tiered_buffs[m.group(1)] = parsed
+
+    def get_buff_tiers(name_prefix: str, stat_key: str) -> list[int | float]:
+        for fmt, tbl in tiered_buffs.items():
+            if fmt.startswith(name_prefix) and isinstance(tbl.get(stat_key), list):
+                return tbl[stat_key]
+        return []
+
+    hp_tiers = get_buff_tiers("havoc_health_modifier_", "max_health_modifier")
+    tough_tiers = get_buff_tiers("havoc_toughness_modifier_", "toughness")
+    regen_tiers = get_buff_tiers(
+        "havoc_toughness_regen_modifier_", "toughness_regen_rate_modifier"
+    )
+    vent_tiers = get_buff_tiers("havoc_vent_speed_reduction_", "vent_warp_charge_speed")
+    corr_tiers = get_buff_tiers("", "permanent_damage_ratio")
+
+    # 3. Parse ammo & enemy scaling values from havoc_settings.lua
+    set_text = settings_path.read_text(encoding="utf-8")
+    m_mod = re.search(r"modifier_templates\s*=\s*\{", set_text)
+    mod_templates = parse_lua_table(set_text[m_mod.end() - 1 :]) if m_mod else {}
+
+    def get_template_vals(group: str, key: str) -> list[int | float]:
+        items = mod_templates.get(group, []) if isinstance(mod_templates, dict) else []
+        return [e[key] for e in items if isinstance(e, dict) and key in e]
+
+    ammo_tiers = get_template_vals("ammo_pickup_modifier", "ammo_pickup_modifier")
+    melee_pwr_tiers = get_template_vals(
+        "melee_minion_power_level_buff", "melee_minion_power_level_modifier"
+    )
+    elite_hp_tiers = get_template_vals("buff_elites", "modify_elite_health")
+
+    def tier_val(arr: list[int | float], lvl: int) -> int | float | None:
+        return arr[lvl - 1] if 1 <= lvl <= len(arr) else None
+
+    active: dict[str, int] = {}
+    ranks_out: dict[str, dict[str, Any]] = {}
+
+    for rank_num, changes in enumerate(rank_configs, start=1):
+        if isinstance(changes, dict):
+            for k, v in changes.items():
+                if isinstance(v, (int, float)):
+                    active[k] = max(active.get(k, 0), int(v))
+
+        modifiers: dict[str, dict[str, int | float]] = {}
+        notes: list[str] = []
+
+        if (
+            v := tier_val(hp_tiers, active.get("reduce_health_and_wounds", 0))
+        ) is not None:
+            modifiers["Health"] = {"pct": round(v * 100)}
+        if (v := tier_val(tough_tiers, active.get("reduce_toughness", 0))) is not None:
+            modifiers["Toughness"] = {"flat": v}
+        if (
+            v := tier_val(regen_tiers, active.get("reduce_toughness_regen", 0))
+        ) is not None:
+            notes.append(f"Coherency Toughness Regen: {round(v * 100):+d}%")
+        if (
+            v := tier_val(ammo_tiers, active.get("ammo_pickup_modifier", 0))
+        ) is not None:
+            notes.append(f"Ammo Pickup Capacity: {round(v * 100)}%")
+        if (
+            v := tier_val(vent_tiers, active.get("havoc_vent_speed_reduction", 0))
+        ) is not None:
+            notes.append(
+                f"Psyker Quell Interval: {round(v * 100)}% (slower active quelling)"
+            )
+        if (
+            v := tier_val(corr_tiers, active.get("melee_minion_permanent_damage", 0))
+        ) is not None:
+            notes.append(f"Enemy Melee Corruption: {round(v * 100)}%")
+        if (
+            v := tier_val(
+                melee_pwr_tiers, active.get("melee_minion_power_level_buff", 0)
+            )
+        ) is not None:
+            notes.append(f"Enemy Melee Damage: +{round(v * 100)}%")
+        if (v := tier_val(elite_hp_tiers, active.get("buff_elites", 0))) is not None:
+            notes.append(f"Elite / Specialist HP: +{round(v * 100)}%")
+
+        ranks_out[str(rank_num)] = {
+            "label": f"Havoc {rank_num}",
+            "modifiers": modifiers,
+            "notes": notes,
+        }
+
+    presets_dir = out_dir / "presets"
+    presets_dir.mkdir(parents=True, exist_ok=True)
+    out_path = presets_dir / "havoc.json"
+    out_path.write_text(
+        json.dumps({"ranks": ranks_out}, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    print(f"Wrote {len(ranks_out)} Havoc ranks -> {out_path}")
+    return out_path
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -1105,7 +1229,18 @@ def main() -> None:
         action="store_true",
         help="Download remote icon URLs into <out-dir>/icons/<archetype>/",
     )
+    parser.add_argument(
+        "--sync-havoc",
+        action="store_true",
+        help="Generate <out-dir>/presets/havoc.json from --repo and exit",
+    )
     args = parser.parse_args()
+
+    if args.sync_havoc:
+        if args.repo is None:
+            raise ValueError("--sync-havoc requires --repo <Darktide-Source-Code>")
+        sync_havoc_json(args.repo, args.out_dir)
+        return
 
     archetype = args.archetype.lower()
     tree_path, talent_files, settings_path = resolve_repo_paths(
@@ -1258,7 +1393,11 @@ def main() -> None:
             and not str((prev or {}).get("description", "")).startswith("[TODO:")
         )
         override_name = TALENT_NAME_OVERRIDES.get(raw_talent)
-        fallback_name = f"{archetype.title()} Start" if ltype == "start" else humanize_id(raw_talent, archetype)
+        fallback_name = (
+            f"{archetype.title()} Start"
+            if ltype == "start"
+            else humanize_id(raw_talent, archetype)
+        )
         name = (
             (prev_name if (prev_is_curated and not args.refresh_text) else None)
             or override_name
@@ -1313,8 +1452,16 @@ def main() -> None:
             "y": new_y,
         }
 
-        preview_img = steam_entries.get("__guide_preview__", {}).get("img") if ltype == "start" else None
-        img_val = (prev or {}).get("img") or (steam_hit["img"] if steam_hit and steam_hit.get("img") else None) or preview_img
+        preview_img = (
+            steam_entries.get("__guide_preview__", {}).get("img")
+            if ltype == "start"
+            else None
+        )
+        img_val = (
+            (prev or {}).get("img")
+            or (steam_hit["img"] if steam_hit and steam_hit.get("img") else None)
+            or preview_img
+        )
         if img_val:
             node["img"] = img_val
             if args.download_icons and str(img_val).startswith(("http://", "https://")):
@@ -1461,9 +1608,6 @@ def main() -> None:
         or f"Synced from {tree_path.name} (layout v{tree.get('version', '?')})"
     )
 
-    if existing_cfg.get("loadoutSlots"):
-        final_cfg["loadoutSlots"] = existing_cfg["loadoutSlots"]
-
     final_cfg = {
         "title": title,
         "subtitle": subtitle,
@@ -1473,6 +1617,9 @@ def main() -> None:
         "nodes": out_nodes,
         "edges": out_edges,
     }
+
+    if existing_cfg.get("loadoutSlots"):
+        final_cfg["loadoutSlots"] = existing_cfg["loadoutSlots"]
 
     presets_dir = args.out_dir / "presets"
     presets_dir.mkdir(parents=True, exist_ok=True)

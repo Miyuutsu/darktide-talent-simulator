@@ -421,3 +421,38 @@ dialog textarea {
   opacity: 0.85;
   margin-top: 2px;
 }
+.hidden { display: none !important; }
+
+/* Stats Tab Havoc Selector */
+.stats-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.havoc-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+}
+.havoc-control select {
+  padding: 3px 6px;
+  font-size: 0.75rem;
+  border-color: var(--danger);
+}
+.havoc-summary {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger);
+  border-radius: 6px;
+  padding: 7px 9px;
+  margin-bottom: 10px;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: #ffc2c0;
+}
+.havoc-summary strong { color: #ff9c99; }
+.havoc-summary ul { margin: 4px 0 0 16px; padding: 0; }
