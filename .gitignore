@@ -1,0 +1,10 @@
+# Generated output & local caches
+dist/
+state/*.html
+guides/
+__pycache__/
+*.py[cod]
+
+# Credentials / local secrets
+*.cookie
+.env

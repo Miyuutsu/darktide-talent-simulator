@@ -1,0 +1,1428 @@
+{
+  "title": "Darktide — Veteran",
+  "subtitle": "Synced from veteran_tree.lua (layout v35)",
+  "maxPoints": 30,
+  "baseStats": {
+    "Health": 150,
+    "Crit Chance %": 10,
+    "Toughness": 120,
+    "Coherency Radius (m)": 8,
+    "Stamina": 2
+  },
+  "exclusiveGroups": {
+    "blitz": {
+      "label": "Blitz (Max 1)",
+      "max": 1
+    },
+    "aura": {
+      "label": "Aura (Max 1)",
+      "max": 1
+    },
+    "combat": {
+      "label": "Combat (Max 1)",
+      "max": 1
+    },
+    "stance_1": {
+      "label": "Stance 1 (Max 1)",
+      "max": 1
+    },
+    "keystone": {
+      "label": "Keystone (Max 1)",
+      "max": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "name": "Volley Fire",
+      "type": "hub",
+      "x": 4.7,
+      "y": 0.0,
+      "img": "icons/veteran/start.png",
+      "cost": 0,
+      "isRoot": true,
+      "autoActive": true,
+      "description": "Enter Ranged Stance for 5s. When in Ranged Stance you instantly equip your ranged weapon, deal +25% Ranged Damage, +25% Ranged Weakspot Damage, replenish 10% Toughness each second, and your Spread and Recoil are greatly reduced.\n\nHuman-sized Elite Enemies and Specialist Enemies are highlighted for 6s.\n\nKilling a highlighted Enemy refreshes the duration of its bonuses for 6s.\n\nBase Cooldown: 30s.",
+      "notes": "function: recover_percentage_toughness\n\nstat buffs: \nranged_damage\nranged_weakspot_damage\nranged_impact_modifier\nspread_modifier\nrecoil_modifier\nsway_modifier\nfov_multiplier\n\nbuff keywords:\nstun_immune\nslowdown_immune\nsuppression_immune\nuninterruptible\nranged_alternate_fire_interrupt_immune\ndeterministic_recoil\n\nRanged Stance\n• On activation, forces a swap to ranged weapon playing a short wield animation\n• On activation, adds yellow outlines to all specials and to all human-sized elites (Gunners, Mauler, Plasma Gunner, Radio Operator, Ragers, Shotgunners) for Veteran; specials are highlighted at any distance whereas human-sized elites are highlighted only within 50m of Veteran\n• Grants a plethora of buffs to Veteran: immunity to stuns and slowdowns from both melee and ranged attacks; immunity to suppression; Veteran's attack actions (including being in alt fire mode) cannot be interrupte"
+    },
+    {
+      "id": "veteran_grenade_apply_bleed",
+      "name": "Shredder Frag Grenade",
+      "type": "blitz",
+      "x": 2.49,
+      "y": 5.35,
+      "img": "icons/veteran/veteran_grenade_apply_bleed.png",
+      "exclusiveGroup": "blitz",
+      "description": "Throw a frag grenade that explodes after a short delay. Applies 6 Stacks of Bleed to all Enemies Hit, causing Damage over time.",
+      "notes": "Starting version: (Frag Grenade)\nThrows a frag grenade that explodes.\n\n• Fuse time: 1.7s\n• Max velocity: 30 (aimed, quick throw), 8 (underhand)\n• Deals very low direct impact damage\n• Suppression radius (explosion): 15m\n• Explosion radius: 10m (max), 2m (epicenter)\n• Explosion damage: enemies inside epicenter will take more damage, enemies between epicenter and max radius will take less damage depending on distance; base damage epicenter: 500, base damage between epicenter and max radius: 200 (decreases to 0 at max radius); explosion damage is increased by 'rending' / 'brittleness', by Skullcrusher blessing debuff (while staggered), by Combat Stimm, and by damage buffs from Bring it Down!, Close Quarters Killzone (if within 30m to the enemy), Competitive Urge, Covering Fire (if applied to Veteran by another Veteran), Exploit Weakness, Focus Target! (if tagged), Grenade Tinkerer, Infiltra"
+    },
+    {
+      "id": "veteran_krak_grenade",
+      "name": "Krak Grenade",
+      "type": "blitz",
+      "x": 4.7,
+      "y": 5.35,
+      "img": "icons/veteran/veteran_krak_grenade.png",
+      "exclusiveGroup": "blitz",
+      "description": "Throw a grenade that deals devastating Damage. Sticks to Flak Armoured, Carapace Armoured & Unyielding Enemies.",
+      "notes": "Throws a grenade that can home in only on Carapace armor and that always sticks to armor types Carapace, Flak, and Unyielding before it explodes for high single target damage.\n\n• Fuse time: 1s (thrown), 1s (stuck on target)\n• Max velocity: 30 (aimed, quick throw), 8 (underhand)\n• Deals very low direct impact damage\n• Suppression radius (explosion): 6m\n• Explosion radius: 1.5m (epicenter), 5m (max)\n• Explosion damage: enemies inside epicenter will take more damage, enemies between epicenter and max radius will take less damage depending on distance, enemies that the grenade sticks to always take epicenter damage; base damage epicenter: 2400, base damage between epicenter and max radius: 500 (decreases to 0 at max radius); explosion damage is reduced by 20% against enemies that are considered bosses, and increased by 'rending' / 'brittleness', by Skullcrusher blessing debuff (while stagger"
+    },
+    {
+      "id": "veteran_smoke_grenade",
+      "name": "Smoke Grenade",
+      "type": "blitz",
+      "x": 6.91,
+      "y": 5.35,
+      "img": "icons/veteran/veteran_smoke_grenade.png",
+      "exclusiveGroup": "blitz",
+      "description": "Throw a grenade that creates a lingering smoke cloud for 15s. The cloud blocks line of sight for most enemies and reduces the sight range of enemies inside it.",
+      "notes": "Throws a grenade that explodes creating a smoke cloud. The smoke affects enemy perception.\n\nbuff keywords: \nconcealed\nhud_nameplates_disabled\n\n• Fuse time: 1.5s\n• Max velocity: 30 (aimed, quick throw), 8 (underhand)\n• Deals very low direct impact damage\n• Initial explosion deals no damage and very light stagger, 10m radius\n• Suppression radius (explosion): 15m\n• Smoke cloud: 5.5m radius, lasts for 15s (+0.5s when leaving smoke or when smoke ends); disables HUD nameplates of allies\n• Enemy perception: Players inside the smoke's area of effect are considered concealed, which reduces the distance requirement of enemies during target selection to 5m; this limits the effective range within which unaggroed enemies can detect a player; against an aggroed enemy who is in melee combat, the smoke has no effect; against an aggroed enemy who is in ranged combat, the smoke volume blocks line of sight"
+    },
+    {
+      "id": "veteran_aura_gain_ammo_on_elite_kill_improved",
+      "name": "Survivalist",
+      "type": "aura",
+      "x": 2.49,
+      "y": 12.18,
+      "img": "icons/veteran/veteran_aura_gain_ammo_on_elite_kill_improved.png",
+      "exclusiveGroup": "aura",
+      "description": "Replenish 0.5% Ammo for you and Allies in Coherency whenever any of you Kill an Elite or Specialist Enemy. This can only occur once every 5s.",
+      "notes": "Whenever an elite or special dies to Veteran or an ally who is in coherency with Veteran, replenishes a fixed percentage of max ammo in reserve for Veteran and allies who are in coherency with Veteran; has an internal cooldown of 5s. Allies receive ammo based on their respective max ammo in reserve. Multiple Veterans spread their replenished ammo amounts separately. Does not stack with the same aura version from another Veteran.\n\nFor example, with a weapon that has 180 bullets max ammo in reserve: On the first proc, Veteran regains 180×0.005=0.9 bullets which is rounded down to 0; the leftover amount of 0.9 is carried over to the next proc. On the second proc, Veteran regains 180×0.005+0.9=1.8 bullets which is rounded down to 1; the leftover amount of 1.8-1=0.8 is once again carried over to the next proc, and so on. This means, in this case, Veteran gets 0 bullets on the first proc, 1 bu"
+    },
+    {
+      "id": "veteran_increased_damage_coherency",
+      "name": "Fire Team",
+      "type": "aura",
+      "x": 4.7,
+      "y": 12.18,
+      "img": "icons/veteran/veteran_increased_damage_coherency.png",
+      "exclusiveGroup": "aura",
+      "description": "+7.5% Damage for you and Allies in Coherency.",
+      "notes": "stat buff: damage\n\nIncreases any damage by 7.5% for Veteran and allies who are in coherency with Veteran. Stacks additively with other damage buffs, and multiplicatively with power level buffs. Does not stack with the same aura from another Veteran."
+    },
+    {
+      "id": "veteran_movement_speed_coherency",
+      "name": "Close and Kill",
+      "type": "aura",
+      "x": 6.91,
+      "y": 12.18,
+      "img": "icons/veteran/veteran_movement_speed_coherency.png",
+      "exclusiveGroup": "aura",
+      "description": "+7.5% Movement Speed for you and Allies in Coherency.",
+      "notes": "stat buff: movement_speed\n\nIncreases movement speed by 7.5% for Veteran and allies who are in coherency with Veteran. Stacks additively with movement speed buffs from Duck and Dive, Infiltrate, Leave No One Behind, and weapon blessings like Rev it Up. Does not stack with the same aura from another Veteran."
+    },
+    {
+      "id": "veteran_combat_ability_elite_and_special_outlines",
+      "name": "Executioner's Stance",
+      "type": "ability",
+      "x": 2.21,
+      "y": 14.56,
+      "img": "icons/veteran/veteran_combat_ability_elite_and_special_outlines.png",
+      "exclusiveGroup": "combat",
+      "description": "Enter Ranged Stance for 5s. When in Ranged Stance you instantly equip your ranged weapon, deal +25% Ranged Damage, +25% Ranged Weakspot Damage, replenish 10% Toughness each second, and your Spread and Recoil are greatly reduced.\n\nHuman-sized Elite Enemies and Specialist Enemies are highlighted for 6s.\n\nKilling a highlighted Enemy refreshes the duration of its bonuses for 6s.\n\nBase Cooldown: 30s.",
+      "notes": "function: recover_percentage_toughness\n\nstat buffs: \nranged_damage\nranged_weakspot_damage\nranged_impact_modifier\nspread_modifier\nrecoil_modifier\nsway_modifier\nfov_multiplier\n\nbuff keywords:\nstun_immune\nslowdown_immune\nsuppression_immune\nuninterruptible\nranged_alternate_fire_interrupt_immune\ndeterministic_recoil\n\nRanged Stance\n• On activation, forces a swap to ranged weapon playing a short wield animation\n• On activation, adds yellow outlines to all specials and to all human-sized elites (Gunners, Mauler, Plasma Gunner, Radio Operator, Ragers, Shotgunners) for Veteran; specials are highlighted at any distance whereas human-sized elites are highlighted only within 50m of Veteran\n• Grants a plethora of buffs to Veteran: immunity to stuns and slowdowns from both melee and ranged attacks; immunity to suppression; Veteran's attack actions (including being in alt fire mode) cannot be interrupte"
+    },
+    {
+      "id": "veteran_combat_ability_stagger_nearby_enemies",
+      "name": "Voice of Command",
+      "type": "ability",
+      "x": 4.7,
+      "y": 14.56,
+      "img": "icons/veteran/veteran_combat_ability_stagger_nearby_enemies.png",
+      "exclusiveGroup": "combat",
+      "description": "Replenishes your Toughness & Staggers all Enemies within 9m.\n\nBase Cooldown 40s.",
+      "notes": "Releases a shout around Veteran.\n\nfunction: recover_max_toughness\n\nUpon activation, sets Veteran's toughness to 100%.\n\nShout:\n• Holding the ability button shows shout range; preview can be block-canceled\n• Radius: 9m\n• Applies stagger to all enemies within radius; stagger strength decreases with range; does not apply to enemies who are already staggered\n• Forces a heavy stagger against enemies if the shout's base stagger strength fails to successfully stagger the target; forced stagger lasts for 2.5s and does not apply to enemies who are already staggered; Captains/Twins can only be staggered without void shield"
+    },
+    {
+      "id": "veteran_invisibility_on_combat_ability",
+      "name": "Infiltrate",
+      "type": "ability",
+      "x": 7.18,
+      "y": 14.56,
+      "img": "icons/veteran/veteran_invisibility_on_combat_ability.png",
+      "exclusiveGroup": "combat",
+      "description": "Replenish all Toughness and enter Stealth for 8s, gaining +25% Movement Speed. Leaving Stealth Suppresses nearby Enemies. While in Stealth, and for 8s afterwards, you have +30% damage. Attacking makes you leave Stealth.\n\nBase Cooldown: 40s.",
+      "notes": "buff keyword: invisible\n\nstat buffs: \nmovement_speed\ndamage\n\nfunction: recover_max_toughness\n\nSets Veteran's toughness to 100% upon activation.\n\nStealth:\n• Become invisible for 8s dropping all enemy aggro: melee enemies reaggro immediately to another target if possible; firing ranged enemies stop shooting, then reaggro if possible; Daemonhosts and Pack Master keep aggro once they are locked on a player\n• Can still take damage during invisibility\n• Stealth breaks on: hitting enemies with a melee attack; any ranged attack; throwing a grenade (quickthrow or aimed); finishing a rescue/revive/pull up/free from net action\n• Stealth does not break on: throwing a grenade (underhand; Krak Grenades do break stealth on underhand throws if the projectile hits an enemy); pushing enemies; using stimms (on self or team mates); exploding grenades that have been thrown before going invisible; active DoT"
+    },
+    {
+      "id": "veteran_extra_grenade",
+      "name": "Grenadier",
+      "type": "subnode",
+      "x": 3.06,
+      "y": 6.56,
+      "img": "icons/veteran/veteran_extra_grenade.png",
+      "description": "You can carry 1 extra Grenade(s). 20% chance to throw an additional Grenade (this still only consumes a single Grenade).",
+      "notes": "stat buffs: \nextra_max_amount_of_grenades\nextra_grenade_throw_chance\n\nThis talent does two things:\n\n(1) Allows Veteran to carry 1 more grenade; stacks additively with the 'Enhanced Blitz' difficulty mutator that adds another 2 grenades to Veteran's maximum grenade capacity.\n\n(2) Grants Veteran a 20% chance to throw one additional grenade when throwing grenades; does not interact with the 'Enhanced Blitz' difficulty mutator. The twinned grenade's fuse time is increased by 0.3s."
+    },
+    {
+      "id": "veteran_replenish_grenades",
+      "name": "Demolition Stockpile",
+      "type": "subnode",
+      "x": 4.72,
+      "y": 6.56,
+      "img": "icons/veteran/veteran_replenish_grenades.png",
+      "description": "Replenish 1 grenade(s) at set intervals.\nSmoke Grenade every 60s.\nShredder Frag Grenade every 60s.\nKrak Grenade every 90s.",
+      "notes": "Recharges 1 Shredder Frag Grenade or 1 Smoke Grenade every 60 seconds; and 1 Krak Grenade every 90s. Does not interact with the 'Enhanced Blitz' difficulty mutator."
+    },
+    {
+      "id": "veteran_improved_grenades",
+      "name": "Grenade Tinkerer",
+      "type": "subnode",
+      "x": 6.38,
+      "y": 6.56,
+      "img": "icons/veteran/veteran_improved_grenades.png",
+      "description": "Improve your chosen Grenade.\n\nKrak Grenade: +75% Damage.\nFrag Grenade: +25% Damage & Radius.\nSmoke Grenade: +100% Duration.",
+      "notes": "stat buffs: \nkrak_damage\nfrag_damage\nexplosion_radius_modifier_frag\nsmoke_fog_duration_modifier\n\nIncreases the explosion damage of Krak Grenade by 75%; increases the explosion damage of Shredder Frag Grenade by 25% (does not affect Bleed applied by the explosion), and increases the radii of its epicenter and max range by 25% to 2.5m and 12.5m respectively; increases the cloud duration of Smoke Grenade from 15s to 30s.\n\nThe grenade damage buffs stack additively with damage buffs from Bring it Down!, Close Quarters Killzone (if within 30m to the enemy), Competitive Urge, Covering Fire (if applied to Veteran by another Veteran), Exploit Weakness, Infiltrate (if thrown while invisible), Redirect Fire!, Skirmisher, Superiority Complex (against elites), and aura Fire Team."
+    },
+    {
+      "id": "veteran_combat_ability_coherency_outlines",
+      "name": "Enhanced Target Priority",
+      "type": "subnode",
+      "x": 1.11,
+      "y": 14.56,
+      "img": "icons/veteran/veteran_combat_ability_coherency_outlines.png",
+      "requiresAll": [
+        "veteran_combat_ability_elite_and_special_outlines"
+      ],
+      "description": "Executioner's Stance now outlines Elite & Specialist Enemies for Allies in Coherency for 5s.",
+      "notes": "Enables Executioner's Stance's outlines on specials and human-sized elites to be visible to allies who are in coherency with Veteran. Whenever Veteran refreshes Executioner's Stance's active duration, the outlines visible to allies in coherency are also refreshed."
+    },
+    {
+      "id": "veteran_combat_ability_increase_and_restore_toughness_to_coherency",
+      "name": "Duty and Honour",
+      "type": "subnode",
+      "x": 3.59,
+      "y": 14.56,
+      "img": "icons/veteran/veteran_combat_ability_increase_and_restore_toughness_to_coherency.png",
+      "requiresAll": [
+        "veteran_combat_ability_stagger_nearby_enemies"
+      ],
+      "description": "Voice of Command now also provides you and Allies in Coherency with +75 Toughness for 10s. This can exceed your maximum Toughness.",
+      "notes": "stat buff: toughness_bonus_flat\n\nEnables the shout of Voice of Command to do two things:\n\n(1) For Veteran, adds 75 bonus toughness (yellow), in addition to setting Veteran's toughness to 100%. \n\n(2) For allies who are in coherency with Veteran, adds 75 toughness upon activation if their toughness is below 100%. If their toughness is at or above 100%, adds 75 bonus toughness (yellow) to allies.\n\nVeteran's bonus toughness lasts for 10s, stacks additively with itself and with bonus toughness from Sister Novitiate's Icon of Purity and Zealot's Chorus of Spiritual Fortitude. It temporarily increases a character's maximum amount of toughness and can be replenished by melee kills, respective talents, and weapon blessings.\n\nSince the application of bonus toughness to allies is based on coherency, Born Leader increases the effective range of this talent."
+    },
+    {
+      "id": "veteran_combat_ability_revive_nearby_allies",
+      "name": "Only In Death Does Duty End",
+      "type": "subnode",
+      "x": 5.8,
+      "y": 14.56,
+      "img": "icons/veteran/veteran_combat_ability_revive_nearby_allies.png",
+      "requiresAll": [
+        "veteran_combat_ability_stagger_nearby_enemies"
+      ],
+      "description": "Voice of Command revives Knocked Down Allies within Radius.",
+      "notes": "Enables the shout of Voice of Command to revive knocked down allies within its radius; this revive effect ignores map geometry and has a fixed duration of 1.5s. Allies who are not in the shout's 9m radius do not get revived; coherency is irrelevant."
+    },
+    {
+      "id": "veteran_combat_ability_extra_charge",
+      "name": "Overwatch",
+      "type": "subnode",
+      "x": 8.29,
+      "y": 14.56,
+      "img": "icons/veteran/veteran_combat_ability_extra_charge.png",
+      "requiresAll": [
+        "veteran_invisibility_on_combat_ability"
+      ],
+      "description": "Your Combat Ability gain +1 charge, but +33% Cooldown.",
+      "notes": "stat buffs: \nability_extra_charges\ncombat_ability_resource_cost_per_use_modifier\n\nAdds a second charge to the combat ability. The cooldown of the second charge only starts after the first charge finished its cooldown.\n\nAlso increases Infiltrate's maximum cooldown by 33% to 53.2s; this max cooldown increase stacks additively with max cooldown reductions from Psyker's aura Seer's Presence and the difficulty mutators that reduce combat ability cooldowns by 20%.\n\nFor example, a Veteran with this talent playing the Maelstrom mutator (-0.2) with a Psyker who has the cooldown aura (-0.1) will have an Infiltrate max cooldown of 40×(1+0.33-0.3)=41.2 seconds."
+    },
+    {
+      "id": "veteran_combat_ability_ranged_roamer_outlines",
+      "name": "Counter-Fire",
+      "type": "subnode",
+      "x": 1.38,
+      "y": 15.45,
+      "img": "icons/veteran/veteran_combat_ability_ranged_roamer_outlines.png",
+      "exclusiveGroup": "stance_1",
+      "requiresAll": [
+        "veteran_combat_ability_elite_and_special_outlines"
+      ],
+      "description": "Executioner's Stance now outlines all human-sized Ranged Enemies.",
+      "notes": "In addition to all specials and human-sized elites, enables Executioner's Stance to add outlines to Scab/Dreg Stalker and Scab Shooter."
+    },
+    {
+      "id": "veteran_reduced_threat_after_combat_ability",
+      "name": "Low Profile",
+      "type": "subnode",
+      "x": 8.01,
+      "y": 15.45,
+      "img": "icons/veteran/veteran_reduced_threat_after_combat_ability.png",
+      "requiresAll": [
+        "veteran_invisibility_on_combat_ability"
+      ],
+      "description": "-90% Threat for 10s on leaving Stealth.",
+      "notes": "stat buff: threat_weight_multiplier\n\nWhen invisibility ends, grants a threat weight reduction of 90% for 10s. Generally, there are multiple weight factors (e.g. distance, number of occupied slots, being disabled, being targeted by a monster, etc) that are used during combat to calculate the score which determines the enemy target selection of player units. This talent grants a weight multiplier which manipulates that overall score in the player's favor to make it less likely to be targeted by enemies."
+    },
+    {
+      "id": "veteran_combat_ability_ogryn_outlines",
+      "name": "The Bigger they Are ...",
+      "type": "subnode",
+      "x": 2.21,
+      "y": 15.75,
+      "img": "icons/veteran/veteran_combat_ability_ogryn_outlines.png",
+      "exclusiveGroup": "stance_1",
+      "requiresAll": [
+        "veteran_combat_ability_elite_and_special_outlines"
+      ],
+      "description": "Executioner's Stance now outlines all Ogryn, Captain, and Monstrosity Enemies and has its duration increased to 9s.",
+      "notes": "This talent does two things: \n\n(1) In addition to all specials and human-sized elites, enables Executioner's Stance to add outlines to enemies with the ogryn tag (Bulwark, Crusher, Pack Master, Reaper), to enemies with the monster tag (Beast of Nurgle, Chaos Spawn, Daemonhosts, Pack Master, Plague Ogryn, Prophet of Decay), and to enemies with the captain / cultist_captain tag (Captains, Twins). \n\n(2) Increases Executioner's Stance's duration of 6s to 9s."
+    },
+    {
+      "id": "veteran_toughness_bonus_leaving_invisibility",
+      "name": "Hunter's Resolve",
+      "type": "subnode",
+      "x": 7.18,
+      "y": 15.75,
+      "img": "icons/veteran/veteran_toughness_bonus_leaving_invisibility.png",
+      "requiresAll": [
+        "veteran_invisibility_on_combat_ability"
+      ],
+      "description": "Infiltrate provides +50% Toughness Damage Reduction for 10s on leaving Stealth.",
+      "notes": "stat buff: toughness_damage_taken_multiplier\n\nUpon combat ability use, immediately grants 50% toughness damage reduction; the 10s duration starts when invisibility ends. Stacks multiplicatively with other damage reduction buffs."
+    },
+    {
+      "id": "veteran_increased_weakspot_power_after_combat_ability",
+      "name": "Marksman",
+      "type": "subnode",
+      "x": 3.59,
+      "y": 16.05,
+      "img": "icons/veteran/veteran_increased_weakspot_power_after_combat_ability.png",
+      "description": "On Ability use, for 10s any Weakspot hits gain +20% Strength.\n\nWhen using Infiltrate, this is applied after leaving Stealth.",
+      "notes": "stat buff: weakspot_power_level_modifier\n\nUpon combat ability use, increases the power level of melee and ranged attacks against weakspots by 20% for 10s. Stacks additively with itself and with other power level buffs, and multiplicatively with damage buffs.\n\n'Power level buffs' increase the base power of attacks which benefits damage, stagger, and cleave (where applicable).\n\nFor Infiltrate, the buff is active immediately, only the duration starts when invisibility ends."
+    },
+    {
+      "id": "veteran_elite_kills_reduce_cooldown",
+      "name": "Tactical Awareness",
+      "type": "subnode",
+      "x": 4.7,
+      "y": 16.05,
+      "img": "icons/veteran/veteran_elite_kills_reduce_cooldown.png",
+      "description": "+100% Cooldown Regeneration for 3s on Specialist Enemy Kill.",
+      "notes": "function: restore_ability_resource\n\nKilling a special reduces Veteran's remaining ability cooldown by 1s per second for 3 seconds in addition to Veteran's base combat ability cooldown rate of 1s per second. This results in a total cooldown reduction of 6s per proc by default (3s from base rate + 3×1s from talent). Can be refreshed during active duration.\n\nProcs separately from the base regen rate increase of curio stat Combat Ability Regeneration and the remaining cooldown reduction effect of Concentration Stimm (3s per second)."
+    },
+    {
+      "id": "veteran_increased_close_damage_after_combat_ability",
+      "name": "Close Quarters Killzone",
+      "type": "subnode",
+      "x": 5.8,
+      "y": 16.05,
+      "img": "icons/veteran/veteran_increased_close_damage_after_combat_ability.png",
+      "description": "+15% Close Damage for 10s on Combat Ability use.\n\nWhen using Infiltrate, this begins on leaving Stealth.",
+      "notes": "stat buff: damage_near\n\nUpon combat ability use, increases any damage by 15% for 10s against enemies within a 12.5m radius. Stacks additively with itself and with other damage buffs, and multiplicatively with power level buffs. Beyond 12.5m, the damage buff falls off convexly[i.imgur.com](dropping off sharply at first, then leveling out) until it loses its effect entirely at 30m:\n\nThis also increases the damage of explosions and DoTs as long as Veteran stays within 30m to the enemy.\n\nFor Infiltrate, the buff is active immediately, only the duration starts when invisibility ends."
+    },
+    {
+      "id": "veteran_replenish_toughness_on_weakspot_kill",
+      "name": "Exhilarating Takedown",
+      "type": "talent",
+      "x": 2.49,
+      "y": 1.49,
+      "img": "icons/veteran/veteran_replenish_toughness_on_weakspot_kill.png",
+      "description": "Replenish 15% Toughness and gain +10% Toughness Damage Reduction for 8s on Ranged Weakspot Kill. Stacks 3 times. Stacks decay one at a time.",
+      "notes": "function: recover_percentage_toughness\n\nstat buff: toughness_damage_taken_multiplier\n\nKilling enemies with ranged weakspot hits does two things:\n\n(1) Replenishes 15% of maximum toughness; can proc multiple times per shot when cleaving. The effectiveness of this toughness replenishment is affected by Tunnel Vision and certain player debuffs like toxic gas.\n\n(2) Grants stacks (up to 3); stacks last for 8s, can be refreshed during active duration, and are dropped ony by one. Per stack, grants 10% toughness damage reduction; stacks multiplicatively with itself, up to 27.1% at max stacks (1-0.9³=0.271), and with other damage reduction buffs."
+    },
+    {
+      "id": "veteran_elite_kills_replenish_toughness",
+      "name": "Confirmed Kill",
+      "type": "talent",
+      "x": 4.7,
+      "y": 1.49,
+      "img": "icons/veteran/veteran_elite_kills_replenish_toughness.png",
+      "description": "Replenish 10% Toughness on Elite or Specialist Enemy Kill, and a further 20% Toughness over 10s.",
+      "notes": "function: recover_percentage_toughness\n\nKilling an elite or a special does two things:\n\n(1) Immediately replenishes 10% of maximum toughness per kill; can proc multiple times when cleaving.\n\n(2) Additionally per kill, replenishes 2% of maximum toughness per second for 10s. This replenishment over time effect can proc multiple times when cleaving and stacks without a cap (the default HUD displays only up to 15 buff icons at once).\n\nThe effectiveness of this talent's toughness replenishment is affected by Tunnel Vision and certain player debuffs like toxic gas."
+    },
+    {
+      "id": "veteran_all_kills_replenish_toughness",
+      "name": "Out for Blood",
+      "type": "talent",
+      "x": 6.91,
+      "y": 1.49,
+      "img": "icons/veteran/veteran_all_kills_replenish_toughness.png",
+      "description": "Your Kills Replenish an additional 5% Toughness.",
+      "notes": "function: recover_percentage_toughness\n\nReplenishes 5% of maximum toughness on any kill; procs on melee and ranged kills as well as on kills from explosions and DoTs. Procs in addition to weapon blessings like Inspiring Barrage, Reassuringly Accurate, Gloryhunter.\n\nFor example, when the talent procs on a melee kill, it replenishes 5% of maximum toughness in addition to Veteran's base 5% of max toughness gained on melee kill. So killing three enemies with a melee attack with 184 max toughness, Veteran would replenish 184×(0.15+0.15)=55.2 toughness (HUD rounds: 56).\n\nThe effectiveness of this talent's toughness replenishment is affected by Tunnel Vision and certain player debuffs like toxic gas."
+    },
+    {
+      "id": "veteran_reload_speed_on_elite_kill",
+      "name": "Volley Adept",
+      "type": "talent",
+      "x": 2.21,
+      "y": 2.97,
+      "img": "icons/veteran/veteran_reload_speed_on_elite_kill.png",
+      "description": "+30% Reload Speed on Elite & Specialist Enemy Kill.",
+      "notes": "stat buff: reload_speed\n\nKilling an elite or special increases reload animation speed by 30%. The buff is held until consumed upon reloading. Stacks additively with reload speed buffs from Marksman's Focus, Tactical Reload, Weapons Specialist, weapon perks, weapon blessings, and Celerity Stimm.\n\nThis also increases the speed of the loading special action of Combat Shotguns."
+    },
+    {
+      "id": "veteran_increased_damage_based_on_range",
+      "name": "Longshot",
+      "type": "talent",
+      "x": 3.59,
+      "y": 2.97,
+      "img": "icons/veteran/veteran_increased_damage_based_on_range.png",
+      "description": "You deal +10% Ranged Damage to targets within 12.5m and up to +25% Ranged Damage to targets further away. Maximum bonus at 30m.",
+      "notes": "stat buffs: \nranged_damage\nranged_damage_far\n\nIncreases ranged damage by 10% at all distances; stacks additively with other damage buffs, and multiplicatively with power level buffs. Against targets beyond 12.5m, increases ranged damage by up to 25%, scaling concavely[i.imgur.com]over distance (rising sharply at first, then leveling out):"
+    },
+    {
+      "id": "veteran_replenish_toughness_and_boost_allies",
+      "name": "Covering Fire",
+      "type": "talent",
+      "x": 4.7,
+      "y": 2.97,
+      "img": "icons/veteran/veteran_replenish_toughness_and_boost_allies.png",
+      "description": "When you kill an Enemy with a Ranged Attack, Allies within 8 metres of the target Replenish 15% Toughness & receive +15% to all Base Damage  for 6s.",
+      "notes": "function: recover_percentage_toughness\n\nstat buff: damage\n\nWhenever Veteran kills an enemy with a ranged attack, the ally who is closest to the killed enemy within 8m replenishes 15% of their maximum toughness. The effectiveness of this toughness replenishment is affected (on the ally's side) by toughness replenishment buffs and certain player debuffs like toxic gas.\n\nAlso increases any damage by 15% for the affected ally for 6s; can be refreshed during active duration. Stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\nThere is currently a bug: The talent can proc for allies who are not the closest to the killed enemy and who are way outside the 8m radius."
+    },
+    {
+      "id": "veteran_reduce_swap_time",
+      "name": "One Motion",
+      "type": "talent",
+      "x": 5.8,
+      "y": 2.97,
+      "img": "icons/veteran/veteran_reduce_swap_time.png",
+      "description": "+50% Weapon Swap Speed.",
+      "notes": "stat buff: wield_speed\n\nIncreases wield speed by 50%. This reduces the time of wielding actions when swapping item slots (weapons, grenades, stimms, med packs, ammo crates, books, etc).\n\nFor example, when switching to Boltgun or Helbore Lasguns in order to enter alt fire (right-click), it takes 1.25s (Boltgun) or 0.83s (Helbore Lasgun) until the shooting/charging actions can be started. These times are reduced by the talent to 0.83s and 0.55s respectively. For other weapons, this talent does not provide significant wield time reductions."
+    },
+    {
+      "id": "veteran_faster_reload_on_non_empty_clips",
+      "name": "Tactical Reload",
+      "type": "talent",
+      "x": 7.18,
+      "y": 2.97,
+      "img": "icons/veteran/veteran_faster_reload_on_non_empty_clips.png",
+      "description": "+25% Reload Speed if your weapon contains Ammo.",
+      "notes": "stat buff: reload_speed\n\nIncreases reload animation speed by 25% if the current ammo count in clip is above 0 when reloading. Stacks additively with reload speed buffs from Marksman's Focus, Volley Adept, Weapons Specialist, weapon perks, weapon blessings, and Celerity Stimm.\n\nThis also increases the speed of the loading special action of Combat Shotguns."
+    },
+    {
+      "id": "veteran_reduced_toughness_damage_in_coherency",
+      "name": "Close Order Drill",
+      "type": "talent",
+      "x": 4.7,
+      "y": 4.16,
+      "img": "icons/veteran/veteran_reduced_toughness_damage_in_coherency.png",
+      "description": "Up to +33% Toughness Damage Reduction the more Allies in Coherency.",
+      "notes": "stat buff: toughness_damage_taken_multiplier\n\nReduces toughness damage taken by 11% per ally in coherency. Stacks linearly with itself (i.e. 2 allies = 22%, 3 = 33% toughness damage reduction), and multiplicatively with other damage reduction buffs."
+    },
+    {
+      "id": "veteran_increase_damage_vs_elites",
+      "name": "Superiority Complex",
+      "type": "talent",
+      "x": 2.49,
+      "y": 7.73,
+      "img": "icons/veteran/veteran_increase_damage_vs_elites.png",
+      "description": "+15% Base Damage (Elite Enemies).",
+      "notes": "stat buff: damage_vs_elites\n\nIncreases any damage against elites by 15%; stacks additively with other damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "veteran_tdr_on_high_toughness",
+      "name": "Iron Will",
+      "type": "talent",
+      "x": 4.7,
+      "y": 7.73,
+      "img": "icons/veteran/veteran_tdr_on_high_toughness.png",
+      "description": "+50% Reduced Toughness Damage if above 75% Toughness.",
+      "notes": "stat buff: toughness_damage_taken_multiplier\n\nWhile above 75% of maximum toughness, grants 50% toughness damage reduction; stacks multiplicatively with other damage reduction buffs. \n\nIf Veteran has bonus toughness (yellow) from Duty and Honour or Zealot's Chorus of Spiritual Fortitude, the talent considers the temporary new maximum for its 75% activation threshold. For example, with 198 max toughness, the talent will be active as long as Veteran is above 198×0.75=148.5 toughness; however, with 50 bonus toughness, the new temporary threshold is (198+50)×0.75=186 toughness. This temporary threshold lasts until the duration of bonus toughness expires."
+    },
+    {
+      "id": "veteran_attack_speed",
+      "name": "Trench Fighter Drill",
+      "type": "talent",
+      "x": 6.91,
+      "y": 7.73,
+      "img": "icons/veteran/veteran_attack_speed.png",
+      "description": "+10% Melee Attack Speed.",
+      "notes": "stat buff: melee_attack_speed\n\nIncreases melee weapon attack animation speed by 10%. Stacks additively with related buffs from Weapons Specialist and Celerity Stimm."
+    },
+    {
+      "id": "veteran_better_deployables",
+      "name": "Field Improvisation",
+      "type": "talent",
+      "x": 4.7,
+      "y": 8.92,
+      "img": "icons/veteran/veteran_better_deployables.png",
+      "description": "Ammo Crates also restore Grenades. Medi-Packs Heal +100% faster, cleanse Corruption & Replenish 1% Toughness per second.",
+      "notes": "buff keywords: \nimproved_ammo_pickups\nimproved_medical_crate\n\nfunctions: \nreduce_permanent_damage\nrecover_percentage_toughness\n\nUpgrades the properties of ammo crates and med packs deployed by any player:\n\n(1) Allows ammo crates to also restore all grenades to players. For ammo crates to grant this effect, Veteran is required to be 'alive' (this includes being knocked down and waiting for rescue after respawn) whenever a player interacts with the crate.\n\n(2) Allows med packs to heal corruption damage up to the next health segment, to double their healing rate from 6% of max health per second to 12%, and to replenish 1% of maximum toughness per second. The toughness replenishment is also active while on full health. For med packs to be upgraded, Veteran is required to be 'alive' (this includes being knocked down and waiting for rescue after respawn) whenever the med pack is initially depl"
+    },
+    {
+      "id": "veteran_increased_ranged_cleave",
+      "name": "Withering Fire",
+      "type": "talent",
+      "x": 2.49,
+      "y": 9.81,
+      "img": "icons/veteran/veteran_increased_ranged_cleave.png",
+      "description": "+50% Ranged Cleave.",
+      "notes": "stat buff: ranged_max_hit_mass_attack_modifier\n\nIncreases the maximum hit mass limit of ranged attacks by 50%, thereby allowing ranged attacks to cleave more enemies; stacks additively with other related cleave buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "veteran_bonus_crit_chance_on_ammo",
+      "name": "Opening Salvo",
+      "type": "talent",
+      "x": 3.87,
+      "y": 9.81,
+      "img": "icons/veteran/veteran_bonus_crit_chance_on_ammo.png",
+      "description": "The first 20% Ammo after a Reload has +10% Ranged Critical Hit Chance.",
+      "notes": "stat buff: ranged_critical_strike_chance\n\nGrants 10% additional crit chance to ranged attacks as long as the ammo count in the current clip is at or above 80%. For example, with a weapon that has a clip size of 43 rounds, the additional crit chance is granted for the first 9 rounds (i.e. as long as the current ammo in clip percentage is greater or equal to 0.8; 35/43=0.81 but 34/43=0.79)."
+    },
+    {
+      "id": "veteran_increased_damage_when_flanking",
+      "name": "Covert Operative",
+      "type": "talent",
+      "x": 5.53,
+      "y": 9.81,
+      "img": "icons/veteran/veteran_increased_damage_when_flanking.png",
+      "description": "+30% Damage to Ranged Backstab Attacks.",
+      "notes": "buff keyword: allow_flanking\n\nstat buff: flanking_damage\n\nEnables flanking. Increases damage by 30% when flanking; stacks additively with the flanking damage buff from Raking Fire weapon blessing, and multiplicatively with other damage buffs and power level buffs. \n\n'Flanking' refers to ranged attacks executed from within a specific angle[i.imgur.com]behind an enemy's back."
+    },
+    {
+      "id": "veteran_hits_cause_bleed",
+      "name": "Serrated Blade",
+      "type": "talent",
+      "x": 6.91,
+      "y": 9.81,
+      "img": "icons/veteran/veteran_hits_cause_bleed.png",
+      "description": "2 Stack(s) of Bleed to the target on Melee Hit.",
+      "notes": "Hitting enemies with melee attacks (including melee special actions of ranged weapons) applies 2 stacks of Bleed; up to 16 max Bleed stacks on a target. Can't apply Bleed through shields.\n\nFor details on Bleed, see 'Damage over Time Effects' section."
+    },
+    {
+      "id": "veteran_replenish_toughness_outside_melee",
+      "name": "Catch a Breath",
+      "type": "talent",
+      "x": 4.7,
+      "y": 11.0,
+      "img": "icons/veteran/veteran_replenish_toughness_outside_melee.png",
+      "description": "When you haven't been the target of a Melee Attack for 5s, you start to replenish 5% Toughness per second.",
+      "notes": "function: recover_percentage_toughness\n\nIf not on cooldown, replenishes 5% of maximum toughness every second; the effectiveness of this toughness replenishment is affected by Tunnel Vision and certain player debuffs like toxic gas. The talent goes on cooldown for 5s after Veteran has taken a melee hit or has blocked any enemy melee attack. Does not interact with coherency toughness regeneration.\n\nThere is currently a visual bug: Only when connected to game servers, the buff icon does not get updated. It will always show as 'active' in the buff bar. The actual buff provided by the talent (toughness replenished over time) does get activated and deactivated as expected."
+    },
+    {
+      "id": "base_toughness_damage_reduction_node_buff_medium_1",
+      "name": "Toughness Damage Reduction",
+      "type": "stat",
+      "x": 3.59,
+      "y": 13.37,
+      "img": "icons/veteran/base_toughness_damage_reduction_node_buff_medium_1.png",
+      "description": "+10% Toughness Damage Reduction.",
+      "notes": "stat buff: toughness_damage_taken_modifier\n\nGrants 10% toughness damage reduction. Stacks multiplicatively with other damage reduction buffs.\n\nAvailability on tree: 1"
+    },
+    {
+      "id": "base_toughness_node_buff_medium_2",
+      "name": "Toughness Boost",
+      "type": "stat",
+      "x": 4.7,
+      "y": 13.37,
+      "img": "icons/veteran/base_toughness_node_buff_medium_2.png",
+      "description": "+25 Toughness.",
+      "notes": "stat buff: toughness\n\nAdds 25 to Veteran's base maximum toughness of 120 thereby increasing Veteran's max toughness.\n\nCurrent max toughness is multiplied by the toughness percentage buffs from curios. For example, at 145 max toughness (Veteran's base 120 and the +25 toughness node) with one +15% toughness curio with a +4% toughness perk, Veteran's max toughness of 145 is increased by 145×(0.15+0.04)=27.55 to 172.55 toughness (HUD rounds up: 173).\n\nA character's maximum toughness is the base value that is used in toughness replenished calculations of most talents and blessings.\n\nAvailability on tree: 1"
+    },
+    {
+      "id": "base_melee_damage_node_buff_high_2",
+      "name": "Melee Damage Boost",
+      "type": "stat",
+      "x": 5.8,
+      "y": 13.37,
+      "img": "icons/veteran/base_melee_damage_node_buff_high_2.png",
+      "description": "+15% Melee Damage.",
+      "notes": "stat buff: melee_damage\n\nIncreases the damage of melee attacks by 15%. This also applies to melee special actions of ranged weapons. Stacks additively with other related damage buffs, and multiplicatively with power level buffs.\n\nAvailability on tree: 1"
+    },
+    {
+      "id": "veteran_ads_drain_stamina",
+      "name": "Deadshot",
+      "type": "talent",
+      "x": 2.49,
+      "y": 17.24,
+      "img": "icons/veteran/veteran_ads_drain_stamina.png",
+      "description": "+25% Critical Chance & +60% Sway Reduction while using your Ranged Weapon's alternate fire, but lose 0.33 Stamina per second and an additional 0.1 per shot.",
+      "notes": "stat buffs: \ncritical_strike_chance\nsway_modifier\nspread_modifier\nrecoil_modifier\n\nWhile aiming down sights and having more than 0 stamina, grants 25% additional crit chance,  60% sway reduction, 19% spread reduction, and 12% recoil reduction; these buffs stack additively with respective buffs from Executioner's Stance; the spread reduction also stacks with the related buff from the Run 'n' Gun weapon blessing; the recoil reduction also stacks with the related buff from the Powderburn weapon blessing.\n\nWhile aiming down sights, drains 0.33 stamina per second and an additional 0.1 stamina per shot. When stamina reaches 0, the talent loses its effect and applies a fixed immediate sway.\n\nFor example, a Veteran with 7 maximum stamina aiming down sights for 5s and shooting twice during this time will have 7-(5×0.33+2×0.1)=5.15 stamina left after the 5s have elapsed; or ~74% as per player HUD."
+    },
+    {
+      "id": "veteran_increased_weakspot_damage",
+      "name": "Precision Strikes",
+      "type": "talent",
+      "x": 3.59,
+      "y": 17.24,
+      "img": "icons/veteran/veteran_increased_weakspot_damage.png",
+      "description": "+30% Weak Spot Damage.",
+      "notes": "stat buff: weakspot_damage\n\nIncreases the weakspot damage of melee and ranged attacks by 30%; stacks additively with other finesse damage buffs, and multiplicatively with non-finesse damage buffs and power level buffs."
+    },
+    {
+      "id": "veteran_big_game_hunter",
+      "name": "Bring it Down!",
+      "type": "talent",
+      "x": 4.7,
+      "y": 17.24,
+      "img": "icons/veteran/veteran_big_game_hunter.png",
+      "description": "+20% Damage (Ogryns & Monstrosities).",
+      "notes": "stat buff: damage_vs_ogryn_and_monsters\n\nIncreases any damage by 20% against enemies with the ogryn tag (Bulwark, Crusher, Pack Master, Reaper) or against enemies with the monster tag (Beast of Nurgle, Chaos Spawn, Daemonhost, Pack Master, Plague Ogryn, Prophet of Decay). Stacks additively with other damage buffs, and multiplicatively with power level buffs. \n\nDoes not buff damage against Captains/Twins who do not have the monster tag."
+    },
+    {
+      "id": "veteran_aura_elite_kills_restore_grenade",
+      "name": "Demolition Team",
+      "type": "talent",
+      "x": 5.8,
+      "y": 17.24,
+      "img": "icons/veteran/veteran_aura_elite_kills_restore_grenade.png",
+      "description": "You have a 5% chance to replenish a Grenade when you or an Ally in Coherency Kills an Elite or Specialist Enemy.",
+      "notes": "Whenever Veteran kills an elite or special, grants a 5% chance to restore 1 grenade to Veteran; procs regardless whether Veteran is in coherency with allies or not. Also grants a 5% chance to restore 1 grenade to Veteran when an ally who is in coherency with Veteran kills an elite or special."
+    },
+    {
+      "id": "veteran_dodging_grants_crit",
+      "name": "Reciprocity",
+      "type": "talent",
+      "x": 6.91,
+      "y": 17.24,
+      "img": "icons/veteran/veteran_dodging_grants_crit.png",
+      "description": "+5% Critical Hit Chance for 8s on successful Dodge. Stacks 5 times.",
+      "notes": "stat buff: critical_strike_chance\n\nSuccessfully dodging enemy melee or ranged attacks (except Gunners, Reaper, Sniper) and disabler attacks (Pox Hound jump, Trapper net, Mutant grab) grants stacks (up to 5); stacks last for 8s and can be refreshed during active duration. Per stack, grants 5% additional crit chance to melee and ranged attacks. 'Successful dodge' means dodging an enemy attack that is locked on the player with an appropriately timed dodge or sliding action.\n\nThe Ghost, Hit & Run, and Stripped Down weapon blessings can proc this talent (only against ranged attacks)."
+    },
+    {
+      "id": "veteran_clip_size",
+      "name": "Lock and Load",
+      "type": "talent",
+      "x": 1.38,
+      "y": 18.42,
+      "img": "icons/veteran/veteran_clip_size.png",
+      "description": "+25% Clip Size, rounded up.",
+      "notes": "stat buff: clip_size_modifier\n\nIncreases Veteran's maximum ammo in clip by 25%, rounds up. For example, Veteran with a weapon that has a max clip size of 45 bullets will now have a clip size of 42×1.25=52.5 bullets which is rounded up to 53."
+    },
+    {
+      "id": "veteran_ammo_increase",
+      "name": "Fully Loaded",
+      "type": "talent",
+      "x": 2.49,
+      "y": 18.42,
+      "img": "icons/veteran/veteran_ammo_increase.png",
+      "description": "+25% Ammo.",
+      "notes": "stat buff: ammo_reserve_capacity\n\nIncreases Veteran's maximum ammo in reserve by 25%, rounds down."
+    },
+    {
+      "id": "veteran_allies_in_coherency_share_toughness_gain",
+      "name": "Born Leader",
+      "type": "talent",
+      "x": 3.59,
+      "y": 18.42,
+      "img": "icons/veteran/veteran_allies_in_coherency_share_toughness_gain.png",
+      "description": "Allies in Coherency Replenish 20% of any Toughness that you Replenish. +50% Coherency radius.",
+      "notes": "function: recover_flat_toughness\n\nstat buff: coherency_radius_modifier\n\nThis talent does two things:\n\n(1) Increases Veteran's base coherency radius of 8m by 50% to 12m.\n\n(2) Spreads 20% of the amount of toughness actively generated by Veteran to allies who are in coherency with Veteran. This effect is always active, even while Veteran is at 100% of maximum toughness, and considers all toughness replenished by melee kills, talents, and weapon blessings. Toughness replenished by coherency regeneration can only be spread if Veteran is not at 100% toughness. Does not stack with the same talent from another Veteran, each Veteran spreads their amounts separately.\n\nThe effectiveness of this talent's toughness replenishment is affected by Tunnel Vision and certain player debuffs like toxic gas."
+    },
+    {
+      "id": "veteran_rending_bonus",
+      "name": "Rending Strikes",
+      "type": "talent",
+      "x": 4.7,
+      "y": 18.42,
+      "img": "icons/veteran/veteran_rending_bonus.png",
+      "description": "Gives +10% Rending to all weapons.",
+      "notes": "stat buff: rending_multiplier\n\nGrants 10% rending to all attacks boosting damage against armor types Carapace, Flak, Maniac, Unyielding (including damage of explosions and DoTs like Bleed and Burn applied by Veteran). Only affects Veteran's own damage. Stacks additively with other rending buffs ('rending') and with rending debuffs that are applied to enemies ('brittleness')."
+    },
+    {
+      "id": "veteran_movement_speed_towards_downed",
+      "name": "Leave No One Behind",
+      "type": "talent",
+      "x": 5.8,
+      "y": 18.42,
+      "img": "icons/veteran/veteran_movement_speed_towards_downed.png",
+      "description": "+20% Assist Speed & Revive Speed. +20% Movement Speed and Stun Immunity when moving towards a Knocked Down or Incapacitated Ally. Whenever you Revive a Knocked Down Ally, they receive +33% Damage Reduction for 5s.",
+      "notes": "stat buffs: \nrevive_speed_modifier\nmovement_speed\ndamage_taken_multiplier\n\nbuff keyword: stun_immune\n\nThis talent does three things:\n\n(1) Always increases Veteran's interaction speed by 20% when reviving knocked down allies, rescuing respawned allies, pulling allies up from ledges, or freeing allies from nets; stacks additively with Revive Speed (Ally) from curios.\n\n(2) Additionally, if an ally is knocked down or incapacitated, grants Veteran immunity to stuns from both melee and ranged attacks and increases movement speed by 20% as long as Veteran is looking towards the ally. The knocked down ally has to be within a 120° angle in front of Veteran; this view check ignores map geometry. The movement speed buff stacks additively with related buffs from Duck and Dive, Infiltrate, aura Close and Kill, and weapon blessings like Rev it Up.\n\n'Incapacitated' includes: netted (by Trapper), pounce"
+    },
+    {
+      "id": "veteran_increased_melee_crit_chance_and_melee_finesse",
+      "name": "Desperado",
+      "type": "talent",
+      "x": 6.91,
+      "y": 18.42,
+      "img": "icons/veteran/veteran_increased_melee_crit_chance_and_melee_finesse.png",
+      "description": "+10% Melee Critical Hit Chance & +25% Melee Finesse Bonus.",
+      "notes": "stat buffs: \nmelee_critical_strike_chance\nmelee_finesse_modifier_bonus\n\nGrants 10% additional crit chance to melee attacks and a finesse damage bonus of 25% to melee attacks boosting crit and weakspot damage; only the finesse bonus also applies to melee special actions of ranged weapons. Crit chance stacks additively with other sources of crit chance; finesse bonus stacks additively with other finesse damage buffs, and multiplicatively with non-finesse damage buffs and power level buffs."
+    },
+    {
+      "id": "veteran_crits_apply_rending",
+      "name": "Exploit Weakness",
+      "type": "talent",
+      "x": 8.01,
+      "y": 18.42,
+      "img": "icons/veteran/veteran_crits_apply_rending.png",
+      "description": "Melee Critical Hits increase Damage by 20% for 6s.",
+      "notes": "stat buff: damage\n\nHitting an enemy with a critical melee attack (including melee special actions of ranged weapons) increases any damage by 20% for 6s; stacks additively with other damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "veteran_ranged_power_out_of_melee",
+      "name": "Kill Zone",
+      "type": "talent",
+      "x": 2.49,
+      "y": 19.61,
+      "img": "icons/veteran/veteran_ranged_power_out_of_melee.png",
+      "description": "+15% Base Ranged Damage when you have avoided Melee Attacks for 8s.",
+      "notes": "stat buff: ranged_damage\n\nIf not on cooldown, increases the damage of ranged attacks by 15%; stacks additively with other damage buffs, and multiplicatively with power level buffs. The talent goes on cooldown for 8s after Veteran has taken a melee hit or has blocked any enemy melee attack.\n\nThere is currently a visual bug: Only when connected to game servers, the buff icon does not get updated. It will always show as 'active' in the buff bar. The actual buff provided by the talent (toughness replenished over time) does get activated and deactivated as expected."
+    },
+    {
+      "id": "veteran_ally_kills_increase_damage",
+      "name": "Competitive Urge",
+      "type": "talent",
+      "x": 3.59,
+      "y": 19.61,
+      "img": "icons/veteran/veteran_ally_kills_increase_damage.png",
+      "description": "2.5% chance of +20% Base Damage, +20% Melee Impact & +20% Suppression for 8s whenever an Ally kills an Enemy.",
+      "notes": "stat buffs: \ndamage\nmelee_impact_modifier\nsuppression_dealt\n\nWhenever an enemy dies to anything but Veteran, there is a 2.5% chance for Veteran to receive a 20% increase to any damage, melee stagger strength, and suppression dealt for 8s; can be refreshed during active duration. The damage buff and stagger buff stack additively with other related buffs, and multiplicatively with power level buffs; the suppression buff stacks additively with Keep Their Heads Down!, Ogryn's aura Coward Culling, and weapon blessing Powderburn."
+    },
+    {
+      "id": "veteran_continous_hits_apply_rending",
+      "name": "Onslaught",
+      "type": "talent",
+      "x": 5.8,
+      "y": 19.61,
+      "img": "icons/veteran/veteran_continous_hits_apply_rending.png",
+      "description": "Continuous hits to a Single Target applies 2.5% Brittleness for 5 seconds to the target. Stacks 16 times.",
+      "notes": "stat buff: rending_multiplier\n\nConsecutive melee and ranged hits against the same target apply a rending debuff stack ('brittleness') to enemies boosting damage against armor types Carapace, Flak, Maniac, Unyielding (including damage of explosions and DoTs); procs on the second hit against the same enemy.\n\nEach stack applies 2.5% rending (up to 40% max at 16 stacks) and lasts for 5s. Stacks additively with other rending debuffs ('brittleness'), and with rending buffs that only boost a character's own damage ('rending').\n\nNote that this talent cannot be procced by Meltagun.\n\nThe following table lists all rending debuffs that are currently in the game. They stack separately with each other in regard to the maximum amount of rending on a target (100%):"
+    },
+    {
+      "id": "veteran_increase_damage_after_sprinting",
+      "name": "Skirmisher",
+      "type": "talent",
+      "x": 6.91,
+      "y": 19.61,
+      "img": "icons/veteran/veteran_increase_damage_after_sprinting.png",
+      "description": "+6.25% to all Base Damage for 10s after Sprinting or Sliding. Stacks 4 times.",
+      "notes": "stat buff: damage\n\nSprinting and sliding actions generate stacks: The first stack after sprint start or slide start is generated after 0.5s, subsequent ones every second. When starting to slide, hitting an obstacle (thereby stopping the sliding action) before 0.5s have passed does not generate a stack. Stacks can be refreshed during active duration.\n\nPer stack, increases any damage by 6.25% (up to +25%); stacks additively with other damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "veteran_increase_suppression",
+      "name": "Keep Their Heads Down!",
+      "type": "talent",
+      "x": 1.38,
+      "y": 20.8,
+      "img": "icons/veteran/veteran_increase_suppression.png",
+      "description": "+75% Ranged Attack Suppression.",
+      "notes": "stat buff: suppression_dealt\n\nIncreases the amount of suppression dealt to enemies by 75%; stacks additively with related buff from Competitive Urge, Ogryn's aura Coward Culling, and the weapon blessing Powderburn."
+    },
+    {
+      "id": "veteran_no_ammo_consumption_on_lasweapon_crit",
+      "name": "Shock Trooper",
+      "type": "talent",
+      "x": 2.49,
+      "y": 20.8,
+      "img": "icons/veteran/veteran_no_ammo_consumption_on_lasweapon_crit.png",
+      "description": "Critical Hits with Las-weapons consume no Ammo.",
+      "notes": "buff keyword: no_ammo_consumption_on_crits\n\nFor Helbore Lasguns, Infantry Lasguns, Laspistols, and Recon Lasguns, allows every shooting action that crits to not consume ammo. Weapons with guaranteed crit squences (Recon Lasguns) don't consume ammo on any of the critical shots."
+    },
+    {
+      "id": "veteran_kill_grants_damage_to_other_slot",
+      "name": "Agile Engagement",
+      "type": "talent",
+      "x": 6.91,
+      "y": 20.8,
+      "img": "icons/veteran/veteran_kill_grants_damage_to_other_slot.png",
+      "description": "Killing an enemy with a Melee Attack grants +25% Ranged Damage and killing an enemy with a Ranged Attack grants +25% Melee Damage. Lasts 6s.",
+      "notes": "stat buff: \nmelee_damage\nranged_damage\n\nKilling an enemy with a melee attack grants 25% damage to ranged attacks for 6s; killing an enemy with a ranged attack grants 25% damage to melee attacks for 6s. Active buff duration starts on the respective kill. Stacks additively with other related damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "veteran_dodging_grants_stamina",
+      "name": "Duck and Dive",
+      "type": "talent",
+      "x": 8.01,
+      "y": 20.8,
+      "img": "icons/veteran/veteran_dodging_grants_stamina.png",
+      "description": "+5% Movement Speed. +30% Stamina on avoiding Ranged Attacks by Dodging, Sprinting or Sliding.",
+      "notes": "function: add_stamina_percent\n\nstat buff: movement_speed\n\nThis talent does two things:\n\n(1) Increases movement speed by 5%; stacks additively with movement speed buffs from Infiltrate, Leave No One Behind, aura Close and Kill, and weapon blessings like Rev it Up.\n\n(2) Replenishes 30% of maximum stamina per dodged ranged attack; has an internal cooldown of 3s. Procs on regular dodges, sliding dodges, and dodges while sprint dodging (note that the is_sprint_dodging[i.imgur.com]condition requires the character to have more than 0 stamina).\n\nThe Ghost, Hit & Run, and Stripped Down weapon blessings can also proc this talent."
+    },
+    {
+      "id": "veteran_snipers_focus",
+      "name": "Marksman's Focus",
+      "type": "keystone",
+      "x": 1.38,
+      "y": 19.61,
+      "img": "icons/veteran/veteran_snipers_focus.png",
+      "exclusiveGroup": "keystone",
+      "description": "Ranged Weakspot kills grant 3 stack(s) of Focus. Up to 10 Max Stacks. Lasts 5s. Stacks are refreshed on Weakspot Hit and decay one at a time.\n\nEach stack of Focus grants +7.5% Ranged Finesse Strength, and +1% Reload Speed.",
+      "notes": "stat buffs: \nranged_finesse_modifier_bonus\nreload_speed\n\nKilling an enemy with ranged weakspot hits generates 3 Focus stacks (up to 10); can proc multiple times per shot when cleaving. Stacks can be refreshed by melee and ranged weakspot hits and are dropped one by one every 5s.\n\nPer Focus stack, grants a finesse damage bonus of 7.5% to ranged attacks boosting crit and weakspot damage, and 1% increased reload animation speed. The finesse bonus stacks additively with other finesse damage buffs, and multiplicatively with non-finesse damage buffs and power level buffs. The reload speed stacks additively with buffs from Tactical Reload, Volley Adept, weapon perks, weapon blessings, and Celerity Stimm. The reload speed buff also increases the speed of the loading special action of Combat Shotguns."
+    },
+    {
+      "id": "veteran_improved_tag",
+      "name": "Focus Target!",
+      "type": "keystone",
+      "x": 4.7,
+      "y": 19.61,
+      "img": "icons/veteran/veteran_improved_tag.png",
+      "exclusiveGroup": "keystone",
+      "description": "Gain Focus Target every 1.5s (Stacks 4 times).\n\nTagging an Enemy applies the Focus Target stacks to them, causing them to take +5% additional Damage for each stack, and resets your Focus Target stacks to 1.",
+      "notes": "stat buff: damage_taken_multiplier\n\nEvery 1.5s, generates 1 stack of Focus Target (up to 4). Upon tagging an enemy, applies the amount of Focus Target stacks currently held by Veteran to the enemy (always at least 1), and resets Veteran's stack count to 1. Per applied stack, increases any damage taken by the tagged enemy by 5%. This debuff lasts for the duration of the tag (25s), can stack up to 6 times on a single enemy (if Focused Fire), and stacks multiplicatively with itself, up to ~34% increased damage taken at 6 stacks (1.05⁶=1.34), and with other damage taken debuffs. Enemies tagged with this talent are highlighted yellow.\n\nThe current amount of stacks on an enemy can only be overwritten if the amount of new stacks to be applied is higher than the current one. Successfully overwriting stacks refreshes the 25s duration. Multiple Veterans can overwrite each other's tags unless there"
+    },
+    {
+      "id": "veteran_weapon_switch_passive",
+      "name": "Weapons Specialist",
+      "type": "keystone",
+      "x": 8.01,
+      "y": 19.61,
+      "img": "icons/veteran/veteran_weapon_switch_passive.png",
+      "exclusiveGroup": "keystone",
+      "description": "Gain Ranged Specialist on Melee Kills (Stacks 10 times). Gain Melee Specialist on Ranged Kill (Stacks 1 times.)\n\nWhen you wield your Ranged Weapon, you activate your Ranged Specialist effect to gain +2% Ranged Attack Speed, +2% Reload Speed, as well as +33% Ranged Critical Hit Chance on your next shot, per stack. Lasts 10s.\n\nWhen you wield your Melee Weapon, you activate your Melee Specialist effect, to gain +15% Melee Attack Speed, and 10% Dodge Speed and Dodge Distance. Lasts 10s.",
+      "notes": "Ranged Specialist\n\nstat buffs:\nranged_attack_speed\nreload_speed\nranged_critical_strike_chance\n\nMelee Specialist\n\nstat buffs:\nmelee_attack_speed\ndodge_speed_multiplier\ndodge_distance_modifier\n\nGrants different buffs when switching weapons: Gain Ranged Specialist after switching from melee to ranged; gain Melee Specialist after switching from ranged to melee. Ranged Specialist can stack up to 10 times; generates 1 stack per enemy killed while melee weapon is wielded. Melee Specialist stacks once; generates 1 stack per enemy killed while ranged weapon is wielded.\n\nGenerally, whether a stack is allocated to Ranged Specialist or Melee Specialist depends on which weapon is wielded when the enemy dies; kills by DoTs and explosions while having a melee or ranged weapon wielded allocate stacks accordingly; kills by DoTs and explosions while having other items wielded (grenade, med pack, ammo crat"
+    },
+    {
+      "id": "veteran_snipers_focus_rending_bonus",
+      "name": "Crack in their Armour",
+      "type": "keystone_mod",
+      "x": 0.28,
+      "y": 18.72,
+      "img": "icons/veteran/veteran_snipers_focus_rending_bonus.png",
+      "requiresAll": [
+        "veteran_snipers_focus"
+      ],
+      "description": "+15% Rending when at, or over, 10 stacks of Focus.",
+      "notes": "stat buff: rending_multiplier\n\nWhile at 10 Focus stacks (and while above 10 Focus stacks if Long Range Assassin is selected), grants 15% rending to all attacks boosting damage against armor types Carapace, Flak, Maniac, Unyielding (including damage of explosions and DoTs). Only affects Veteran's own damage. Stacks additively with other rending buffs ('rending') and with rending debuffs that are applied to enemies ('brittleness').\n\nNote that there is wonky behavior when switching talents in the Psykhanium: After selecting Long Range Assassin, all current stacks of Focus have to expire first before the rending buff can apply properly at the 10 stacks threshold."
+    },
+    {
+      "id": "veteran_weapon_switch_replenish_stamina",
+      "name": "Invigorated",
+      "type": "keystone_mod",
+      "x": 9.12,
+      "y": 18.72,
+      "img": "icons/veteran/veteran_weapon_switch_replenish_stamina.png",
+      "requiresAll": [
+        "veteran_weapon_switch_passive"
+      ],
+      "description": "Activating Melee Specialist restores 20% Stamina and grants 25% Stamina Cost Reduction for 3s.",
+      "notes": "function: add_stamina_percent\n\nstat buff: stamina_cost_multiplier\n\nWhen activating Melee Specialist, does two things:\n\n(1) Replenishes 20% of maximum stamina. Procs separately to the stamina replenishments from Duck and Dive, Target Down!, and Tunnel Vision.\n\n(2) Reduces any kind of stamina drain by 25% for 3s. This includes stamina drain by blocking, pushing, sprinting, jumping while sprinting, dodge-canceling sticky attacks, and Deadshot. Stacks multiplicatively with the same buff from Celerity Stimm and Zealot's aura Zealous; also stacks multiplicatively with sprinting cost reduction buffs from Sprint Efficiency on curios, ranged and melee weapon perks, and Celerity Stimm; also stacks multiplicatively with block cost reduction buffs from Block Efficiency on curios and melee weapons."
+    },
+    {
+      "id": "veteran_snipers_focus_toughness_bonus",
+      "name": "Tunnel Vision",
+      "type": "keystone_mod",
+      "x": 0.0,
+      "y": 19.61,
+      "img": "icons/veteran/veteran_snipers_focus_toughness_bonus.png",
+      "requiresAll": [
+        "veteran_snipers_focus"
+      ],
+      "description": "+4% Toughness Replenishment for each stack of Focus. In addition, weakspot kills restore 10% Stamina.",
+      "notes": "stat buff: toughness_replenish_modifier\n\nfunction: add_stamina_percent\n\nThis talent does two things:\n\n(1) Per Focus stack, increases the amount of any toughness replenished by melee kills, talents, and select weapon blessings (only Momentum) by 4% (up to +40% or, if Long Range Assassin, up to +60%). Does not apply to coherency toughness regeneration. Stacks additively with the related buff from Ogryn's aura Stay Close!, Sister Novitiate's Inspiring Aura, and with toughness replenishment debuffs like being in toxic gas.\n\nFor example, at 10 stacks, a Veteran with 152 maximum toughness killing an enemy with a melee attack replenishes 152×(0.05+0.05×0.4)=10.64 toughness (HUD rounds up: 11).\n\n(2) Ranged weakspot kills replenish 10% of maximum stamina; can proc multiple times when cleaving. Procs separately to the stamina replenishments from Duck and Dive, Invigorated, and Target Down!."
+    },
+    {
+      "id": "veteran_weapon_switch_replenish_toughness",
+      "name": "On Your Toes",
+      "type": "keystone_mod",
+      "x": 9.39,
+      "y": 19.61,
+      "img": "icons/veteran/veteran_weapon_switch_replenish_toughness.png",
+      "requiresAll": [
+        "veteran_weapon_switch_passive"
+      ],
+      "description": "Activating Melee Specialist and Ranged Specialist replenishes 20% Toughness. 3s Cooldown for each.",
+      "notes": "function: recover_percentage_toughness\n\nWhen activating Melee Specialist, replenishes 20% of maximum toughness. When activating Ranged Specialist, replenishes 20% of maximum toughness. Each replenishment has a 3s internal cooldown that is tracked separately. The effectiveness of this toughness replenishment is affected by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "veteran_snipers_focus_increased_stacks",
+      "name": "Long Range Assassin",
+      "type": "keystone_mod",
+      "x": 0.28,
+      "y": 20.5,
+      "img": "icons/veteran/veteran_snipers_focus_increased_stacks.png",
+      "requiresAll": [
+        "veteran_snipers_focus"
+      ],
+      "description": "Increase Maximum stacks of Focus from 10 to 15.",
+      "notes": "Allows Veteran to generate up to 15 Focus stacks, up from 10."
+    },
+    {
+      "id": "veteran_weapon_switch_replenish_ammo",
+      "name": "Always Prepared",
+      "type": "keystone_mod",
+      "x": 9.12,
+      "y": 20.5,
+      "img": "icons/veteran/veteran_weapon_switch_replenish_ammo.png",
+      "requiresAll": [
+        "veteran_weapon_switch_passive"
+      ],
+      "description": "Activating Ranged Specialist replenishes up to 3.3% of your missing ammo in your Clip from your Reserve, rounded up, for each stack.",
+      "notes": "function: Ammo.transfer_from_reserve_to_clip\n\nWhen activating Ranged Specialist, per stack, transfers 3.3% of a weapon's missing ammo in clip from the current ammo in reserve to the clip. For example, Veteran with 6 Ranged Specialist stacks and a weapon missing 36 bullets in its clip transfers 36×0.33×(6/10)=7.128 bullets which is rounded up to 8."
+    },
+    {
+      "id": "veteran_improved_tag_dead_bonus",
+      "name": "Target Down!",
+      "type": "keystone_mod",
+      "x": 3.87,
+      "y": 20.8,
+      "img": "icons/veteran/veteran_improved_tag_dead_bonus.png",
+      "requiresAll": [
+        "veteran_improved_tag"
+      ],
+      "description": "If an Enemy you have Tagged dies, replenish 5% Toughness and 5% Stamina for each stack of Focus Target applied, to you and Allies in Coherency.",
+      "notes": "functions: \nrecover_percentage_toughness\nadd_stamina_percent\n\nWhen a tagged enemy dies, replenishes a fixed amount of 5% maximum toughness and 5% of maximum stamina per Focus Target stack on that enemy to Veteran and allies who are in coherency with Veteran. This is up to 30% of maximum toughness/stamina (at 6 stacks)."
+    },
+    {
+      "id": "veteran_improved_tag_dead_coherency_bonus",
+      "name": "Redirect Fire!",
+      "type": "keystone_mod",
+      "x": 5.53,
+      "y": 20.8,
+      "img": "icons/veteran/veteran_improved_tag_dead_coherency_bonus.png",
+      "requiresAll": [
+        "veteran_improved_tag"
+      ],
+      "description": "If an Enemy you have Tagged dies, grant +2.5% Damage for each stack of Focus Target applied, to you and Allies in Coherency. Lasts 10s.",
+      "notes": "stat buff: damage\n\nWhen a tagged enemy dies, increases any damage by 2.5% per Focus Target stack on that enemy for Veteran and allies who are in coherency with Veteran; lasts for 10s. This is up to 15% increased damage (at 6 stacks). Stacks additively with other damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "veteran_improved_tag_more_damage",
+      "name": "Focused Fire",
+      "type": "keystone_mod",
+      "x": 4.7,
+      "y": 21.4,
+      "img": "icons/veteran/veteran_improved_tag_more_damage.png",
+      "requiresAll": [
+        "veteran_improved_tag"
+      ],
+      "description": "Focus Target Max Stacks increased to 6.",
+      "notes": "Allows Veteran to generate up to 6 Focus Target stacks, up from 4."
+    }
+  ],
+  "edges": [
+    [
+      "base_melee_damage_node_buff_high_2",
+      "base_toughness_node_buff_medium_2"
+    ],
+    [
+      "base_melee_damage_node_buff_high_2",
+      "veteran_invisibility_on_combat_ability"
+    ],
+    [
+      "base_melee_damage_node_buff_high_2",
+      "veteran_movement_speed_coherency"
+    ],
+    [
+      "base_toughness_damage_reduction_node_buff_medium_1",
+      "base_toughness_node_buff_medium_2"
+    ],
+    [
+      "base_toughness_damage_reduction_node_buff_medium_1",
+      "veteran_aura_gain_ammo_on_elite_kill_improved"
+    ],
+    [
+      "base_toughness_damage_reduction_node_buff_medium_1",
+      "veteran_combat_ability_elite_and_special_outlines"
+    ],
+    [
+      "base_toughness_node_buff_medium_2",
+      "veteran_aura_gain_ammo_on_elite_kill_improved"
+    ],
+    [
+      "base_toughness_node_buff_medium_2",
+      "veteran_combat_ability_elite_and_special_outlines"
+    ],
+    [
+      "base_toughness_node_buff_medium_2",
+      "veteran_combat_ability_stagger_nearby_enemies"
+    ],
+    [
+      "base_toughness_node_buff_medium_2",
+      "veteran_increased_damage_coherency"
+    ],
+    [
+      "base_toughness_node_buff_medium_2",
+      "veteran_invisibility_on_combat_ability"
+    ],
+    [
+      "base_toughness_node_buff_medium_2",
+      "veteran_movement_speed_coherency"
+    ],
+    [
+      "start",
+      "veteran_all_kills_replenish_toughness"
+    ],
+    [
+      "start",
+      "veteran_elite_kills_replenish_toughness"
+    ],
+    [
+      "start",
+      "veteran_replenish_toughness_on_weakspot_kill"
+    ],
+    [
+      "veteran_ads_drain_stamina",
+      "veteran_ammo_increase"
+    ],
+    [
+      "veteran_ads_drain_stamina",
+      "veteran_clip_size"
+    ],
+    [
+      "veteran_ads_drain_stamina",
+      "veteran_increased_weakspot_damage"
+    ],
+    [
+      "veteran_ads_drain_stamina",
+      "veteran_increased_weakspot_power_after_combat_ability"
+    ],
+    [
+      "veteran_all_kills_replenish_toughness",
+      "veteran_faster_reload_on_non_empty_clips"
+    ],
+    [
+      "veteran_all_kills_replenish_toughness",
+      "veteran_reduce_swap_time"
+    ],
+    [
+      "veteran_allies_in_coherency_share_toughness_gain",
+      "veteran_ally_kills_increase_damage"
+    ],
+    [
+      "veteran_allies_in_coherency_share_toughness_gain",
+      "veteran_ammo_increase"
+    ],
+    [
+      "veteran_allies_in_coherency_share_toughness_gain",
+      "veteran_big_game_hunter"
+    ],
+    [
+      "veteran_allies_in_coherency_share_toughness_gain",
+      "veteran_improved_tag"
+    ],
+    [
+      "veteran_allies_in_coherency_share_toughness_gain",
+      "veteran_increased_weakspot_damage"
+    ],
+    [
+      "veteran_allies_in_coherency_share_toughness_gain",
+      "veteran_ranged_power_out_of_melee"
+    ],
+    [
+      "veteran_ally_kills_increase_damage",
+      "veteran_improved_tag"
+    ],
+    [
+      "veteran_ally_kills_increase_damage",
+      "veteran_no_ammo_consumption_on_lasweapon_crit"
+    ],
+    [
+      "veteran_ally_kills_increase_damage",
+      "veteran_ranged_power_out_of_melee"
+    ],
+    [
+      "veteran_ammo_increase",
+      "veteran_clip_size"
+    ],
+    [
+      "veteran_ammo_increase",
+      "veteran_increased_weakspot_damage"
+    ],
+    [
+      "veteran_ammo_increase",
+      "veteran_ranged_power_out_of_melee"
+    ],
+    [
+      "veteran_ammo_increase",
+      "veteran_snipers_focus"
+    ],
+    [
+      "veteran_attack_speed",
+      "veteran_better_deployables"
+    ],
+    [
+      "veteran_attack_speed",
+      "veteran_hits_cause_bleed"
+    ],
+    [
+      "veteran_attack_speed",
+      "veteran_improved_grenades"
+    ],
+    [
+      "veteran_attack_speed",
+      "veteran_replenish_grenades"
+    ],
+    [
+      "veteran_attack_speed",
+      "veteran_tdr_on_high_toughness"
+    ],
+    [
+      "veteran_aura_elite_kills_restore_grenade",
+      "veteran_dodging_grants_crit"
+    ],
+    [
+      "veteran_aura_elite_kills_restore_grenade",
+      "veteran_elite_kills_reduce_cooldown"
+    ],
+    [
+      "veteran_aura_elite_kills_restore_grenade",
+      "veteran_increased_close_damage_after_combat_ability"
+    ],
+    [
+      "veteran_aura_elite_kills_restore_grenade",
+      "veteran_increased_melee_crit_chance_and_melee_finesse"
+    ],
+    [
+      "veteran_aura_elite_kills_restore_grenade",
+      "veteran_movement_speed_towards_downed"
+    ],
+    [
+      "veteran_aura_gain_ammo_on_elite_kill_improved",
+      "veteran_replenish_toughness_outside_melee"
+    ],
+    [
+      "veteran_better_deployables",
+      "veteran_bonus_crit_chance_on_ammo"
+    ],
+    [
+      "veteran_better_deployables",
+      "veteran_hits_cause_bleed"
+    ],
+    [
+      "veteran_better_deployables",
+      "veteran_increase_damage_vs_elites"
+    ],
+    [
+      "veteran_better_deployables",
+      "veteran_increased_damage_when_flanking"
+    ],
+    [
+      "veteran_better_deployables",
+      "veteran_increased_ranged_cleave"
+    ],
+    [
+      "veteran_better_deployables",
+      "veteran_replenish_toughness_outside_melee"
+    ],
+    [
+      "veteran_better_deployables",
+      "veteran_tdr_on_high_toughness"
+    ],
+    [
+      "veteran_big_game_hunter",
+      "veteran_elite_kills_reduce_cooldown"
+    ],
+    [
+      "veteran_big_game_hunter",
+      "veteran_movement_speed_towards_downed"
+    ],
+    [
+      "veteran_big_game_hunter",
+      "veteran_rending_bonus"
+    ],
+    [
+      "veteran_bonus_crit_chance_on_ammo",
+      "veteran_increased_ranged_cleave"
+    ],
+    [
+      "veteran_bonus_crit_chance_on_ammo",
+      "veteran_replenish_toughness_outside_melee"
+    ],
+    [
+      "veteran_combat_ability_coherency_outlines",
+      "veteran_combat_ability_elite_and_special_outlines"
+    ],
+    [
+      "veteran_combat_ability_elite_and_special_outlines",
+      "veteran_combat_ability_ogryn_outlines"
+    ],
+    [
+      "veteran_combat_ability_elite_and_special_outlines",
+      "veteran_combat_ability_ranged_roamer_outlines"
+    ],
+    [
+      "veteran_combat_ability_elite_and_special_outlines",
+      "veteran_elite_kills_reduce_cooldown"
+    ],
+    [
+      "veteran_combat_ability_elite_and_special_outlines",
+      "veteran_increased_weakspot_power_after_combat_ability"
+    ],
+    [
+      "veteran_combat_ability_extra_charge",
+      "veteran_invisibility_on_combat_ability"
+    ],
+    [
+      "veteran_combat_ability_increase_and_restore_toughness_to_coherency",
+      "veteran_combat_ability_stagger_nearby_enemies"
+    ],
+    [
+      "veteran_combat_ability_revive_nearby_allies",
+      "veteran_combat_ability_stagger_nearby_enemies"
+    ],
+    [
+      "veteran_combat_ability_stagger_nearby_enemies",
+      "veteran_elite_kills_reduce_cooldown"
+    ],
+    [
+      "veteran_continous_hits_apply_rending",
+      "veteran_improved_tag"
+    ],
+    [
+      "veteran_continous_hits_apply_rending",
+      "veteran_increase_damage_after_sprinting"
+    ],
+    [
+      "veteran_continous_hits_apply_rending",
+      "veteran_kill_grants_damage_to_other_slot"
+    ],
+    [
+      "veteran_continous_hits_apply_rending",
+      "veteran_movement_speed_towards_downed"
+    ],
+    [
+      "veteran_crits_apply_rending",
+      "veteran_dodging_grants_crit"
+    ],
+    [
+      "veteran_crits_apply_rending",
+      "veteran_increased_melee_crit_chance_and_melee_finesse"
+    ],
+    [
+      "veteran_dodging_grants_crit",
+      "veteran_increased_close_damage_after_combat_ability"
+    ],
+    [
+      "veteran_dodging_grants_crit",
+      "veteran_increased_melee_crit_chance_and_melee_finesse"
+    ],
+    [
+      "veteran_dodging_grants_stamina",
+      "veteran_increase_damage_after_sprinting"
+    ],
+    [
+      "veteran_dodging_grants_stamina",
+      "veteran_kill_grants_damage_to_other_slot"
+    ],
+    [
+      "veteran_elite_kills_reduce_cooldown",
+      "veteran_increased_close_damage_after_combat_ability"
+    ],
+    [
+      "veteran_elite_kills_reduce_cooldown",
+      "veteran_increased_weakspot_damage"
+    ],
+    [
+      "veteran_elite_kills_reduce_cooldown",
+      "veteran_increased_weakspot_power_after_combat_ability"
+    ],
+    [
+      "veteran_elite_kills_reduce_cooldown",
+      "veteran_invisibility_on_combat_ability"
+    ],
+    [
+      "veteran_elite_kills_replenish_toughness",
+      "veteran_increased_damage_based_on_range"
+    ],
+    [
+      "veteran_elite_kills_replenish_toughness",
+      "veteran_reduce_swap_time"
+    ],
+    [
+      "veteran_elite_kills_replenish_toughness",
+      "veteran_replenish_toughness_and_boost_allies"
+    ],
+    [
+      "veteran_extra_grenade",
+      "veteran_grenade_apply_bleed"
+    ],
+    [
+      "veteran_extra_grenade",
+      "veteran_increase_damage_vs_elites"
+    ],
+    [
+      "veteran_extra_grenade",
+      "veteran_replenish_grenades"
+    ],
+    [
+      "veteran_faster_reload_on_non_empty_clips",
+      "veteran_reduce_swap_time"
+    ],
+    [
+      "veteran_faster_reload_on_non_empty_clips",
+      "veteran_reduced_toughness_damage_in_coherency"
+    ],
+    [
+      "veteran_grenade_apply_bleed",
+      "veteran_reduced_toughness_damage_in_coherency"
+    ],
+    [
+      "veteran_grenade_apply_bleed",
+      "veteran_replenish_grenades"
+    ],
+    [
+      "veteran_hits_cause_bleed",
+      "veteran_increased_damage_when_flanking"
+    ],
+    [
+      "veteran_hits_cause_bleed",
+      "veteran_replenish_toughness_outside_melee"
+    ],
+    [
+      "veteran_improved_grenades",
+      "veteran_replenish_grenades"
+    ],
+    [
+      "veteran_improved_grenades",
+      "veteran_smoke_grenade"
+    ],
+    [
+      "veteran_improved_tag",
+      "veteran_improved_tag_dead_bonus"
+    ],
+    [
+      "veteran_improved_tag",
+      "veteran_improved_tag_dead_coherency_bonus"
+    ],
+    [
+      "veteran_improved_tag",
+      "veteran_improved_tag_more_damage"
+    ],
+    [
+      "veteran_improved_tag",
+      "veteran_movement_speed_towards_downed"
+    ],
+    [
+      "veteran_improved_tag",
+      "veteran_rending_bonus"
+    ],
+    [
+      "veteran_increase_damage_after_sprinting",
+      "veteran_increased_melee_crit_chance_and_melee_finesse"
+    ],
+    [
+      "veteran_increase_damage_after_sprinting",
+      "veteran_kill_grants_damage_to_other_slot"
+    ],
+    [
+      "veteran_increase_damage_after_sprinting",
+      "veteran_movement_speed_towards_downed"
+    ],
+    [
+      "veteran_increase_damage_after_sprinting",
+      "veteran_weapon_switch_passive"
+    ],
+    [
+      "veteran_increase_damage_vs_elites",
+      "veteran_increased_ranged_cleave"
+    ],
+    [
+      "veteran_increase_damage_vs_elites",
+      "veteran_replenish_grenades"
+    ],
+    [
+      "veteran_increase_damage_vs_elites",
+      "veteran_tdr_on_high_toughness"
+    ],
+    [
+      "veteran_increase_suppression",
+      "veteran_no_ammo_consumption_on_lasweapon_crit"
+    ],
+    [
+      "veteran_increase_suppression",
+      "veteran_ranged_power_out_of_melee"
+    ],
+    [
+      "veteran_increased_close_damage_after_combat_ability",
+      "veteran_invisibility_on_combat_ability"
+    ],
+    [
+      "veteran_increased_damage_based_on_range",
+      "veteran_reduced_toughness_damage_in_coherency"
+    ],
+    [
+      "veteran_increased_damage_based_on_range",
+      "veteran_reload_speed_on_elite_kill"
+    ],
+    [
+      "veteran_increased_damage_based_on_range",
+      "veteran_replenish_toughness_on_weakspot_kill"
+    ],
+    [
+      "veteran_increased_damage_coherency",
+      "veteran_replenish_toughness_outside_melee"
+    ],
+    [
+      "veteran_increased_damage_when_flanking",
+      "veteran_replenish_toughness_outside_melee"
+    ],
+    [
+      "veteran_increased_melee_crit_chance_and_melee_finesse",
+      "veteran_movement_speed_towards_downed"
+    ],
+    [
+      "veteran_increased_melee_crit_chance_and_melee_finesse",
+      "veteran_weapon_switch_passive"
+    ],
+    [
+      "veteran_increased_ranged_cleave",
+      "veteran_replenish_toughness_outside_melee"
+    ],
+    [
+      "veteran_increased_weakspot_damage",
+      "veteran_increased_weakspot_power_after_combat_ability"
+    ],
+    [
+      "veteran_invisibility_on_combat_ability",
+      "veteran_reduced_threat_after_combat_ability"
+    ],
+    [
+      "veteran_invisibility_on_combat_ability",
+      "veteran_toughness_bonus_leaving_invisibility"
+    ],
+    [
+      "veteran_krak_grenade",
+      "veteran_reduced_toughness_damage_in_coherency"
+    ],
+    [
+      "veteran_krak_grenade",
+      "veteran_replenish_grenades"
+    ],
+    [
+      "veteran_movement_speed_coherency",
+      "veteran_replenish_toughness_outside_melee"
+    ],
+    [
+      "veteran_no_ammo_consumption_on_lasweapon_crit",
+      "veteran_ranged_power_out_of_melee"
+    ],
+    [
+      "veteran_ranged_power_out_of_melee",
+      "veteran_snipers_focus"
+    ],
+    [
+      "veteran_reduce_swap_time",
+      "veteran_reduced_toughness_damage_in_coherency"
+    ],
+    [
+      "veteran_reduced_toughness_damage_in_coherency",
+      "veteran_reload_speed_on_elite_kill"
+    ],
+    [
+      "veteran_reduced_toughness_damage_in_coherency",
+      "veteran_replenish_toughness_and_boost_allies"
+    ],
+    [
+      "veteran_reduced_toughness_damage_in_coherency",
+      "veteran_smoke_grenade"
+    ],
+    [
+      "veteran_reload_speed_on_elite_kill",
+      "veteran_replenish_toughness_on_weakspot_kill"
+    ],
+    [
+      "veteran_replenish_grenades",
+      "veteran_smoke_grenade"
+    ],
+    [
+      "veteran_replenish_grenades",
+      "veteran_tdr_on_high_toughness"
+    ],
+    [
+      "veteran_snipers_focus",
+      "veteran_snipers_focus_increased_stacks"
+    ],
+    [
+      "veteran_snipers_focus",
+      "veteran_snipers_focus_rending_bonus"
+    ],
+    [
+      "veteran_snipers_focus",
+      "veteran_snipers_focus_toughness_bonus"
+    ],
+    [
+      "veteran_weapon_switch_passive",
+      "veteran_weapon_switch_replenish_ammo"
+    ],
+    [
+      "veteran_weapon_switch_passive",
+      "veteran_weapon_switch_replenish_stamina"
+    ],
+    [
+      "veteran_weapon_switch_passive",
+      "veteran_weapon_switch_replenish_toughness"
+    ]
+  ]
+}

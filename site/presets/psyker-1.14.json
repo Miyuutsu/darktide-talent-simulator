@@ -1,0 +1,1492 @@
+{
+  "title": "Darktide — Psyker",
+  "subtitle": "Synced from psyker_tree.lua (layout v26)",
+  "maxPoints": 30,
+  "baseStats": {
+    "Health": 150,
+    "Crit Chance %": 10,
+    "Toughness": 75,
+    "Coherency Radius (m)": 8,
+    "Stamina": 1
+  },
+  "exclusiveGroups": {
+    "blitz": {
+      "label": "Blitz (Max 1)",
+      "max": 1
+    },
+    "aura": {
+      "label": "Aura (Max 1)",
+      "max": 1
+    },
+    "stance_1": {
+      "label": "Stance 1 (Max 1)",
+      "max": 1
+    },
+    "shout_1": {
+      "label": "Shout 1 (Max 1)",
+      "max": 1
+    },
+    "combat": {
+      "label": "Combat (Max 1)",
+      "max": 1
+    },
+    "force_1": {
+      "label": "Force 1 (Max 1)",
+      "max": 1
+    },
+    "soul_1": {
+      "label": "Soul 1 (Max 1)",
+      "max": 1
+    },
+    "mark_1": {
+      "label": "Mark 1 (Max 1)",
+      "max": 1
+    },
+    "soul_2": {
+      "label": "Soul 2 (Max 1)",
+      "max": 1
+    },
+    "keystone": {
+      "label": "Keystone (Max 1)",
+      "max": 1
+    },
+    "emp_1": {
+      "label": "Emp 1 (Max 1)",
+      "max": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "name": "Psyker Start",
+      "type": "hub",
+      "x": 5.25,
+      "y": 0.0,
+      "img": "icons/psyker/start.png",
+      "cost": 0,
+      "isRoot": true,
+      "autoActive": true,
+      "description": "Starting node for Psyker."
+    },
+    {
+      "id": "psyker_brain_burst_improved",
+      "name": "Brain Rupture",
+      "type": "blitz",
+      "x": 2.76,
+      "y": 4.75,
+      "img": "icons/psyker/psyker_brain_burst_improved.png",
+      "exclusiveGroup": "blitz",
+      "description": "Charge up your Psychic Power and release it to deal immense Damage to a Single Enemy. Effective against Flak & Carapace Armoured Enemies.",
+      "notes": "Lets Psyker target one enemy to deal a weakspot hit after charging the attack.\n\nStarting version: (Brain Burst)\n• Targeting: max range of 100m; LMB stays locked on target regardless of FOV or line of sight; RMB switches targets based on crosshair placement; when targeting, prioritizes specials over elites over monstrosities over all other enemies\n• Peril cost: 10% peril per second (while charging LMB); 6.66% peril per second (while charging RMB); 9% peril per second (while holding RMB when fully charged); 25% peril (using LMB Brain Burst); 20% peril (using RMB Brain Burst)\n• Charge time: 2s (LMB); 3s (RMB), plays a flashing VFX when fully charged. Charge times can be reduced by buffs from Kinetic Resonance, Empowered Psionics and Celerity Stimm\n• Charge stagger: only LMB applies a light stagger to the targeted enemy when at 50% charge level; cannot stagger Ragers, Mauler, Mutants, Vangua"
+    },
+    {
+      "id": "psyker_grenade_chain_lightning",
+      "name": "Smite",
+      "type": "blitz",
+      "x": 5.25,
+      "y": 4.75,
+      "img": "icons/psyker/psyker_grenade_chain_lightning.png",
+      "exclusiveGroup": "blitz",
+      "description": "Unleash a torrent of Bio-Lightning - a fast, channelled attack that Locks to and Stuns an Enemy while dealing Damage. This spreads to nearby Enemies. Charge to increase Spread rate and Damage.",
+      "notes": "Creates chain lightning that can jump between multiple targets dealing damage and very high stagger.\n\n• Targeting max range: 16m, for both LMB and RMB; RMB target is visually highlighted after charging\n• Charge time: 0.8s (RMB only)\n• Spread: the longer Smite is cast the more targets it can jump to when it spreads (spread max radius: 6m), and the more total targets it will reach; LMB starts spreading with one root target, RMB starts spreading with three root targets; RMB has better spread properties and lower hit mass cost than LMB thereby spreading faster\n• hit_mass_cost: the time until Smite can deal damage and stagger to a target depends on enemy hit mass, so the more hit mass an enemy has the longer it will take before an enemy takes damage and stagger from Smite; LMB's hit_mass_cost is twice as high as RMB's\n• Stagger: deals very high stagger against all enemies effectively stunlock"
+    },
+    {
+      "id": "psyker_grenade_throwing_knives",
+      "name": "Assail",
+      "type": "blitz",
+      "x": 7.74,
+      "y": 4.75,
+      "img": "icons/psyker/psyker_grenade_throwing_knives.png",
+      "exclusiveGroup": "blitz",
+      "description": "Throw swift, homing projectiles formed of psychic energy. Less effective versus Carapace Armoured Enemies.",
+      "notes": "Throws a projectile (shard knife) that homes in on enemies close to the crosshair.\n\n• Targeting: LMB projectile tries to follow crosshair placement to the closest enemy, success rate decreases with distance; RMB can target enemies within 50m for a guaranteed hit; projectiles try to go for weakspots but hit other hit zones if no direct access\n• Throwing rate can be increased by Celerity Stimm\n• Projectile lifetime: 2.5s (LMB), 3s (RMB)\n• Peril cost: 10% (LMB); 25% (RMB); is affected by peril cost reduction buffs from respective talents, Combat Stimm, and the 'Enhanced Blitz' difficulty mutator\n• Ammo: costs 1 ammo; recharges 1 projectile every 3 seconds\n• Suppression radius (on hit): 5m\n• Cleave (projectile): 2 hit mass\n• Damage: first target base damage 225 (LMB), 380 (RMB); can crit; damage is increased by 'rending' / 'brittleness', Skullcrusher blessing debuff (while staggered), by Com"
+    },
+    {
+      "id": "psyker_aura_damage_vs_elites",
+      "name": "Kinetic Presence",
+      "type": "aura",
+      "x": 3.32,
+      "y": 7.13,
+      "img": "icons/psyker/psyker_aura_damage_vs_elites.png",
+      "exclusiveGroup": "aura",
+      "description": "+10% Damage against Elite Enemies for you and Allies in Coherency.",
+      "notes": "stat buff: damage_vs_elites\n\nIncreases any damage against elites by 10% for Psyker and allies who are in coherency with Psyker. Stacks additively with other damage buffs, and multiplicatively with power level buffs. Does not stack with the same aura from another Psyker."
+    },
+    {
+      "id": "psyker_cooldown_aura_improved",
+      "name": "Seer's Presence",
+      "type": "aura",
+      "x": 5.25,
+      "y": 7.13,
+      "img": "icons/psyker/psyker_cooldown_aura_improved.png",
+      "exclusiveGroup": "aura",
+      "description": "+X% Cooldown Reduction on Abilities for you and Allies on Coherency.",
+      "notes": "stat buff: combat_ability_resource_cost_per_use_modifier\n\nReduces the maximum cooldown of combat abilities for Psyker and allies who activate their abilities while in coherency with Psyker. Stacks additively with max cooldown reductions (e.g. the difficulty mutators that reduce ability cooldowns by 20%) and max cooldown increases (Veteran's Overwatch). Does not stack with the same aura version from another Psyker.\n\nStarting version: (The Quickening)\nGrants 7.5% maximum cooldown reduction. This reduces the max cooldown of Venting Shriek / Psykinetic's Wrath to 27.75s, of Scrier's Gaze to 23.125s, and of Telekine Shield to 37s.\n\nAugmented version: (Seer's Presence)\nGrants 10% maximum cooldown reduction. This reduces the max cooldown for Venting Shriek / Psykinetic's Wrath to 27s, of Scrier's Gaze to 22.5s, and of Telekine Shield to 36s.\n\nDoes not interact with Combat Ability Regeneration f"
+    },
+    {
+      "id": "psyker_aura_crit_chance_aura",
+      "name": "Prescience",
+      "type": "aura",
+      "x": 7.18,
+      "y": 7.13,
+      "img": "icons/psyker/psyker_aura_crit_chance_aura.png",
+      "exclusiveGroup": "aura",
+      "description": "You and Allies in Coherency gain +5% Critical Hit Chance.",
+      "notes": "stat buff: critical_strike_chance\n\nGrants 5% additional crit chance to Psyker and allies who are in coherency with Psyker. Applies to all attacks that can crit. Stacks additively with other sources of crit chance. Does not stack with the same aura from another Psyker."
+    },
+    {
+      "id": "psyker_shout_vent_warp_charge",
+      "name": "Venting Shriek",
+      "type": "ability",
+      "x": 2.49,
+      "y": 14.56,
+      "img": "icons/psyker/psyker_shout_vent_warp_charge.png",
+      "exclusiveGroup": "combat",
+      "description": "Unleashes a wave of warp energy that Staggers Enemies in front of you. Quells 50% Peril.\n\nBase Cooldown: 30s",
+      "notes": "Releases a cone-shaped shout in front of Psyker that staggers enemies (if possible).\n\nShout:\n• Max range: 30m\n• Targeting: travels through any object\n• Angle: ~52° in front of Psyker\n• Stagger: staggers enemies within cone (if possible); staggers enemies within a 5m radius in front of Psyker (regardless of cone hitbox)\n• Stagger strength: scales proportionally with current peril amount reaching maximum strength at 100% peril (up to light staggers against Crushers, staggers Captains only without void shield, cannot stagger Mutants, monstrosities, and Twins); stagger strength decreases with range losing its effectiveness almost entirely at 30m\n• Stagger strength is also affected by power level buffs (e.g. from weapon blessings Executor, Slaughterer, Superiority, Unstable Power); applies only while the respective weapon is wielded when shouting\n• Can be used while sprinting and while explod"
+    },
+    {
+      "id": "psyker_combat_ability_force_field",
+      "name": "Telekine Shield",
+      "type": "ability",
+      "x": 5.25,
+      "y": 14.56,
+      "img": "icons/psyker/psyker_combat_ability_force_field.png",
+      "exclusiveGroup": "combat",
+      "description": "Spawns a psychic shield in front of you for 17.5s. The shield blocks Enemy Ranged Attacks, while you and Allies can still shoot through.\n\nBase Cooldown: 40s.",
+      "notes": "Spawns a shield in front of Psyker blocking ranged attacks. The shield lasts for 17.5s or until its health is depleted.\n\nShield:\n• Can hold ability button to preview location; preview can be block-canceled\n• Max placement range: 10m\n• Total placement time: 0.6s\n• Dimensions: 9.9m wide, 3.5m high\n• Health: 20\n• Blocks: ranged hit scan attacks, projectiles (Bomber grenades), nets (Trappers), and flamethrower direct hits (Flamers); ground fire patches and toxic gas clouds expand through the shield; does not block Poxburster explosion\n• Enemy Targeting (ranged specials): Snipers only target players through shield but don't shoot; Bombers throw grenades at players when they have direct line of sight (flat shield), and don't initiate throws at players who are inside an active shield dome (Telekine Dome)\n• Starts subtle VFX ('pulsing') before it disappears\n\nHow shield health works:\nEvery incomi"
+    },
+    {
+      "id": "psyker_combat_ability_stance",
+      "name": "Scrier's Gaze",
+      "type": "ability",
+      "x": 8.01,
+      "y": 14.56,
+      "img": "icons/psyker/psyker_combat_ability_stance.png",
+      "exclusiveGroup": "combat",
+      "description": "Triggers Scrier's Gaze. When entering Scrier's Gaze you Quell 50% Peril as well as gain +10% Damage, +20% Critical Chance, +10% Weakspot Damage, +20% Toughness Damage Reduction, and Suppression Immunity. You also replenish 2.5% Toughness each second.\n\nFor every second in Scrier's Gaze you gain +1% Damage up to a maximum of +30%. This effect lingers for 10s after leaving Scrier's Gaze.\n\nWhile in Scrier's Gaze you build up Peril. Build-up is temporarily slowed down by enemy Kills. At 100% Peril, Scrier's Gaze ends.\n\nBase Cooldown: 25s",
+      "notes": "functions: \nWarpCharge.decrease_immediate\nrecover_percentage_toughness\n\nbuff keywords: \nsuppression_immune\npsychic_fortress\n\nstat buffs: \ndamage\nweakspot_damage\ncritical_strike_chance\ntoughness_damage_taken_multiplier\n\nUpon combat ability use, removes 50% peril from current peril amount; can be used while exploding thereby preventing Psyker's self-explosion. Additionally, grants immunity to suppression, 20% additional crit chance to all attacks that can crit, increases any damage and weakspot damage by 10% each, and grants 20% toughness damage reduction. These five buffs last only for the duration of Scrier's Gaze's 'overcharging' phase and do not linger. \n\nWhile overcharging, automatically generates peril at an increasing rate until 100%. Every second spent overcharging grants 1 stack (up to 30); generates 14 stacks by default (if starting at 0% peril, not killing any enemies, and havin"
+    },
+    {
+      "id": "psyker_ability_increase_brain_burst_speed",
+      "name": "Kinetic Resonance",
+      "type": "subnode",
+      "x": 1.68,
+      "y": 4.78,
+      "img": "icons/psyker/psyker_ability_increase_brain_burst_speed.png",
+      "requiresAll": [
+        "psyker_brain_burst_improved"
+      ],
+      "description": "Using your Combat Ability makes your Brain Rupture charge +75% faster and generate 50% less Peril for 10s.",
+      "notes": "stat buffs: \nsmite_attack_speed\nwarp_charge_amount_smite\n\nReduces Brain Rupture's charge time for both LMB and RMB attacks, stacking additively with itself (if procced twice in succession with Bolstered Shield) and Empowered Psionics (EP), and multiplicatively/additively with Celerity Stimm's two charge time reductions: \n\nNote that Brain Rupture's total attack time consists of the charge time and a 0.2s attack animation that is unaffected by charge time reduction. Also note that, due to the nature of the calculation, a 75% increase to charge speed does not equate to a 75% reduction of actual time. (reference)[forums.fatsharkgames.com]\n\nAlso reduces the peril cost of using Brain Rupture by 50%; stacks multiplicatively with related buffs from By Crack of Bone, Becalming Eruption, Empyric Resolve, Inner Tranquility, Reality Anchor, Combat Stimm, and the 'Enhanced Blitz' difficulty mutator."
+    },
+    {
+      "id": "psyker_chain_lightning_heavy_attacks",
+      "name": "Charged Strike",
+      "type": "subnode",
+      "x": 4.17,
+      "y": 4.78,
+      "img": "icons/psyker/psyker_chain_lightning_heavy_attacks.png",
+      "requiresAll": [
+        "psyker_grenade_chain_lightning"
+      ],
+      "description": "Your Heavy Melee Attacks electrocute enemies hit, damaging them.",
+      "notes": "Heavy melee attacks apply a damaging Electrocution effect to enemies (up to 64 base damage per tick when reaching max charge level); the damage window lasts for 2s, the electrocuted state lasts until 2s after the last damage tick. Damage can be increased by the same sources that buff Smite's Electrocution damage (except for Empowered Psionics and Psykinetic Grip). Note that the time before the first damage tick can happen depends on enemy hit mass (just like with Smite itself), so the more hit mass an enemy has the longer it will take before this talent's Electrocution effect deals damage. As a result, against monstrosities (20 hit mass), only 1 damage tick can be executed before the damage window of 2s ends.\n\nIf Enfeeble is selected, the Electrocution effect receives a lower hit_mass_cost, which effectively doubles the total tick amount against most enemies, and is also able to reach ma"
+    },
+    {
+      "id": "psyker_chain_lightning_improved_target_buff",
+      "name": "Enfeeble",
+      "type": "subnode",
+      "x": 6.38,
+      "y": 4.78,
+      "img": "icons/psyker/psyker_chain_lightning_improved_target_buff.png",
+      "requiresAll": [
+        "psyker_grenade_chain_lightning"
+      ],
+      "description": "Enemies Electrocuted by you take +10% increased Base Damage from all sources.",
+      "notes": "stat buff: damage_taken_multiplier\n\nEnables Smite to apply a debuff to enemies that increases all their damage taken by 10%. The debuff benefits Smite itself and is being applied as long as the enemy is actively affected by Smite; stacks multiplicatively with other damage taken debuffs from Empyric Shock, Warp Rupture, Arbitrator's Nuncio-Aquila, Hive Scum's Virulent Strain, Ogryn's Soften Them Up, Valuable Distraction, Pickaxe (weapon special), Sister Novitiate's Fear The God-Emperor, Skitarius' Artificer Servo-Skull / Servo-Skull, Critical Power Overload, Veteran's Focus Target!, or Zealot's Blinded by Blood, with damage buffs, and with power level buffs. Does not stack with the same debuff applied by another Psyker.\n\nAny source that may apply an Electrocution effect to enemies but is not Smite or Charged Strike will not proc Enfeeble."
+    },
+    {
+      "id": "psyker_throwing_knives_piercing",
+      "name": "Ethereal Shards",
+      "type": "subnode",
+      "x": 8.87,
+      "y": 4.78,
+      "img": "icons/psyker/psyker_throwing_knives_piercing.png",
+      "requiresAll": [
+        "psyker_grenade_throwing_knives"
+      ],
+      "description": "Projectiles from Assail now pierce additional targets.",
+      "notes": "stat buff: psyker_smite_max_hit_mass_attack_modifier\n\nIncreases the maximum hit mass limit of Assail which allows its projectiles to hit more enemies; stacks additively with Empowered Psionics and Warp Splitting. For details, refer to the table above that shows all relevant cleave breakpoints."
+    },
+    {
+      "id": "psyker_smite_on_hit",
+      "name": "Kinetic Flayer",
+      "type": "subnode",
+      "x": 1.96,
+      "y": 5.67,
+      "img": "icons/psyker/psyker_smite_on_hit.png",
+      "requiresAll": [
+        "psyker_brain_burst_improved"
+      ],
+      "description": "All Attacks against Specialists, Elites and Monstrosities, have 100% chance on Hit to Brain Rupture the target. This cannot occur while at critical Peril, and has a Cooldown of 12s.",
+      "notes": "If not on cooldown, allows to trigger Brain Rupture on any of Psyker's damaging attacks, including Brain Rupture itself and Soulblaze damage ticks, against enemies that have the elite, special, or monster tag; does not proc on hits against Poxburster and Captains/Twins or when hitting Bulwark shield. Note that a hit against any valid target will proc the talent even while above 97% true peril.\n\nBrain Rupture attacks triggered by this talent benefit from Empowered Psionics' damage buff without consuming a stack."
+    },
+    {
+      "id": "psyker_throwing_knives_cast_speed",
+      "name": "Quick Shards",
+      "type": "subnode",
+      "x": 8.59,
+      "y": 5.67,
+      "img": "icons/psyker/psyker_throwing_knives_cast_speed.png",
+      "requiresAll": [
+        "psyker_grenade_throwing_knives"
+      ],
+      "description": "Assail charges Replenish 30% faster.",
+      "notes": "stat buff: grenade_ability_resource_regen_modifier\n\nReduces Assail's projectile recharge time from 3s to 2.1s per projectile; does not interact with the 'Enhanced Blitz' difficulty mutator."
+    },
+    {
+      "id": "psyker_2_tier_3_name_2",
+      "name": "Psykinetic's Aura",
+      "type": "subnode",
+      "x": 5.25,
+      "y": 8.32,
+      "img": "icons/psyker/psyker_2_tier_3_name_2.png",
+      "description": "50% Cooldown Regeneneration for 3s, when you kill an Elite or Specialist Enemy.",
+      "notes": "function: restore_ability_resource\n\nKilling an elite or special reduces the remaining ability cooldown by 0.5s per second for 3 seconds in addition to Psyker's base combat ability cooldown rate of 1s per second. This results in a total cooldown reduction of 4.5s per proc by default (3s from base rate + 3×0.5=1.5s from talent). Can be refreshed during active duration.\n\nProcs separately from the base regen rate increase of curio stat Combat Ability Regeneration and the remaining cooldown reduction effects of Seer's Presence, Warp Siphon, and Concentration Stimm (3s per second)."
+    },
+    {
+      "id": "psyker_overcharge_weakspot_kill_bonuses",
+      "name": "Precognition",
+      "type": "subnode",
+      "x": 9.12,
+      "y": 13.67,
+      "img": "icons/psyker/psyker_overcharge_weakspot_kill_bonuses.png",
+      "exclusiveGroup": "stance_1",
+      "requiresAll": [
+        "psyker_combat_ability_stance"
+      ],
+      "description": "Weakspot Kills count as 1s spent in Scrier's Gaze.\n\nFor each second spent in Scrier's Gaze, you now also gain +1% Finesse Damage (+30% max) which lingers for 10s after leaving Scrier's Gaze.",
+      "notes": "stat buff: finesse_modifier_bonus\n\nWhile overcharging, killing enemies on weakspot hits with melee or ranged attacks generates 1 additional stack; can proc multiple times per attack when cleaving. \n\nIn addition to Scrier's Gaze's base 1% damage increase per stack, also grants a finesse damage bonus of 1% per stack to melee and ranged attacks boosting crit and weakspot damage; stacks additively with other buffs that also modify finesse damage, and multiplicatively with non-finesse damage buffs and power level buffs. These stacking damage buffs are active immediately during the overcharging phase and linger for 10s after overcharging has ended."
+    },
+    {
+      "id": "psyker_discharge_damage_debuff",
+      "name": "Warp Rupture",
+      "type": "subnode",
+      "x": 0.55,
+      "y": 13.97,
+      "img": "icons/psyker/psyker_discharge_damage_debuff.png",
+      "exclusiveGroup": "shout_1",
+      "requiresAll": [
+        "psyker_shout_vent_warp_charge"
+      ],
+      "description": "Venting Shriek decreases the Damage Dealt by enemies hit by 10% and increases their Damage Taken by 10% for 8s.",
+      "notes": "stat buff: damage_taken_multiplier\n\nVenting Shriek applies a debuff to enemies which lasts for 8s. This debuff does two things: \n\n(1) Reduces the damage of all enemy attacks against toughness and health by 10%; stacks additively with the related debuff from Arbitrator's Fear of Justice (against melee attacks) and Suppression Force; does not stack with the same debuff from another Psyker. This reduction of damage dealt stacks multiplicatively during calculation with any applicable damage reduction on the player side (talents, curios, etc).\n\n(2) Increases all damage taken by enemies by 10%; stacks multiplicatively with other damage taken debuffs, with damage buffs, and with power level buffs. Does not stack with the same debuff from another Psyker."
+    },
+    {
+      "id": "psyker_shout_reduces_warp_charge_generation",
+      "name": "Becalming Eruption",
+      "type": "subnode",
+      "x": 1.38,
+      "y": 14.56,
+      "img": "icons/psyker/psyker_shout_reduces_warp_charge_generation.png",
+      "requiresAll": [
+        "psyker_shout_vent_warp_charge"
+      ],
+      "description": "Venting Shriek now decreases Peril Generation by 1% for each Enemy hit, Stacking 25 times. Lasts 5s.",
+      "notes": "stat buff: warp_charge_amount\n\nFor each enemy hit by the shout, grants stacks (up to 25) for 5s. Per stack, reduces the amount of peril generated by 1%; stacks multiplicatively with itself, up to ~22.2% (1-0.99²⁵=0.222) and with peril cost reduction buffs from By Crack of Bone, Empyric Resolve, Inner Tranquility, Kinetic Resonance, and Combat Stimm."
+    },
+    {
+      "id": "psyker_shield_extra_charge",
+      "name": "Bolstered Shield",
+      "type": "subnode",
+      "x": 3.87,
+      "y": 14.56,
+      "img": "icons/psyker/psyker_shield_extra_charge.png",
+      "exclusiveGroup": "force_1",
+      "requiresAll": [
+        "psyker_combat_ability_force_field"
+      ],
+      "description": "Telekine Shield now holds up to 2 charges.",
+      "notes": "Adds a second charge to the combat ability. The cooldown of the second charge only starts after the first charge has finished its cooldown."
+    },
+    {
+      "id": "psyker_sphere_shield",
+      "name": "Telekine Dome",
+      "type": "subnode",
+      "x": 6.63,
+      "y": 14.56,
+      "img": "icons/psyker/psyker_sphere_shield.png",
+      "exclusiveGroup": "force_1",
+      "requiresAll": [
+        "psyker_combat_ability_force_field"
+      ],
+      "description": "Telekine Shield now forms a spherical shield which lasts 25s, but the Cooldown is increased to 60s.",
+      "notes": "Transforms the flat shield into a sphere with a 6m radius. Increases its duration from 17.5s to 25s and increases its cooldown from 40s to 60s. Has the same properties as the flat shield; also takes ranged damage in the same way."
+    },
+    {
+      "id": "psyker_overcharge_increased_movement_speed",
+      "name": "Warp Speed",
+      "type": "subnode",
+      "x": 9.12,
+      "y": 14.56,
+      "img": "icons/psyker/psyker_overcharge_increased_movement_speed.png",
+      "requiresAll": [
+        "psyker_combat_ability_stance"
+      ],
+      "description": "Scrier's Gaze now also increases your Movement Speed by +20% while active.",
+      "notes": "stat buff: movement_speed\n\nOnly while overcharging, increases movement speed by 20%. Does not linger after the overcharging phase. Stacks additively with movement speed buffs from Disrupt Destiny, Mettle, Mind in Motion, and weapon blessings like Rev it Up."
+    },
+    {
+      "id": "psyker_overcharge_stance_infinite_casting",
+      "name": "Warp Unbound",
+      "type": "subnode",
+      "x": 10.22,
+      "y": 14.56,
+      "img": "icons/psyker/psyker_overcharge_stance_infinite_casting.png",
+      "requiresAll": [
+        "psyker_combat_ability_stance"
+      ],
+      "description": "Scrier's Gaze now also prevents overloading from Perils of the Warp, during its lingering effect.",
+      "notes": "buff keyword: psychic_fortress\n\nAfter overcharging has ended, allows Psyker to execute peril-generating actions while at 100% peril for 10s without triggering the self-explosion. Note that when this 10s duration ends, Scrier's Gaze's base grace period still applies, providing another 1.5s of the same effect."
+    },
+    {
+      "id": "psyker_warpfire_on_shout",
+      "name": "Creeping Flames",
+      "type": "subnode",
+      "x": 0.55,
+      "y": 15.16,
+      "img": "icons/psyker/psyker_warpfire_on_shout.png",
+      "exclusiveGroup": "shout_1",
+      "requiresAll": [
+        "psyker_shout_vent_warp_charge"
+      ],
+      "description": "Venting Shriek applies 1-6 Stack(s) of Soulblaze to targets Hit based on your current Peril.",
+      "notes": "Enables Venting Shriek to apply Soulblaze to enemies it hits (excluding passive Daemonhosts). The amount of Soulblaze stacks that are applied to enemies scales with peril:\n\nFor details on Soulblaze, see appendix below.\n\nSoulblaze damage is increased by 'rending' / 'brittleness', by perks of currently wielded weapons, by Combat Stimm, and by the following buffs from:"
+    },
+    {
+      "id": "psyker_shield_stun_passive",
+      "name": "Enervating Threshold",
+      "type": "subnode",
+      "x": 4.42,
+      "y": 15.45,
+      "img": "icons/psyker/psyker_shield_stun_passive.png",
+      "requiresAll": [
+        "psyker_combat_ability_force_field"
+      ],
+      "description": "Telekine Shield has a 20% chance to Electrocute enemies that pass through it. Specialist enemies have a 100% chance to get Electrocuted but also damage the Telekine Shield.",
+      "notes": "Has a 20% chance to stagger enemies (including Captains/Twins) when they get in contact with the shield and to apply Electrocution to them; always applies Electrocution to specials and monstrosities when they get in contact with the shield. This Electrocution effect lasts for 3s, deals 250 base damage (very low armor damage modifiers across the board) in a tick interval between 0.3s and 0.8s (randomly chosen), and can stagger all enemies except for monstrosities (Captains/Twins only without void shield); for details on Electrocution, see 'Damage over Time Effects' section.\n\nThe shield takes 8 damage per direct body hit from specials and monstrosities, disappearing after 3 'blocked' body hits. Respects the 0.33s damage cooldown window which means that any amount of direct body hits from specials that happen within 0.33s of each other count as just 1 direct body hit taken.\n\nThere is curren"
+    },
+    {
+      "id": "psyker_boost_allies_in_sphere",
+      "name": "Sanctuary",
+      "type": "subnode",
+      "x": 6.08,
+      "y": 15.45,
+      "img": "icons/psyker/psyker_boost_allies_in_sphere.png",
+      "requiresAll": [
+        "psyker_combat_ability_force_field"
+      ],
+      "description": "Allies inside your Telekine Shield replenish 10% Toughness each second. When your Telekine Shield dissipates, all Allies inside gain +50% Toughness Damage Reduction for 5s",
+      "notes": "function: recover_percentage_toughness\n\nstat buff: toughness_damage_taken_multiplier\n\nReplenishes 10% of maximum toughness per second to all allies inside the sphere; this replenishment effect can stack if multiple spheres overlap. The effectiveness of this toughness replenishment is affected by Warp Ghost (for Psyker) and certain player debuffs like toxic gas.\n\nAlso grants 50% toughness damage reduction for 5s to all allies who are inside the sphere when it disappears; stacks multiplicatively with other damage reduction buffs."
+    },
+    {
+      "id": "psyker_overcharge_reduced_warp_charge",
+      "name": "Reality Anchor",
+      "type": "subnode",
+      "x": 9.12,
+      "y": 15.45,
+      "img": "icons/psyker/psyker_overcharge_reduced_warp_charge.png",
+      "exclusiveGroup": "stance_1",
+      "requiresAll": [
+        "psyker_combat_ability_stance"
+      ],
+      "description": "Scrier's Gaze now also reduces your Peril Generated by -20% and increases Quelling by +30% while active.",
+      "notes": "stat buffs: \nwarp_charge_amount\nvent_warp_charge_speed\n\nOnly while overcharging (does not linger after the overcharging phase), this talent does two things:\n\n(1) Reduces the amount of peril generated by 20%; stacks multiplicatively with peril cost reduction buffs from Battle Meditation, By Crack of Bone, Empyric Resolve, Kinetic Resonance, and Combat Stimm; can stack with Inner Tranquility only if Psyker regains warp charges while overcharging.\n\n(2) Reduces the intervals in which peril is quelled by 30% which effectively increases the rate at which peril is quelled. Applies only to active quelling, passive quelling is unaffected. Stacks multiplicatively during calculation with the quelling buff from Solidity and Celerity Stimm, and with the quelling debuff from the hidden Havoc modifier."
+    },
+    {
+      "id": "psyker_toughness_on_warp_kill",
+      "name": "Soulstealer",
+      "type": "talent",
+      "x": 3.59,
+      "y": 1.19,
+      "img": "icons/psyker/psyker_toughness_on_warp_kill.png",
+      "description": "Replenish 7.5% Toughness on Warp Attack Kill.",
+      "notes": "function: recover_percentage_toughness\n\nKilling an enemy with a warp attack replenishes 7.5% of maximum toughness. 'Warp attack' refers to a list of attacks that have their damage types denoted as warp_damage_types: Force Swords' activated attacks, Force Greatswords' activated attacks, Force Staves' LMB, Force Staves' RMB, Electrocution (Smite, Electrokinetic Staff RMB, Shock Maul special action), Soulblaze, Brain Rupture / Brain Burst, and Assail.\n\nIf the warp attack is a melee attack, the talent's amount of 7.5% is added to Psyker's base 5% of maximum toughness gained on melee kill. For example, a Psyker with 96 max toughness killing two enemies with an activated force sword attack replenishes 96×(0.1+0.15)=24 toughness. The effectiveness of this toughness replenishment is affected by Warp Ghost and certain player debuffs like toxic gas."
+    },
+    {
+      "id": "psyker_crits_regen_toughness_movement_speed",
+      "name": "Mettle",
+      "type": "talent",
+      "x": 6.91,
+      "y": 1.19,
+      "img": "icons/psyker/psyker_crits_regen_toughness_movement_speed.png",
+      "description": "Critical Hits replenish 10% Toughness over 4s.\n\nCritical Hits also grant +5% Movement Speed for 4s, stacking 3 times.",
+      "notes": "function: recover_percentage_toughness\n\nstat buff: movement_speed\n\nThis talent does two things:\n\n(1) Hitting enemies with a critical melee or ranged attack (including Assail, Voidblast Staff's explosion, and Elektrokinetic Staff's chain lightning) replenishes 2.5% of maximum toughness per second for 4s; can be refreshed during active duration. The effectiveness of this toughness replenishment is affected by Warp Ghost and certain player debuffs like toxic gas.\n\n(2) Critical hits also grant stacks (up to 3); can generate multiple stacks per critical attack when cleaving. Stacks last for 4s and can be refreshed during active duration. Per stack, increases movement speed by 5% (up to +15%); stacks additively with movement speed buffs from Disrupt Destiny, Mind in Motion, Warp Speed, and weapon blessings like Rev it Up."
+    },
+    {
+      "id": "psyker_toughness_on_vent",
+      "name": "Quietude",
+      "type": "talent",
+      "x": 4.7,
+      "y": 1.49,
+      "img": "icons/psyker/psyker_toughness_on_vent.png",
+      "description": "Replenish 4% Toughness for each 10% of Peril Quelled or Generated.",
+      "notes": "function: recover_percentage_toughness\n\nThis talent does two things:\n\n(1) Per 1% peril generated, replenishes 0.4% of maximum toughness. Peril cost reduction buffs from Battle Meditation, Becalming Eruption, By Crack of Bone, Empyric Resolve, Inner Tranquility, Kinetic Resonance, Reality Anchor, and Combat Stimm reduce the effectiveness of this peril-to-toughness conversion by slowing down peril generation and thereby increasing the overall time required to generate a certain peril amount compared to generating the same peril amount in less time but with regular peril generation.\n\n(2) Per 1% peril quelled, replenishes 0.4% of maximum toughness. Procs on both active or passive quelling. The respective quell speed buffs from Warp Ghost, Reality Anchor, Solidity, and Celerity Stimm increase the effectiveness of this peril-to-toughness conversion.\n\nThe effectiveness of this talent's toughnes"
+    },
+    {
+      "id": "psyker_toughness_on_melee",
+      "name": "Warp Expenditure",
+      "type": "talent",
+      "x": 5.8,
+      "y": 1.49,
+      "img": "icons/psyker/psyker_toughness_on_melee.png",
+      "description": "Melee Weakspot Kills restore 15% Toughness over 3s. Successful Melee Attacks restore 2.5% Toughness instantly.",
+      "notes": "function: recover_percentage_toughness\n\nThis talent does two things:\n\n(1) Hitting an enemy with a melee attack replenishes 2.5% of maximum toughness; procs once per attack regardless of how many enemies have been hit.\n\n(2) Killing an enemy with a melee attack on weakspot hit replenishes 5% of maximum toughness per second for 3s; can be refreshed during active duration. This procs in addition to the talent's base on hit replenishment and in addition to Psyker's base 5% of maximum toughness gained on melee kill.\n\nThe effectiveness of this talent's toughness replenishments is affected by Warp Ghost and certain player debuffs like toxic gas."
+    },
+    {
+      "id": "psyker_elite_kills_add_warpfire",
+      "name": "Perilous Combustion",
+      "type": "talent",
+      "x": 3.32,
+      "y": 2.38,
+      "img": "icons/psyker/psyker_elite_kills_add_warpfire.png",
+      "description": "Killing an Elite or a Specialist Enemy applies 2 stack(s) of Soulblaze to nearby Enemies, causing Damage over time.",
+      "notes": "Killing an elite or special applies 2 stacks of Soulblaze to all enemies (excluding passive Daemonhosts) within a 4m radius of the killed elite or special, up to 31 stacks on a target. Does proc on elites or specials killed by Psyker's Soulblaze damage ticks as well as by Burn or Bleed ticks.\n\nFor details on Soulblaze, see appendix below."
+    },
+    {
+      "id": "psyker_chance_to_vent_on_kill",
+      "name": "Battle Meditation",
+      "type": "talent",
+      "x": 5.25,
+      "y": 2.38,
+      "img": "icons/psyker/psyker_chance_to_vent_on_kill.png",
+      "description": "-10% Peril Generation. 10% chance to Quell 10% Peril on Kill.",
+      "notes": "stat buff: warp_charge_amount\n\nfunction: WarpCharge.decrease_immediate\n\nThis talent does two things:\n\n(1) Always reduces the amount of peril generated by 10%; stacks multiplicatively with peril cost reduction buffs from By Crack of Bone, Empyric Resolve, Inner Tranquility, Kinetic Resonance, and Combat Stimm.\n\n(2) When enemies die to Psyker's melee and ranged attacks, damaging abilities, DoTs, explosions, or when enemies are pushed into map kill boxes by Psyker, grants a 10% chance per kill to remove 10% peril from the current peril amount. This can prevent Psyker's self-explosion. Procs in addition to By Crack of Bone and Purloin Providence."
+    },
+    {
+      "id": "psyker_crits_empower_next_attack",
+      "name": "Perfect Timing",
+      "type": "talent",
+      "x": 7.18,
+      "y": 2.38,
+      "img": "icons/psyker/psyker_crits_empower_next_attack.png",
+      "description": "+3% Damage for 10s on Critical Attack. Stacks 5 times.",
+      "notes": "stat buff: damage\n\nHitting enemies with a critical melee or ranged attack (including Assail, Voidblast Staff's explosion, and Elektrokinetic Staff's chain lightning) grants stacks (up to 5); generates 1 stack per critical attack regardless of how many enemies have been hit. Stacks last for 10s and can be refreshed during active duration. Per stack, increases any damage by 3% (up to +15%); stacks additively with other damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "base_toughness_node_buff_medium_5",
+      "name": "Toughness Boost",
+      "type": "stat",
+      "x": 5.25,
+      "y": 3.57,
+      "img": "icons/psyker/base_toughness_node_buff_medium_5.png",
+      "description": "+25 Toughness.",
+      "notes": "stat buff: toughness\n\nAdds 25 toughness to Psyker's base maximum toughness of 75 thereby increasing Psyker's max toughness. Stacks additively with other small toughness nodes.\n\nCurrent max toughness is multiplied by the toughness percentage buffs from curios. For example, at 125 max toughness (Psyker's base 75 and two +25 toughness nodes) with one +16% toughness curio with a +4% toughness perk, Psyker's max toughness of 125 is increased by 125×(0.16+0.04)=25 to 145 toughness.\n\nA character's maximum toughness is the base value that is used in toughness replenished calculations of most talents and blessings.\n\nAvailability on tree: 2"
+    },
+    {
+      "id": "base_toughness_damage_reduction_node_buff_medium_1",
+      "name": "Toughness Damage Reduction",
+      "type": "stat",
+      "x": 5.25,
+      "y": 5.94,
+      "img": "icons/psyker/base_toughness_damage_reduction_node_buff_medium_1.png",
+      "description": "+10% Toughness Damage Reduction.",
+      "notes": "stat buff: toughness_damage_taken_modifier\n\nGrants 10% toughness damage reduction. Stacks multiplicatively with other damage reduction buffs.\n\nAvailability on tree: 1"
+    },
+    {
+      "id": "psyker_damage_to_peril_conversion",
+      "name": "Just a Dream",
+      "type": "talent",
+      "x": 3.59,
+      "y": 9.51,
+      "img": "icons/psyker/psyker_damage_to_peril_conversion.png",
+      "description": "While below Critical Peril, 25% of Damage Taken is converted into Peril.",
+      "notes": "stat buff: damage_taken_multiplier\n\nWhile below 97% true peril, this talent does two things:\n\n(1) Reduces both toughness and health damage taken by 25%; stacks multiplicatively with other damage reduction buffs.\n\n(2) Converts 25% of toughness and health damage taken to peril. The efficiency of the damage-taken-to-peril conversion is affected by peril cost reduction buffs from Battle Meditation, Becalming Eruption, By Crack of Bone, Empyric Resolve, Inner Tranquility, Reality Anchor, and Combat Stimm.\n\nFor example, taking 48 toughness damage from an attack, Psyker gains 12% true peril (48×0.0025=0.12). If Psyker takes the same amount of toughness damage with Empyric Resolve (i.e. a warp_charge_amount of 0.6), Psyker would gain 7.2% true peril (48×0.0025×0.6=0.072)."
+    },
+    {
+      "id": "psyker_damage_resistance_stun_immunity",
+      "name": "Immaterial Focus",
+      "type": "talent",
+      "x": 5.25,
+      "y": 9.51,
+      "img": "icons/psyker/psyker_damage_resistance_stun_immunity.png",
+      "description": "+10% Damage Resistance, in addition, while at Critical Peril, and for 4s afterwards, you are Stun Immune.",
+      "notes": "buff keyword: stun_immune\n\nstat buff: damage_taken_multiplier\n\nThis talent does two things:\n\n(1) Always reduces both toughness and health damage taken by 10%; stacks multiplicatively with other damage reduction buffs.\n\n(2) While at or above 97% true peril and for 4s after dropping below 97% true peril, grants immunity to stuns from both melee and ranged attacks; can be refreshed during active duration."
+    },
+    {
+      "id": "psyker_improved_dodge",
+      "name": "Anticipation",
+      "type": "talent",
+      "x": 6.91,
+      "y": 9.51,
+      "img": "icons/psyker/psyker_improved_dodge.png",
+      "description": "+50% Dodge duration. Increases the number of Dodges before Dodges starts becoming ineffective by 1.",
+      "notes": "stat buffs: \ndodge_linger_time_modifier\nextra_consecutive_dodges\n\nIncreases Psyker's base dodge linger time against melee attacks of 0.2s by 50% to 0.3s. 'Dodge linger time' refers to the time window in which a character is still considered to be in is_dodging state against an incoming attack after a dodge has technically ended. This makes the dodge window more forgiving in regard to player input timing. \n\nAlso adds one effective dodge at all times; the total amount of effective dodges a character can perform varies depending on the dodge template of the currently wielded weapon or item."
+    },
+    {
+      "id": "psyker_force_staff_bonus",
+      "name": "Channeled Force",
+      "type": "talent",
+      "x": 2.76,
+      "y": 10.4,
+      "img": "icons/psyker/psyker_force_staff_bonus.png",
+      "description": "+20% Damage to Force Staff’s Primary Attacks after Fully Charged Force Staff Secondary Attacks. Lasts 5s.\n\n+10% Damage to Force Staff's Secondary Attacks after Force Staff Primary Attack. Lasts 5s.",
+      "notes": "stat buffs: \nforce_staff_single_target_damage\nforce_staff_secondary_damage\n\nThis talent does two things:\n\n(1) After executing a charged secondary attack (at least 95% charged) with any Force Staff, increases the damage of staff primary attacks (left-clicks) by 20%.\n\n(2) After executing a primary attack (left-click) with any Force Staff, increases the damage of charged secondary attacks by 10%.\n\nThe 5s duration of each buff starts after the respective weapon actions and can be refreshed during active duration. Both buffs stack additively with other damage buffs, and multiplicatively with power level buffs.\n\nFor Inferno Staff, note that both of this talent's buffs only increase the damage of the flame direct hit, Soulblaze damage is unaffected."
+    },
+    {
+      "id": "psyker_killing_enemy_with_warpfire_boosts",
+      "name": "Souldrinker",
+      "type": "talent",
+      "x": 4.42,
+      "y": 10.4,
+      "img": "icons/psyker/psyker_killing_enemy_with_warpfire_boosts.png",
+      "description": "Killing an Enemy with Soulblaze restores 15% Toughness over 5s and grants 5% Critical Hit Chance for the duration.",
+      "notes": "function: recover_percentage_toughness\n\nstat buff: critical_strike_chance\n\nWhenever an enemy who is affected by Psyker's Soulblaze dies to anything, does two things for 5s (can be refreshed during active duration): \n\n(1) Grants 5% additional crit chance to all attacks that can crit; stacks additively with other sources of crit chance.\n\n(2) Replenishes 3% of maximum toughness per second; the effectiveness of this toughness replenishment is affected by Warp Ghost and certain player debuffs like toxic gas.\n\nThis talent's effects have no range limit and can be procced at any distance to the dying enemy."
+    },
+    {
+      "id": "psyker_cleave_from_peril",
+      "name": "Warp Splitting",
+      "type": "talent",
+      "x": 6.08,
+      "y": 10.4,
+      "img": "icons/psyker/psyker_cleave_from_peril.png",
+      "description": "Up to +100% Cleave, based on Peril.",
+      "notes": "stat buff: max_hit_mass_attack_modifier\n\nScaling linearly with peril, increases the maximum hit mass limit of attacks (melee, ranged, Assail) by up to 100%, thereby allowing attacks to cleave more enemies. For Assail, stacks additively with Ethereal Shards and Empowered Psionics (see the Assail guide section below for a cleave breakpoint table); for other attacks, stacks additively with related buffs from weapon blessings Devastating Strike, Savage Sweep, and Wrath; stacks multiplicatively with power level buffs.\n\nHit mass & cleave:\nEvery enemy has a specific hit mass, and every attack has a specific hit mass budget. In order to successfully cleave an enemy, an attack's (remaining) hit mass budget is required to be greater than the hit mass of the enemy that is to be cleaved.\n\nFor example, the Heavy1 of the Combat Blade Mk VI has a max hit mass limit of 6.5. It can cleave one Dreg Rager"
+    },
+    {
+      "id": "psyker_kills_stack_other_weapon_damage",
+      "name": "Malefic Momentum",
+      "type": "talent",
+      "x": 7.74,
+      "y": 10.4,
+      "img": "icons/psyker/psyker_kills_stack_other_weapon_damage.png",
+      "description": "+5% Damage to Warp Attacks for 10s after a non-Warp based Kill. Stacks 5 times.\n\n+5% Damage to non-Warp Attacks for 10s after a Warp based Kill. Stacks 5 times.",
+      "notes": "stat buffs: \nwarp_damage\ndamage\n\nThis talent does two things:\n\n(1) Killing enemies with non-warp attacks grants stacks (up to 5). Per stack, increases the damage of warp attacks by 5%; stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\n(2) Killing enemies with warp attacks grants stacks (up to 5). Per stack, increases the damage of regular melee and ranged attacks by 5%; stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\nThe 10s duration of each buff starts on respective kills and can be refreshed during active duration.\n\n'Warp attack' refers to a list of attacks that have their damage types denoted as warp_damage_types: Force Swords' activated attacks, Force Greatswords' activated attacks, Force Staves' LMB, Force Staves' RMB, Electrocution (Smite, Electrokinetic Staff RMB, Shock Maul special action), Soulblaze,"
+    },
+    {
+      "id": "psyker_venting_improvements",
+      "name": "Mind in Motion",
+      "type": "talent",
+      "x": 3.59,
+      "y": 11.29,
+      "img": "icons/psyker/psyker_venting_improvements.png",
+      "description": "+5% Movement Speed. Your Movement Speed is not reduced while Quelling Peril and Reloading.",
+      "notes": "stat buffs: \nmovement_speed\nvent_warp_charge_decrease_movement_reduction\nreload_decrease_movement_reduction\n\nThis talent does two things:\n\n(1) Always increases movement speed by 5%; stacks additively with movement speed buffs from Disrupt Destiny, Mettle, Warp Speed, and weapon blessings like Rev it Up.\n\n(2) During quelling actions and weapon reload actions (including the loading special action of Combat Shotguns), removes any action movement speed penalty (if applicable). Does not interact with movement speed buffs."
+    },
+    {
+      "id": "psyker_dodge_after_crits",
+      "name": "Empathic Evasion",
+      "type": "talent",
+      "x": 6.91,
+      "y": 11.29,
+      "img": "icons/psyker/psyker_dodge_after_crits.png",
+      "description": "A Critical Hit makes you count as Dodging against Ranged Attacks for 1s.",
+      "notes": "buff keyword: count_as_dodge_vs_ranged\n\nHitting enemies with a critical melee or ranged attack (including Assail, Voidblast Staff's explosion, and Elektrokinetic Staff's chain lightning) puts Psyker into is_dodging state against enemy ranged attacks for 1s; can be refreshed during active duration. This effect is mechanically the same as the one provided by weapon blessings Ghost, Hit & Run, and Stripped Down."
+    },
+    {
+      "id": "psyker_force_staff_quick_attack_bonus",
+      "name": "Empyric Shock",
+      "type": "talent",
+      "x": 2.76,
+      "y": 12.18,
+      "img": "icons/psyker/psyker_force_staff_quick_attack_bonus.png",
+      "description": "6% Warp-Damage Taken by victims of your Force Staff’s Primary Attack. Max Stacks 5. Lasts 10s.",
+      "notes": "stat buff: warp_damage_taken_multiplier\n\nHitting enemies with primary attacks (left-clicks) of any Force Staff applies a debuff to enemies that increases the damage they take from warp attacks by 6%. Stacks up to 5 times on an enemy, lasts 10s, and can be refreshed during active duration. Can be applied through shields. \n\nStacks multiplicatively with itself, up to 33.8% (1.06⁵=1.338), and with other damage taken debuffs from Enfeeble, Warp Rupture, Arbitrator's Nuncio-Aquila, Hive Scum's Virulent Strain, Ogryn's Soften Them Up, Valuable Distraction, Pickaxe (weapon special), Sister Novitiate's Fear The God-Emperor, Skitarius' Artificer Servo-Skull / Servo-Skull, Critical Power Overload, Veteran's Focus Target!, Zealot's Blinded by Blood, and multiplicatively with damage buffs and with power level buffs.\n\n'Warp attack' refers to a list of attacks that have their damage types denoted as wa"
+    },
+    {
+      "id": "psyker_spread_warpfire_on_kill",
+      "name": "Wildfire",
+      "type": "talent",
+      "x": 4.42,
+      "y": 12.18,
+      "img": "icons/psyker/psyker_spread_warpfire_on_kill.png",
+      "description": "When an Enemy dies while affected by your Soulblaze, nearby Enemies each gain up to 4 Stacks of Soulblaze. They cannot gain more stacks than the dying Enemy had.",
+      "notes": "Whenever an enemy who is affected by at least two stacks of Psyker's Soulblaze dies, Soulblaze is spread to valid targets within a 5m radius. Targets do not receive Soulblaze stacks caused by the talent if they already have 4 stacks or more on them. Valid targets can receive Soulblaze stacks up to a maximum of 4 that are caused by the talent. Daemonhosts are not valid targets.\n\nThe amount of Soulblaze stacks that is spread depends on the amount of Soulblaze stacks on the dying enemy: If the enemy dies with 1 stack, no spread; if dying with 2 stacks, 2 stacks will spread; if dying with 3 stacks, 3 stacks will spread; if dying with 4 stacks, 4 stacks will spread; if dying with more than 4 stacks, only 4 stacks will spread. \n\nThe maximum amount of valid targets is 4: If 4 stacks are to be spread and 4 targets are in range, each target receives 1 stack; if 4 stacks are to be spread and 3 tar"
+    },
+    {
+      "id": "psyker_melee_attack_speed",
+      "name": "Lightning Speed",
+      "type": "talent",
+      "x": 6.08,
+      "y": 12.18,
+      "img": "icons/psyker/psyker_melee_attack_speed.png",
+      "description": "+10% Melee Attack Speed.",
+      "notes": "stat buff: melee_attack_speed\n\nIncreases melee weapon attack animation speed by 10%. Stacks additively with related attack speed buff from Celerity Stimm."
+    },
+    {
+      "id": "psyker_melee_weaving",
+      "name": "By Crack of Bone",
+      "type": "talent",
+      "x": 7.74,
+      "y": 12.18,
+      "img": "icons/psyker/psyker_melee_weaving.png",
+      "description": "Melee Weakspot Kills Quell 10% Peril and Reduce further Peril Generation by 20% for 4s.",
+      "notes": "function: WarpCharge.decrease_immediate\n\nstat buff: warp_charge_amount\n\nKilling enemies with melee weakspot hits does two things:\n\n(1) Removes 10% peril from the current peril amount; can proc multiple times per swing when cleaving. Procs in addition to Battle Meditation and Purloin Providence.\n\n(2) Reduces the amount of peril generated by 20% for 4s; can be refreshed during active duration. Stacks multiplicatively with peril cost reduction buffs from Becalming Eruption, Empyric Resolve, Inner Tranquility, Kinetic Resonance, Reality Anchor, and Combat Stimm."
+    },
+    {
+      "id": "psyker_warp_charge_reduces_toughness_damage_taken",
+      "name": "One with the Warp",
+      "type": "talent",
+      "x": 5.25,
+      "y": 13.37,
+      "img": "icons/psyker/psyker_warp_charge_reduces_toughness_damage_taken.png",
+      "description": "Gain Toughness Damage Reduction of +10.00% to +33.00% based on your current Peril.",
+      "notes": "stat buff: toughness_damage_taken_multiplier\n\nGrants toughness damage reduction based on current peril; stacks multiplicatively with other damage reduction buffs. Always grants a minimum of 10% toughness damage reduction regardless of current peril amount and scales linearly:"
+    },
+    {
+      "id": "psyker_warp_attacks_rending",
+      "name": "Penetration of the Soul",
+      "type": "talent",
+      "x": 3.04,
+      "y": 16.94,
+      "img": "icons/psyker/psyker_warp_attacks_rending.png",
+      "description": "Up to +20% Rending on Warp-Attacks, based on Peril.",
+      "notes": "stat buff: warp_attacks_rending_multiplier\n\nBased on current peril, linearly grants up to 20% rending to warp attacks boosting damage against armor types Carapace, Flak, Maniac, Unyielding. Only affects Psyker's own damage. Stacks additively with other rending buffs ('rending') and with rending debuffs that are applied to enemies ('brittleness').\n\n'Warp attack' refers to a list of attacks that have their damage types denoted as warp_damage_types: Force Swords' activated attacks, Force Greatswords' activated attacks, Force Staves' LMB, Force Staves' RMB, Electrocution (Smite, Electrokinetic Staff RMB, Shock Maul special action), Soulblaze, Brain Rupture / Brain Burst, and Assail."
+    },
+    {
+      "id": "psyker_increased_warp_damage",
+      "name": "Focused Warp",
+      "type": "talent",
+      "x": 4.14,
+      "y": 16.94,
+      "img": "icons/psyker/psyker_increased_warp_damage.png",
+      "description": "+15% Damage on Warp-Attacks.",
+      "notes": "stat buff: warp_damage\n\nIncreases the damage of warp attacks by 15%; stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\n'Warp attack' refers to a list of attacks that have their damage types denoted as warp_damage_types: Force Swords' activated attacks, Force Greatswords' activated attacks, Force Staves' LMB, Force Staves' RMB, Electrocution (Smite, Electrokinetic Staff RMB, Shock Maul special action), Soulblaze, Brain Rupture / Brain Burst, and Assail."
+    },
+    {
+      "id": "base_toughness_node_buff_medium_4",
+      "name": "Toughness Boost",
+      "type": "stat",
+      "x": 5.25,
+      "y": 16.94,
+      "img": "icons/psyker/base_toughness_node_buff_medium_4.png",
+      "description": "+25 Toughness.",
+      "notes": "stat buff: toughness\n\nAdds 25 toughness to Psyker's base maximum toughness of 75 thereby increasing Psyker's max toughness. Stacks additively with other small toughness nodes.\n\nCurrent max toughness is multiplied by the toughness percentage buffs from curios. For example, at 125 max toughness (Psyker's base 75 and two +25 toughness nodes) with one +16% toughness curio with a +4% toughness perk, Psyker's max toughness of 125 is increased by 125×(0.16+0.04)=25 to 145 toughness.\n\nA character's maximum toughness is the base value that is used in toughness replenished calculations of most talents and blessings.\n\nAvailability on tree: 2"
+    },
+    {
+      "id": "psyker_guaranteed_crit_on_multiple_weakspot_hits",
+      "name": "True Aim",
+      "type": "talent",
+      "x": 6.36,
+      "y": 16.94,
+      "img": "icons/psyker/psyker_guaranteed_crit_on_multiple_weakspot_hits.png",
+      "description": "Landing 5 Weakspot Hits grants your next Ranged Attack a guaranteed Critical. Can only trigger once per Attack.",
+      "notes": "buff keyword: guaranteed_ranged_critical_strike\n\nAfter 5 weakspot hits, guarantees the next ranged attack to be critical. Generates 1 weakspot stack per weakspot hit with melee, ranged, Assail and Brain Rupture / Brain Burst attacks regardless of how many enemies have been hit per attack. Weakspot stacks last until consumed; shooting air consumes the guaranteed crit; Brain Rupture / Brain Burst and Smite do not consume the guaranteed crit.\n\nNote that Force Greatswords' weapon special (warp slice) can neither generate stacks for this talent nor proc it."
+    },
+    {
+      "id": "psyker_reload_speed_warp_charge",
+      "name": "Surety of Arms",
+      "type": "talent",
+      "x": 7.46,
+      "y": 16.94,
+      "img": "icons/psyker/psyker_reload_speed_warp_charge.png",
+      "description": "30% Reload Speed while below 80% Peril. On Reload generate up to 15% Peril based on the Percentage of the Clip Restored.",
+      "notes": "function: WarpCharge.increase_immediate\n\nstat buff: reload_speed\n\nWhile below or at 80% true peril, increases reload animation speed by 30% (including the Combat Shotgun animations for loading special ammo); stacks additively with reload speed buffs from weapon blessings.\n\nUpon reload, generates up to 15% peril based on the percentage of reloaded ammo in clip. Note that the loading special actions of Combat Shotguns do not generate peril. For example, when reloading 34 rounds of a clip that has a size of 59 rounds, Psyker would generate 8.6% true peril; 0.15×(34/59)=0.086. Reloading an empty clip generates the max amount of 15% peril. At or above 75% true peril, no peril is generated.\n\nPeril cost reduction buffs reduce the efficiency of this reloaded-ammo-to-peril conversion. For example, reloading the same amount of ammo in a clip of the same size, but with Battle Meditation (i.e. a war"
+    },
+    {
+      "id": "psyker_warp_glass_cannon",
+      "name": "Empyric Resolve",
+      "type": "talent",
+      "x": 3.04,
+      "y": 18.13,
+      "img": "icons/psyker/psyker_warp_glass_cannon.png",
+      "description": "-40% Peril Generation. -30% Toughness Replenished.",
+      "notes": "stat buffs: \nwarp_charge_amount\ntoughness_replenish_multiplier\n\nThis talent does two things:\n\n(1) Reduces the amount of peril generated by 40%; stacks multiplicatively with peril cost reduction buffs from Becalming Eruption, By Crack of Bone, Inner Tranquility, Kinetic Resonance, Reality Anchor, and Combat Stimm.\n\n(2) Reduces the amount of toughness replenished from melee kills and talents by 30%. Does not affect toughness replenishments from coherency toughness regeneration and most weapon blessings (only Momentum is affected). This toughness replenishment reduction stacks multiplicatively with the related buff from Warp Ghost and with other player debuffs like toxic gas."
+    },
+    {
+      "id": "psyker_damage_vs_ogryns_and_monsters",
+      "name": "Vulnerable Minds",
+      "type": "talent",
+      "x": 4.14,
+      "y": 18.13,
+      "img": "icons/psyker/psyker_damage_vs_ogryns_and_monsters.png",
+      "description": "+20% Damage vs Ogryns and Monstrosities.",
+      "notes": "stat buff: damage_vs_ogryn_and_monsters\n\nIncreases any damage by 20% against enemies with the ogryn tag (Bulwark, Crusher, Pack Master, Reaper) or against enemies with the monster tag (Beast of Nurgle, Chaos Spawn, Daemonhosts, Pack Master, Plague Ogryn, Prophet of Decay). Stacks additively with other damage buffs, and multiplicatively with power level buffs. \n\nDoes not buff damage against Captains/Twins who do not have the monster tag."
+    },
+    {
+      "id": "psyker_damage_based_on_warp_charge",
+      "name": "Warp Rider",
+      "type": "talent",
+      "x": 5.25,
+      "y": 18.13,
+      "img": "icons/psyker/psyker_damage_based_on_warp_charge.png",
+      "description": "Deal up to +20% Damage (increases as your Peril increases).",
+      "notes": "stat buff: damage\n\nLinearly increases any damage by up to 20% based on current peril; stacks additively with other damage buffs, and multiplicatively with power level buffs:"
+    },
+    {
+      "id": "psyker_block_costs_warp_charge",
+      "name": "Kinetic Deflection",
+      "type": "talent",
+      "x": 6.36,
+      "y": 18.13,
+      "img": "icons/psyker/psyker_block_costs_warp_charge.png",
+      "description": "While below critical Peril, Blocking an attack causes you to gain Peril instead of losing Stamina.\n\nGained Peril is 25% of the blocked attacks stamina cost.",
+      "notes": "buff keyword: block_gives_warp_charge\n\nstat buff: warp_charge_block_cost\n\nWhile below 97% true peril, blocking an enemy attack costs peril instead of stamina. The peril cost of blocking an attack is 25% of the blocked attack's stamina cost percentage.\n\nFor example, blocking a Scab Mauler sideswing with a Chainsword Mk IV: The sideswing deals 4 stamina damage which is 80% (4/5=0.8) of the sword's base maximum stamina. Psyker gains 20% percent peril blocking it (0.8×0.25=0.2). If Psyker blocks the sideswing at 83% true peril, then Psyker has 14% peril available to spend until the 97% true peril cutoff. So Psyker can convert 70% (0.14/0.2=0.7) of the attack's stamina damage to peril, and block the leftover amount with stamina. The HUD will display 76% remaining stamina; 1-(0.8-0.8×0.7)=0.76. Increasing max stamina can help with peril efficiency.\n\nThe efficiency of the stamina-cost-to-peril"
+    },
+    {
+      "id": "psyker_stat_mix",
+      "name": "Warp Ghost",
+      "type": "talent",
+      "x": 7.46,
+      "y": 18.13,
+      "img": "icons/psyker/psyker_stat_mix.png",
+      "description": "-80% Passive Quelling, +2 Stamina, and +25% Toughness Replenishment.",
+      "notes": "stat buffs: \nwarp_charge_dissipation_multiplier\nstamina_modifier\ntoughness_replenish_modifier\n\nThis talent does three things:\n\n(1) Reduces the rate at which peril is quelled passively by 80%. Applies only to passive quelling above 30% true peril, active quelling is unaffected.\n\n(2) Adds 2 stamina to Psykers's base stamina of 1 thereby increasing Psykers's max stamina to 3. Stacks additively with stamina values from curios, weapon perks, and weapon stamina templates. Each segment of the stamina bar in the player HUD represents 1 stamina (only if the 'Show Stamina with 25% dividers' setting is set to off in the game's 'Interface' options).\n\n(3) Increases the amount of any toughness replenished by melee kills, talents, and select weapon blessings (only Momentum) by 25%; does not apply to coherency toughness regeneration. Stacks additively with the related buff from Ogryn's aura Stay Close!,"
+    },
+    {
+      "id": "psyker_alternative_peril_explosion",
+      "name": "Crystalline Will",
+      "type": "talent",
+      "x": 3.04,
+      "y": 19.32,
+      "img": "icons/psyker/psyker_alternative_peril_explosion.png",
+      "description": "+100% Overload Explosion Damage and +25% Overload Explosion Radius.\n\nOverloading through Perils of the Warp no longer knocks you down, but you still take the appropriate Corruption Damage. If the explosion kills an Elite enemy, you don't take any Corruption Damage.",
+      "notes": "stat buffs: \noverheat_explosion_speed_modifier\noverheat_explosion_damage_modifier\noverheat_explosion_radius_modifier\n\nThis talent modifies Psyker's self-explosion in three ways:\n\n(1) Instead of knocking down Psyker on self-explosion, converts one health segment to full corruption; converts one segment whether the segment in question is partially corrupted already or not. If the self-explosion kills an elite enemy, does not convert a health segment to corruption.\n\n(2) Increases the animation speed of the self-explosion by 165%.\n\n(3) Increases the radii of the self-explosion by 25% and doubles the damage of the self-explosion:\n\nPsyker's self-explosion can stagger all enemies except for Crusher, Mutants, monstrosities, Twins (Captains only without void shield) and deals the same base damage against all armor types; explosion damage decreases from epicenter to max radius and can be increased"
+    },
+    {
+      "id": "psyker_increased_vent_speed",
+      "name": "Solidity",
+      "type": "talent",
+      "x": 4.14,
+      "y": 19.32,
+      "img": "icons/psyker/psyker_increased_vent_speed.png",
+      "description": "Increases Quell Speed by 30%.",
+      "notes": "stat buff: vent_warp_charge_speed\n\nReduces the intervals in which peril is quelled by 30% which effectively increases the rate at which peril is quelled. Applies only to active quelling, passive quelling is unaffected. Stacks multiplicatively during calculation with the quelling buff from Reality Anchor and Celerity Stimm, and with the quelling debuff from the hidden Havoc modifier."
+    },
+    {
+      "id": "psyker_increased_blitz_damage",
+      "name": "Psykinetic Grip",
+      "type": "talent",
+      "x": 5.25,
+      "y": 19.32,
+      "img": "icons/psyker/psyker_increased_blitz_damage.png",
+      "description": "+20% Damage for Brain Rupture, Smite, and Assail.",
+      "notes": "stat buffs: \nsmite_damage\nchain_lightning_damage\npsyker_throwing_knives_damage_multiplier\n\nThis talent does three things: \n\n(1) Increases Brain Rupture's damage by 20%; stacks multiplicatively with Brain Rupture's 50% increase to base damage, and additively with the related buff from Empowered Psionics and other applicable damage buffs (see Blitz section).\n\n(2) Increases Smite's damage by 20%; stacks additively with the related buff from Empowered Psionics and other applicable damage buffs (see Blitz section).\n\n(3) Increases Assail's damage by 20%; stacks additively with other applicable damage buffs (see Blitz section)."
+    },
+    {
+      "id": "psyker_weapon_attacks_peril_equilibrium",
+      "name": "Peril Equilibrium",
+      "type": "talent",
+      "x": 6.36,
+      "y": 19.32,
+      "img": "icons/psyker/psyker_weapon_attacks_peril_equilibrium.png",
+      "description": "While below 75% Peril, non-warp hits Generate 2% Peril.",
+      "notes": "While below 75% true peril, damaging hits with melee or ranged attacks that are not warp attacks generate 2% peril. Can proc multiple times per attack when cleaving. Does not proc on hits against shields (Bulwark, Captains/Twins, Vanguards).\n\n'Warp attack' refers to a list of attacks that have their damage types denoted as warp_damage_types: Force Swords' activated attacks, Force Greatswords' activated attacks, Force Staves' LMB, Force Staves' RMB, Electrocution (Smite, Electrokinetic Staff RMB, Shock Maul special action), Soulblaze, Brain Rupture / Brain Burst, and Assail."
+    },
+    {
+      "id": "psyker_coherency_aura_size_increase",
+      "name": "Puppet Master",
+      "type": "talent",
+      "x": 7.46,
+      "y": 19.32,
+      "img": "icons/psyker/psyker_coherency_aura_size_increase.png",
+      "description": "75% Radius for your Coherency Aura.",
+      "notes": "stat buff: coherency_radius_modifier\n\nIncreases Psyker's base coherency radius of 8m by 75% to 14m."
+    },
+    {
+      "id": "psyker_passive_souls_from_elite_kills",
+      "name": "Warp Siphon",
+      "type": "keystone",
+      "x": 1.93,
+      "y": 18.13,
+      "img": "icons/psyker/psyker_passive_souls_from_elite_kills.png",
+      "exclusiveGroup": "keystone",
+      "description": "Killing an Elite or Specialist Enemy gains you a Warp Charge for 25 seconds, stacking 4 time(s). Each Stack increases Base Damage by +4%.\n\nYour next Combat Ability spends all available Warp Charges to reduce the Cooldown of that Combat Ability by 7.5% per Warp Charge.",
+      "notes": "stat buff: damage\n\nfunction: restore_ability_charge_percentage\n\nGenerates 1 warp charge per elite or special kill. Drops 1 warp charge every 25 seconds; can be refreshed during active duration. \n\nPer currently held warp charge, increases any damage by 4%; stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\nUpon activation, reduces the maximum cooldown of Psyker's combat ability by 7.5% per currently held warp charge. Interacts with Combat Ability Regeneration from curios and other maximum cooldown reductions from Seer's Presence or the difficulty mutators that reduce ability cooldowns by 20%.\n\nFor example, when Psyker with Seer's Presence aura (-0.1), four warp charges and three 4% Combat Ability Regeneration curio perks (-0.12) uses Telekine Shield, its maximum cooldown of 40s is first reduced by aura and curio perks to 40×(1-0.22)=31.2 seconds. This"
+    },
+    {
+      "id": "psyker_new_mark_passive",
+      "name": "Disrupt Destiny",
+      "type": "keystone",
+      "x": 8.57,
+      "y": 18.13,
+      "img": "icons/psyker/psyker_new_mark_passive.png",
+      "exclusiveGroup": "keystone",
+      "description": "Every second, Enemies within 40m have a chance of being Marked. Killing a Marked Enemy Replenishes 25% Toughness over 2.5s, grants +20% Movement Speed for 2.5s, and adds a Precision Bonus for 5s.\n\nEach Precision Bonus grants +1% Damage, +2% Critical Damage and +2.5% Weakspot Damage. Precision Bonus Stacks 15 times and when the duration ends, one stack is removed and the duration is refreshed.",
+      "notes": "function: recover_percentage_toughness\n\nstat buffs: \nmovement_speed\ndamage\ncritical_strike_damage\nweakspot_damage\n\nScans for targets within 40m to mark one at a time. Only marks valid targets who are inside a 120° angle in front of Psyker and have line of sight to Psyker; picks a target closest to Psyker or, if the previously marked target was killed, closest to the position where the last one died. Can mark a new target if the current one is killed or hasn't been within 45m for more than 2s; or if Psyker has lost line of sight for more than 5s and the target both hasn't hit Psyker and hasn't been hit by Psyker for more than 5s.\n\nValid targets are: Bruisers, Gunners, Mauler, Plasma Gunner, Radio Operator, Ragers, Ritualist, Scab Shooter, Shotgunners, Spewer, and Stalkers.\n\nWhen killing a marked target, does three things: \n\n(1) Replenishes 10% of maximum toughness per second for 2.5s; thi"
+    },
+    {
+      "id": "psyker_empowered_ability",
+      "name": "Empowered Psionics",
+      "type": "keystone",
+      "x": 5.25,
+      "y": 20.5,
+      "img": "icons/psyker/psyker_empowered_ability.png",
+      "exclusiveGroup": "keystone",
+      "description": "Kills have a 10.0% chance to Empower your next Blitz.\n\nEmpowered Brain Rupture:\n100% Peril Cost Reduction\n50% Cast time Reduction\n+50% Damage\n\nEmpowered Smite:\n+200% Damage\n50% faster spread between enemies\n\nEmpowered Assail:\n100% Peril Cost Reduction.\nBase Damage increase from 125 to 150.\nDoes not consume any charges.",
+      "notes": "Grants a 10% chance to gain a stack on enemy kill that empowers the next use of a Blitz ability. Can only stack once; stack lasts until consumed: Brain Rupture consumes stacks when its attack connects with an enemy, Smite consumes stacks when releasing enemies (when below or at 100% peril) but does not consume stacks that were gained while casting, and Assail consumes stacks per thrown projectile.\n\nEmpowered Brain Rupture:\n\nstat buffs: \npsyker_smite_cost_multiplier\nsmite_attack_speed\nsmite_damage\n\nSets Brain Rupture's peril cost to 0 thereby allowing it to be cast while at 100% peril. Increases Brain Rupture's damage by 50%; stacks multiplicatively with Brain Rupture's 50% base damage increase, and additively with other applicable damage buffs (see Blitz section). Reduces Brain Rupture's charge time for both LMB and RMB attacks, stacking additively with Kinetic Resonance (KR), and multip"
+    },
+    {
+      "id": "psyker_reduced_warp_charge_cost_and_venting_speed",
+      "name": "Inner Tranquility",
+      "type": "keystone_mod",
+      "x": 1.11,
+      "y": 17.24,
+      "img": "icons/psyker/psyker_reduced_warp_charge_cost_and_venting_speed.png",
+      "exclusiveGroup": "soul_1",
+      "requiresAll": [
+        "psyker_passive_souls_from_elite_kills"
+      ],
+      "description": "-8% Peril Generation Reduction for each Warp Charge.",
+      "notes": "stat buff: warp_charge_amount\n\nReduces the amount of peril generated by 8% per currently held warp charge (up to 48% with 6 warp charges). Stacks multiplicatively with other peril cost reduction buffs from By Crack of Bone, Empyric Resolve, Kinetic Resonance, and Combat Stimm. \n\nBecause all warp charges are dropped when using a combat ability, the talent cannot immediately stack with Becalming Eruption and Reality Anchor (unless Psyker regains warp charges during their active duration)."
+    },
+    {
+      "id": "psyker_mark_increased_duration",
+      "name": "Lingering Influence",
+      "type": "keystone_mod",
+      "x": 9.67,
+      "y": 17.24,
+      "img": "icons/psyker/psyker_mark_increased_duration.png",
+      "exclusiveGroup": "mark_1",
+      "requiresAll": [
+        "psyker_new_mark_passive"
+      ],
+      "description": "Increase the duration of Disrupt Destiny from 5s to 10s.",
+      "notes": "Increases the 5s base duration of Precision stacks to 10s."
+    },
+    {
+      "id": "psyker_warpfire_generate_souls",
+      "name": "In Fire Reborn",
+      "type": "keystone_mod",
+      "x": 0.0,
+      "y": 17.53,
+      "img": "icons/psyker/psyker_warpfire_generate_souls.png",
+      "exclusiveGroup": "soul_2",
+      "requiresAll": [
+        "psyker_passive_souls_from_elite_kills"
+      ],
+      "description": "Killing an Enemy with Soulblaze has a 10% chance to grant you a Warp Charge.",
+      "notes": "Grants a 10% chance to gain a warp charge when an enemy who is affected by Psyker's Soulblaze dies to anything. This effect has no range limit and benefits all Psykers who have this talent selected."
+    },
+    {
+      "id": "psyker_increased_max_souls",
+      "name": "Warp Battery",
+      "type": "keystone_mod",
+      "x": 0.83,
+      "y": 18.13,
+      "img": "icons/psyker/psyker_increased_max_souls.png",
+      "requiresAll": [
+        "psyker_passive_souls_from_elite_kills"
+      ],
+      "description": "Can store up to 6 Warp Charges.",
+      "notes": "Increases the max amount of warp charges Psyker can hold from 4 to 6."
+    },
+    {
+      "id": "psyker_mark_kills_can_vent",
+      "name": "Purloin Providence",
+      "type": "keystone_mod",
+      "x": 9.67,
+      "y": 18.13,
+      "img": "icons/psyker/psyker_mark_kills_can_vent.png",
+      "requiresAll": [
+        "psyker_new_mark_passive"
+      ],
+      "description": "Killing Enemies Marked by Disrupt Destiny have a 100% chance to instantly Quell 5% of your Peril.",
+      "notes": "function: WarpCharge.decrease_immediate\n\nKilling a marked target removes 5% peril from the current peril amount. Procs in addition to Battle Meditation and By Crack of Bone."
+    },
+    {
+      "id": "psyker_mark_weakspot_kills",
+      "name": "Cruel Fortune",
+      "type": "keystone_mod",
+      "x": 10.78,
+      "y": 18.13,
+      "img": "icons/psyker/psyker_mark_weakspot_kills.png",
+      "requiresAll": [
+        "psyker_new_mark_passive"
+      ],
+      "description": "Weakspot Kills grant 2 additional Stacks of Disrupt Destiny.",
+      "notes": "When killing a marked target with a weakspot hit with a melee, ranged, Brain Rupture, or Assail attack, grants two Precision stacks in addition to the one guaranteed for killing a marked target."
+    },
+    {
+      "id": "psyker_aura_souls_on_kill",
+      "name": "Psychic Vampire",
+      "type": "keystone_mod",
+      "x": 0.0,
+      "y": 18.72,
+      "img": "icons/psyker/psyker_aura_souls_on_kill.png",
+      "exclusiveGroup": "soul_2",
+      "requiresAll": [
+        "psyker_passive_souls_from_elite_kills"
+      ],
+      "description": "Whenever you or an ally in Coherency kill an enemy, you have a 4% chance to gain a Warp Charge.",
+      "notes": "Grants a 4% chance to generate one warp charge whenever an enemy is killed by Psyker or allies who are in coherency with Psyker. If multiple Psykers, that have this talent, are in coherency with each other, each of them has a 4% chance to get a warp charge on any enemy kill."
+    },
+    {
+      "id": "psyker_toughness_on_soul",
+      "name": "Essence Harvest",
+      "type": "keystone_mod",
+      "x": 1.11,
+      "y": 19.02,
+      "img": "icons/psyker/psyker_toughness_on_soul.png",
+      "exclusiveGroup": "soul_1",
+      "requiresAll": [
+        "psyker_passive_souls_from_elite_kills"
+      ],
+      "description": "Replenish 30% Toughness over 5s on gaining Warp Charge. Gaining a new Warp Charge during this time resets the timer.",
+      "notes": "function: recover_percentage_toughness\n\nWhen gaining a warp charge, replenishes 6% of maximum toughness per second for 5 seconds. Gaining a warp charge while the duration is active only resets the 5s window and does not increase the amount of toughness replenished.\n\nThe effectiveness of this talent's toughness replenishment is affected by Warp Ghost and certain player debuffs like toxic gas."
+    },
+    {
+      "id": "psyker_mark_increased_max_stacks",
+      "name": "Perfectionism",
+      "type": "keystone_mod",
+      "x": 9.67,
+      "y": 19.02,
+      "img": "icons/psyker/psyker_mark_increased_max_stacks.png",
+      "exclusiveGroup": "mark_1",
+      "requiresAll": [
+        "psyker_new_mark_passive"
+      ],
+      "description": "Maximum Precision Bonus stacks are increased from 15 to 25.",
+      "notes": "Increases the maximum amount of Percision stacks Psyker can gain from 15 to 25."
+    },
+    {
+      "id": "psyker_empowered_grenades_passive_improved",
+      "name": "Bio-Lodestone",
+      "type": "keystone_mod",
+      "x": 4.42,
+      "y": 21.4,
+      "img": "icons/psyker/psyker_empowered_grenades_passive_improved.png",
+      "exclusiveGroup": "emp_1",
+      "requiresAll": [
+        "psyker_empowered_ability"
+      ],
+      "description": "Increases the chance to gain Empowered Psionics on Kill from 10% to 15%.",
+      "notes": "Increases the base chance of 10% to gain an empowered stack on enemy kill to 15%."
+    },
+    {
+      "id": "psyker_empowered_ability_on_elite_kills",
+      "name": "Overpowering Souls",
+      "type": "keystone_mod",
+      "x": 6.08,
+      "y": 21.4,
+      "img": "icons/psyker/psyker_empowered_ability_on_elite_kills.png",
+      "exclusiveGroup": "emp_1",
+      "requiresAll": [
+        "psyker_empowered_ability"
+      ],
+      "description": "Guaranteed chance to gain Empowered Psionics on Elite Kills.",
+      "notes": "In addition to Empowered Psionic's chance to gain empowered stacks on enemy kills, always generates 1 stack on elite kill."
+    },
+    {
+      "id": "psyker_empowered_chain_lightnings_replenish_toughness_to_allies",
+      "name": "Psychic Leeching",
+      "type": "keystone_mod",
+      "x": 5.25,
+      "y": 21.69,
+      "img": "icons/psyker/psyker_empowered_chain_lightnings_replenish_toughness_to_allies.png",
+      "requiresAll": [
+        "psyker_empowered_ability"
+      ],
+      "description": "Using your Blitz while Empowered Psionics is active replenishes 20% Toughness to you and Allies in Coherency.",
+      "notes": "function: recover_percentage_toughness\n\nWhen a Blitz ability is used, replenishes 20% of maximum toughness to Psyker and allies who are in coherency with Psyker. Procs when Brain Rupture hits, when Smite starts casting (LMB immediately; RMB after charging), and when Assail spawns a projectile. Cannot be procced by Kinetic Flayer.\n\nThe effectiveness of this talent's toughness replenishment is affected by Warp Ghost (for Psyker) and certain player debuffs like toxic gas."
+    },
+    {
+      "id": "psyker_empowered_grenades_increased_max_stacks",
+      "name": "Charged Up",
+      "type": "keystone_mod",
+      "x": 5.25,
+      "y": 22.88,
+      "img": "icons/psyker/psyker_empowered_grenades_increased_max_stacks.png",
+      "requiresAll": [
+        "psyker_empowered_ability"
+      ],
+      "description": "You can now hold up to 3 Stacks of Empowered Psionics.",
+      "notes": "Allows Psyker to store up to 3 empowered stacks."
+    }
+  ],
+  "edges": [
+    [
+      "base_toughness_damage_reduction_node_buff_medium_1",
+      "psyker_aura_crit_chance_aura"
+    ],
+    [
+      "base_toughness_damage_reduction_node_buff_medium_1",
+      "psyker_aura_damage_vs_elites"
+    ],
+    [
+      "base_toughness_damage_reduction_node_buff_medium_1",
+      "psyker_brain_burst_improved"
+    ],
+    [
+      "base_toughness_damage_reduction_node_buff_medium_1",
+      "psyker_cooldown_aura_improved"
+    ],
+    [
+      "base_toughness_damage_reduction_node_buff_medium_1",
+      "psyker_grenade_chain_lightning"
+    ],
+    [
+      "base_toughness_damage_reduction_node_buff_medium_1",
+      "psyker_grenade_throwing_knives"
+    ],
+    [
+      "base_toughness_node_buff_medium_4",
+      "psyker_block_costs_warp_charge"
+    ],
+    [
+      "base_toughness_node_buff_medium_4",
+      "psyker_combat_ability_force_field"
+    ],
+    [
+      "base_toughness_node_buff_medium_4",
+      "psyker_combat_ability_stance"
+    ],
+    [
+      "base_toughness_node_buff_medium_4",
+      "psyker_damage_based_on_warp_charge"
+    ],
+    [
+      "base_toughness_node_buff_medium_4",
+      "psyker_damage_vs_ogryns_and_monsters"
+    ],
+    [
+      "base_toughness_node_buff_medium_4",
+      "psyker_guaranteed_crit_on_multiple_weakspot_hits"
+    ],
+    [
+      "base_toughness_node_buff_medium_4",
+      "psyker_increased_warp_damage"
+    ],
+    [
+      "base_toughness_node_buff_medium_4",
+      "psyker_shout_vent_warp_charge"
+    ],
+    [
+      "base_toughness_node_buff_medium_5",
+      "psyker_brain_burst_improved"
+    ],
+    [
+      "base_toughness_node_buff_medium_5",
+      "psyker_chance_to_vent_on_kill"
+    ],
+    [
+      "base_toughness_node_buff_medium_5",
+      "psyker_crits_empower_next_attack"
+    ],
+    [
+      "base_toughness_node_buff_medium_5",
+      "psyker_elite_kills_add_warpfire"
+    ],
+    [
+      "base_toughness_node_buff_medium_5",
+      "psyker_grenade_chain_lightning"
+    ],
+    [
+      "base_toughness_node_buff_medium_5",
+      "psyker_grenade_throwing_knives"
+    ],
+    [
+      "psyker_2_tier_3_name_2",
+      "psyker_aura_crit_chance_aura"
+    ],
+    [
+      "psyker_2_tier_3_name_2",
+      "psyker_aura_damage_vs_elites"
+    ],
+    [
+      "psyker_2_tier_3_name_2",
+      "psyker_cooldown_aura_improved"
+    ],
+    [
+      "psyker_2_tier_3_name_2",
+      "psyker_damage_resistance_stun_immunity"
+    ],
+    [
+      "psyker_2_tier_3_name_2",
+      "psyker_damage_to_peril_conversion"
+    ],
+    [
+      "psyker_2_tier_3_name_2",
+      "psyker_improved_dodge"
+    ],
+    [
+      "psyker_ability_increase_brain_burst_speed",
+      "psyker_brain_burst_improved"
+    ],
+    [
+      "psyker_alternative_peril_explosion",
+      "psyker_increased_vent_speed"
+    ],
+    [
+      "psyker_alternative_peril_explosion",
+      "psyker_passive_souls_from_elite_kills"
+    ],
+    [
+      "psyker_aura_souls_on_kill",
+      "psyker_increased_max_souls"
+    ],
+    [
+      "psyker_block_costs_warp_charge",
+      "psyker_stat_mix"
+    ],
+    [
+      "psyker_boost_allies_in_sphere",
+      "psyker_sphere_shield"
+    ],
+    [
+      "psyker_brain_burst_improved",
+      "psyker_smite_on_hit"
+    ],
+    [
+      "psyker_chain_lightning_heavy_attacks",
+      "psyker_grenade_chain_lightning"
+    ],
+    [
+      "psyker_chain_lightning_improved_target_buff",
+      "psyker_grenade_chain_lightning"
+    ],
+    [
+      "psyker_chance_to_vent_on_kill",
+      "psyker_crits_empower_next_attack"
+    ],
+    [
+      "psyker_chance_to_vent_on_kill",
+      "psyker_elite_kills_add_warpfire"
+    ],
+    [
+      "psyker_chance_to_vent_on_kill",
+      "psyker_toughness_on_melee"
+    ],
+    [
+      "psyker_chance_to_vent_on_kill",
+      "psyker_toughness_on_vent"
+    ],
+    [
+      "psyker_cleave_from_peril",
+      "psyker_damage_resistance_stun_immunity"
+    ],
+    [
+      "psyker_cleave_from_peril",
+      "psyker_dodge_after_crits"
+    ],
+    [
+      "psyker_cleave_from_peril",
+      "psyker_improved_dodge"
+    ],
+    [
+      "psyker_cleave_from_peril",
+      "psyker_melee_attack_speed"
+    ],
+    [
+      "psyker_coherency_aura_size_increase",
+      "psyker_new_mark_passive"
+    ],
+    [
+      "psyker_coherency_aura_size_increase",
+      "psyker_weapon_attacks_peril_equilibrium"
+    ],
+    [
+      "psyker_combat_ability_force_field",
+      "psyker_shield_extra_charge"
+    ],
+    [
+      "psyker_combat_ability_force_field",
+      "psyker_sphere_shield"
+    ],
+    [
+      "psyker_combat_ability_force_field",
+      "psyker_warp_charge_reduces_toughness_damage_taken"
+    ],
+    [
+      "psyker_combat_ability_stance",
+      "psyker_overcharge_increased_movement_speed"
+    ],
+    [
+      "psyker_combat_ability_stance",
+      "psyker_overcharge_reduced_warp_charge"
+    ],
+    [
+      "psyker_combat_ability_stance",
+      "psyker_overcharge_weakspot_kill_bonuses"
+    ],
+    [
+      "psyker_combat_ability_stance",
+      "psyker_warp_charge_reduces_toughness_damage_taken"
+    ],
+    [
+      "psyker_crits_empower_next_attack",
+      "psyker_crits_regen_toughness_movement_speed"
+    ],
+    [
+      "psyker_crits_empower_next_attack",
+      "psyker_toughness_on_melee"
+    ],
+    [
+      "psyker_crits_regen_toughness_movement_speed",
+      "start"
+    ],
+    [
+      "psyker_damage_based_on_warp_charge",
+      "psyker_increased_blitz_damage"
+    ],
+    [
+      "psyker_damage_based_on_warp_charge",
+      "psyker_increased_vent_speed"
+    ],
+    [
+      "psyker_damage_based_on_warp_charge",
+      "psyker_weapon_attacks_peril_equilibrium"
+    ],
+    [
+      "psyker_damage_resistance_stun_immunity",
+      "psyker_killing_enemy_with_warpfire_boosts"
+    ],
+    [
+      "psyker_damage_resistance_stun_immunity",
+      "psyker_warp_charge_reduces_toughness_damage_taken"
+    ],
+    [
+      "psyker_damage_to_peril_conversion",
+      "psyker_force_staff_bonus"
+    ],
+    [
+      "psyker_damage_to_peril_conversion",
+      "psyker_killing_enemy_with_warpfire_boosts"
+    ],
+    [
+      "psyker_damage_to_peril_conversion",
+      "psyker_venting_improvements"
+    ],
+    [
+      "psyker_damage_vs_ogryns_and_monsters",
+      "psyker_warp_glass_cannon"
+    ],
+    [
+      "psyker_discharge_damage_debuff",
+      "psyker_shout_reduces_warp_charge_generation"
+    ],
+    [
+      "psyker_dodge_after_crits",
+      "psyker_improved_dodge"
+    ],
+    [
+      "psyker_dodge_after_crits",
+      "psyker_kills_stack_other_weapon_damage"
+    ],
+    [
+      "psyker_dodge_after_crits",
+      "psyker_melee_attack_speed"
+    ],
+    [
+      "psyker_dodge_after_crits",
+      "psyker_melee_weaving"
+    ],
+    [
+      "psyker_elite_kills_add_warpfire",
+      "psyker_toughness_on_vent"
+    ],
+    [
+      "psyker_elite_kills_add_warpfire",
+      "psyker_toughness_on_warp_kill"
+    ],
+    [
+      "psyker_empowered_ability",
+      "psyker_empowered_ability_on_elite_kills"
+    ],
+    [
+      "psyker_empowered_ability",
+      "psyker_empowered_chain_lightnings_replenish_toughness_to_allies"
+    ],
+    [
+      "psyker_empowered_ability",
+      "psyker_empowered_grenades_passive_improved"
+    ],
+    [
+      "psyker_empowered_ability",
+      "psyker_increased_blitz_damage"
+    ],
+    [
+      "psyker_empowered_ability",
+      "psyker_increased_vent_speed"
+    ],
+    [
+      "psyker_empowered_ability",
+      "psyker_weapon_attacks_peril_equilibrium"
+    ],
+    [
+      "psyker_empowered_ability_on_elite_kills",
+      "psyker_empowered_grenades_increased_max_stacks"
+    ],
+    [
+      "psyker_empowered_grenades_increased_max_stacks",
+      "psyker_empowered_grenades_passive_improved"
+    ],
+    [
+      "psyker_force_staff_bonus",
+      "psyker_force_staff_quick_attack_bonus"
+    ],
+    [
+      "psyker_force_staff_bonus",
+      "psyker_venting_improvements"
+    ],
+    [
+      "psyker_force_staff_quick_attack_bonus",
+      "psyker_spread_warpfire_on_kill"
+    ],
+    [
+      "psyker_force_staff_quick_attack_bonus",
+      "psyker_venting_improvements"
+    ],
+    [
+      "psyker_force_staff_quick_attack_bonus",
+      "psyker_warp_charge_reduces_toughness_damage_taken"
+    ],
+    [
+      "psyker_grenade_throwing_knives",
+      "psyker_throwing_knives_cast_speed"
+    ],
+    [
+      "psyker_grenade_throwing_knives",
+      "psyker_throwing_knives_piercing"
+    ],
+    [
+      "psyker_guaranteed_crit_on_multiple_weakspot_hits",
+      "psyker_reload_speed_warp_charge"
+    ],
+    [
+      "psyker_guaranteed_crit_on_multiple_weakspot_hits",
+      "psyker_stat_mix"
+    ],
+    [
+      "psyker_improved_dodge",
+      "psyker_kills_stack_other_weapon_damage"
+    ],
+    [
+      "psyker_increased_max_souls",
+      "psyker_passive_souls_from_elite_kills"
+    ],
+    [
+      "psyker_increased_max_souls",
+      "psyker_warpfire_generate_souls"
+    ],
+    [
+      "psyker_increased_vent_speed",
+      "psyker_warp_glass_cannon"
+    ],
+    [
+      "psyker_increased_warp_damage",
+      "psyker_warp_attacks_rending"
+    ],
+    [
+      "psyker_increased_warp_damage",
+      "psyker_warp_glass_cannon"
+    ],
+    [
+      "psyker_killing_enemy_with_warpfire_boosts",
+      "psyker_spread_warpfire_on_kill"
+    ],
+    [
+      "psyker_killing_enemy_with_warpfire_boosts",
+      "psyker_venting_improvements"
+    ],
+    [
+      "psyker_kills_stack_other_weapon_damage",
+      "psyker_melee_weaving"
+    ],
+    [
+      "psyker_mark_increased_duration",
+      "psyker_mark_weakspot_kills"
+    ],
+    [
+      "psyker_mark_increased_duration",
+      "psyker_new_mark_passive"
+    ],
+    [
+      "psyker_mark_increased_max_stacks",
+      "psyker_mark_weakspot_kills"
+    ],
+    [
+      "psyker_mark_increased_max_stacks",
+      "psyker_new_mark_passive"
+    ],
+    [
+      "psyker_mark_kills_can_vent",
+      "psyker_new_mark_passive"
+    ],
+    [
+      "psyker_melee_attack_speed",
+      "psyker_melee_weaving"
+    ],
+    [
+      "psyker_melee_attack_speed",
+      "psyker_warp_charge_reduces_toughness_damage_taken"
+    ],
+    [
+      "psyker_melee_weaving",
+      "psyker_warp_charge_reduces_toughness_damage_taken"
+    ],
+    [
+      "psyker_new_mark_passive",
+      "psyker_reload_speed_warp_charge"
+    ],
+    [
+      "psyker_new_mark_passive",
+      "psyker_stat_mix"
+    ],
+    [
+      "psyker_overcharge_reduced_warp_charge",
+      "psyker_overcharge_stance_infinite_casting"
+    ],
+    [
+      "psyker_overcharge_stance_infinite_casting",
+      "psyker_overcharge_weakspot_kill_bonuses"
+    ],
+    [
+      "psyker_passive_souls_from_elite_kills",
+      "psyker_reduced_warp_charge_cost_and_venting_speed"
+    ],
+    [
+      "psyker_passive_souls_from_elite_kills",
+      "psyker_toughness_on_soul"
+    ],
+    [
+      "psyker_passive_souls_from_elite_kills",
+      "psyker_warp_attacks_rending"
+    ],
+    [
+      "psyker_passive_souls_from_elite_kills",
+      "psyker_warp_glass_cannon"
+    ],
+    [
+      "psyker_shield_extra_charge",
+      "psyker_shield_stun_passive"
+    ],
+    [
+      "psyker_shout_reduces_warp_charge_generation",
+      "psyker_shout_vent_warp_charge"
+    ],
+    [
+      "psyker_shout_reduces_warp_charge_generation",
+      "psyker_warpfire_on_shout"
+    ],
+    [
+      "psyker_shout_vent_warp_charge",
+      "psyker_warp_charge_reduces_toughness_damage_taken"
+    ],
+    [
+      "psyker_spread_warpfire_on_kill",
+      "psyker_venting_improvements"
+    ],
+    [
+      "psyker_spread_warpfire_on_kill",
+      "psyker_warp_charge_reduces_toughness_damage_taken"
+    ],
+    [
+      "psyker_stat_mix",
+      "psyker_weapon_attacks_peril_equilibrium"
+    ],
+    [
+      "psyker_toughness_on_melee",
+      "start"
+    ],
+    [
+      "psyker_toughness_on_vent",
+      "start"
+    ],
+    [
+      "psyker_toughness_on_warp_kill",
+      "start"
+    ]
+  ]
+}

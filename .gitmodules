@@ -1,0 +1,6 @@
+[submodule "Darktide-Source-Code"]
+	path = Darktide-Source-Code
+	url = https://github.com/Aussiemon/Darktide-Source-Code.git
+[submodule "Darktide_Enhanced_Descriptions_BETA"]
+	path = Darktide_Enhanced_Descriptions_BETA
+	url = https://github.com/xsSplater/Darktide_Enhanced_Descriptions_BETA.git

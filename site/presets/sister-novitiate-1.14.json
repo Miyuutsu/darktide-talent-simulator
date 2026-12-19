@@ -1,0 +1,2090 @@
+{
+  "title": "Darktide — Sister Novitiate (1.14.x)",
+  "subtitle": "Exact 102-node layout from dauntless_tree.lua • Max 2 Acts of Faith • 1 Keystone",
+  "maxPoints": 30,
+  "loadoutSlots": [
+    {
+      "id": "melee",
+      "label": "Melee Weapon",
+      "options": [
+        "Novitiate Blade",
+        "Novitiate Blade & Shield",
+        "Mace of the Righteous",
+        "Penitent Eviscerator",
+        "Chainsword",
+        "Combat Blade",
+        "Devil's Claw Sword",
+        "Heavy Sword",
+        "Power Sword",
+        "Relic Blade",
+        "Shock Maul",
+        "Tactical Axe"
+      ]
+    },
+    {
+      "id": "ranged",
+      "label": "Ranged Weapon",
+      "options": [
+        "Stakethrower",
+        "Hand Flamer",
+        "Purgation Flamer",
+        "Bolt Pistol",
+        "Boltgun",
+        "Combat Shotgun",
+        "Double-Barrelled Shotgun",
+        "Infantry Autogun",
+        "Braced Autogun",
+        "Infantry Lasgun",
+        "Laspistol",
+        "Quickdraw Stub Revolver"
+      ]
+    }
+  ],
+  "baseStats": {
+    "Health": 200,
+    "Toughness": 125,
+    "Wounds": 2,
+    "Stamina": 2,
+    "Max Faith": 100,
+    "Faith Regen /s": 1,
+    "Crit Chance %": 5,
+    "Coherency Radius (m)": 8,
+    "Toughness DR %": 0,
+    "Toughness Replenishment %": 0,
+    "Corruption Resistance %": 0,
+    "Faith Cost Reduction %": 0,
+    "Weakspot Damage %": 0,
+    "Ammo Reserve %": 0,
+    "Ranged Cleave %": 0,
+    "Sprint Speed %": 0,
+    "Revive Speed %": 0,
+    "Effective Dodges": 0
+  },
+  "exclusiveGroups": {
+    "acts_of_faith": {
+      "label": "Acts of Faith (Max 2)",
+      "max": 2
+    },
+    "keystones": {
+      "label": "Keystone (Max 1)",
+      "max": 1
+    },
+    "whip_1": {
+      "label": "Neural Whip Effect (Max 1)",
+      "max": 1
+    },
+    "buff_drone_1": {
+      "label": "Auto-Broadcaster Mod (Max 1)",
+      "max": 1
+    },
+    "keystone_1_1": {
+      "label": "Sainted Reliquae Repeat Mod (Max 1)",
+      "max": 1
+    },
+    "keystone_2": {
+      "label": "Beacon Radiate DoT (Max 1)",
+      "max": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "hub_faith",
+      "name": "Stirring Rhetoric",
+      "type": "hub",
+      "x": 6.63,
+      "y": 7.09,
+      "img": "icons/dauntless/hub_faith.png",
+      "icon": "⚜",
+      "cost": 0,
+      "isRoot": true,
+      "autoActive": true,
+      "stats": {
+        "Wounds": 1
+      },
+      "description": "+1 Wound for you and Allies in your Strike Team.\n\nIn addition, when you or Allies in Coherency take damage, heal 20% of the Damage taken over 16s.",
+      "notes": "Extra wound persists for strike team even out of coherency (does not stack with another Sister Novitiate). Tracks up to 10 health-damage instances; cannot heal corruption; stops for allies immediately when coherency is lost."
+    },
+    {
+      "id": "dauntless_ability_banner",
+      "name": "Icon of Purity",
+      "type": "act",
+      "x": 5.26,
+      "y": 2.57,
+      "img": "icons/dauntless/dauntless_ability_banner.png",
+      "icon": "⚑",
+      "exclusiveGroup": "acts_of_faith",
+      "description": "Place an Icon of Purity where you stand. You and allies in direct line of sight replenish 10 Toughness every 1.2s; excess becomes bonus Toughness up to +100.\nLasts 30s. Max 1 active.\nCost: 100 Faith.",
+      "notes": "Yellow bonus toughness decays by 10 every 1.4s. Stacks with Veteran's Duty and Honour & Zealot's Chorus, not another Sister's Icon."
+    },
+    {
+      "id": "dauntless_ability_buff_drone",
+      "name": "Auto-Broadcaster",
+      "type": "act",
+      "x": 8.0,
+      "y": 2.57,
+      "img": "icons/dauntless/dauntless_ability_buff_drone.png",
+      "icon": "📢",
+      "exclusiveGroup": "acts_of_faith",
+      "description": "Deploy an Auto-Broadcaster where you stand. While Enemies are within 12.5m in front of it, projects a condemning sermon every 2s, staggering targets.\nVanishes after 8 projections or 10s without targets. Multiple can be deployed.\nCost: 50 Faith.",
+      "notes": "6m wide x 6.25m high x 12.5m long volume (ignores map geometry). Known bug: pulse stagger currently increases with distance instead of decreasing."
+    },
+    {
+      "id": "dauntless_ability_whip",
+      "name": "Neural Whip",
+      "type": "act",
+      "x": 3.05,
+      "y": 4.3,
+      "img": "icons/dauntless/dauntless_ability_whip.png",
+      "icon": "⚡",
+      "exclusiveGroup": "acts_of_faith",
+      "description": "Crack a Neural Whip in a wide arc. Enemies hit are Staggered, and become Electrocuted for 2 seconds if close enough.\nCan be used multiple times to chain attacks.\nCost: 20 Faith.",
+      "notes": "Melee attack (~113° cone, torso-only, cannot crit, 75 base dmg, steep falloff to 25% at 6.25m, 1.0x Carapace/Unyielding). Electrocution deals 25 base dmg every 0.3-0.8s for 2s."
+    },
+    {
+      "id": "dauntless_ability_prayer",
+      "name": "Shield of Aversion",
+      "type": "act",
+      "x": 10.21,
+      "y": 4.3,
+      "img": "icons/dauntless/dauntless_ability_prayer.png",
+      "icon": "🛡",
+      "exclusiveGroup": "acts_of_faith",
+      "description": "Utter a protective prayer. You and Allies within 12.5m take 75% less Damage, become Unkillable, and cannot become Incapacitated for 5s.\nPraying again refreshes duration.\nCost: 65 Faith.",
+      "notes": "191° forward arc within 12.5m (ignores walls). Frees teammates grabbed by Hounds, Mutants, Chaos Spawn, or BoN (except Trapper net)."
+    },
+    {
+      "id": "dauntless_ability_holy_grenade",
+      "name": "Sanctification Grenade",
+      "type": "act",
+      "x": 2.21,
+      "y": 7.09,
+      "img": "icons/dauntless/dauntless_ability_holy_grenade.png",
+      "icon": "💧",
+      "exclusiveGroup": "acts_of_faith",
+      "description": "Throw a grenade of pressurised holy water that explodes after a short delay, leaving a cloud of holy vapour in the air for 15 seconds.\nThe vapour Smites Enemies who enter with 1 stack of Sanctification every 0.5s, up to 10 stacks.\nThrowing at fires immediately extinguishes the flames.\nCost: 35 Faith.",
+      "notes": "6m explosion / 1.5m epicenter (500 dmg epicenter, 166.66->83.33 outer; 1.5x vs Infested/Unyielding, 0.2x Flak/Carapace). Vapor cloud is 6m for 15s. Known bug: vapor Sanctification isn't attributed to player for kill-feed/buffs."
+    },
+    {
+      "id": "dauntless_ability_syringe",
+      "name": "Chirurgeon's Tools",
+      "type": "act",
+      "x": 11.05,
+      "y": 7.09,
+      "img": "icons/dauntless/dauntless_ability_syringe.png",
+      "icon": "✚",
+      "exclusiveGroup": "acts_of_faith",
+      "description": "Equip Chirurgeon's Tools. Use on an Ally to grant them 100 Gilded Health, and yourself 25.\nAfter 10s, Gilded Health decays at 1 every 0.5s.\nCost: 75 Faith.",
+      "notes": "3m range. Also revives/rescues/frees downed or netted allies in a fixed 1.5s (grants 50 Gilded Health). Gilded Health absorbs normal & corruption damage first."
+    },
+    {
+      "id": "dauntless_ability_banner_vs_monsters",
+      "name": "Fear The God-Emperor",
+      "type": "subnode",
+      "x": 5.94,
+      "y": 0.0,
+      "img": "icons/dauntless/dauntless_ability_banner_vs_monsters.png",
+      "icon": "✦",
+      "requiresAll": [
+        "dauntless_ability_banner"
+      ],
+      "description": "Monstrosities and Captains within direct line of sight of an Icon of Purity take +15% additional Damage (+30% if within 10m).",
+      "notes": "Multiplicative damage-taken debuff on Monsters, Captains, and Twins."
+    },
+    {
+      "id": "dauntless_ability_buff_drone_suppression",
+      "name": "Admonishing Sermon",
+      "type": "subnode",
+      "x": 7.33,
+      "y": 0.0,
+      "img": "icons/dauntless/dauntless_ability_buff_drone_suppression.png",
+      "icon": "✦",
+      "exclusiveGroup": "buff_drone_1",
+      "requiresAll": [
+        "dauntless_ability_buff_drone"
+      ],
+      "description": "With every projection, Auto-Broadcaster suppresses all Enemies within 12.5m of it, regardless of where it is facing.",
+      "notes": "360° 12.5m suppression pulse against all suppressible breeds (Shooters, Gunners, Reaper, Stalkers, Groaners)."
+    },
+    {
+      "id": "dauntless_ability_banner_shout",
+      "name": "Pious Rebuke",
+      "type": "subnode",
+      "x": 4.58,
+      "y": 0.31,
+      "img": "icons/dauntless/dauntless_ability_banner_shout.png",
+      "icon": "✦",
+      "requiresAll": [
+        "dauntless_ability_banner"
+      ],
+      "description": "Placing an Icon Smites nearby Enemies, Staggering and inflicting them with 5 stacks of Sanctification.",
+      "notes": "5m forced heavy stagger (2.5s) — can stagger bosses/monstrosities & unshielded Captains! Applies 5 Sanctification through shields."
+    },
+    {
+      "id": "dauntless_ability_buff_drone_holy",
+      "name": "Pious Sermon",
+      "type": "subnode",
+      "x": 8.68,
+      "y": 0.31,
+      "img": "icons/dauntless/dauntless_ability_buff_drone_holy.png",
+      "icon": "✦",
+      "requiresAll": [
+        "dauntless_ability_buff_drone"
+      ],
+      "description": "Auto-Broadcaster smites Enemies with 2 stacks of Sanctification with every projection.",
+      "notes": "Up to 20 max stacks; applies through shields."
+    },
+    {
+      "id": "dauntless_ability_banner_faith_return",
+      "name": "Inspiring Sacrifice",
+      "type": "subnode",
+      "x": 3.32,
+      "y": 0.92,
+      "img": "icons/dauntless/dauntless_ability_banner_faith_return.png",
+      "icon": "✦",
+      "requiresAll": [
+        "dauntless_ability_banner"
+      ],
+      "description": "If an Operative takes Health Damage while an Icon of Purity is active, gain +50% Faith Regeneration Speed for 12s (even out of LOS).",
+      "notes": "Boosts base Faith regen by +0.5/s for 12s; refreshable; triggers on self or any teammate."
+    },
+    {
+      "id": "dauntless_ability_buff_drone_brittleness",
+      "name": "Enfeebling Sermon",
+      "type": "subnode",
+      "x": 9.95,
+      "y": 0.92,
+      "img": "icons/dauntless/dauntless_ability_buff_drone_brittleness.png",
+      "icon": "✦",
+      "exclusiveGroup": "buff_drone_1",
+      "requiresAll": [
+        "dauntless_ability_buff_drone"
+      ],
+      "description": "Auto-Broadcaster adds 1 stack of Brittleness to Elite Enemies with every projection.",
+      "notes": "Actually applies 4 regular rending_debuff stacks (10% Brittleness) per pulse for 5s, capping at 40% (16 stacks)."
+    },
+    {
+      "id": "dauntless_ability_whip_allies",
+      "name": "Whip Into Frenzy",
+      "type": "subnode",
+      "x": 2.33,
+      "y": 1.67,
+      "img": "icons/dauntless/dauntless_ability_whip_allies.png",
+      "icon": "✦",
+      "requiresAll": [
+        "dauntless_ability_whip"
+      ],
+      "description": "Allies hit by Neural Whip gain +5% Attack Speed, +10% Stamina Regen Speed, and Stun/Suppression Immunity for 10s. Stacks 3 times (drop off one at a time).",
+      "notes": "Hits allies inside whip cone or within 3m. Up to +15% Attack Speed & +30% Stamina Regen; cannot refresh active stack timers."
+    },
+    {
+      "id": "dauntless_ability_prayer_holy",
+      "name": "Shield of Sanctification",
+      "type": "subnode",
+      "x": 11.07,
+      "y": 1.79,
+      "img": "icons/dauntless/dauntless_ability_prayer_holy.png",
+      "icon": "✦",
+      "requiresAll": [
+        "dauntless_ability_prayer"
+      ],
+      "description": "While under Shield of Aversion, and for 5s after, all attacks made by the Operative smite Enemies with 2 stacks of Sanctification.",
+      "notes": "10s total duration on melee & ranged hits for you and buffed allies; applies through shields (up to 20 stacks)."
+    },
+    {
+      "id": "dauntless_ability_whip_focused_attacks",
+      "name": "Pin-Point Lash",
+      "type": "subnode",
+      "x": 1.59,
+      "y": 2.46,
+      "img": "icons/dauntless/dauntless_ability_whip_focused_attacks.png",
+      "icon": "✦",
+      "exclusiveGroup": "whip_1",
+      "requiresAll": [
+        "dauntless_ability_whip"
+      ],
+      "description": "Neural Whip attacks are more focused and narrow, dealing increased Damage and Stagger. Instead of being shocked, enemies receive 6 stacks of Bleed.",
+      "notes": "Narrows cone to ~36° (0.13s sweep), boosts direct base damage to 125, applies 6 Bleed (up to 16 max) through shields."
+    },
+    {
+      "id": "dauntless_ability_prayer_bubble",
+      "name": "Unshakeable Faith",
+      "type": "subnode",
+      "x": 12.0,
+      "y": 2.9,
+      "img": "icons/dauntless/dauntless_ability_prayer_bubble.png",
+      "icon": "✦",
+      "requiresAll": [
+        "dauntless_ability_prayer"
+      ],
+      "description": "When you or an Ally is attacked while under Shield of Aversion, immediately regenerate 1% Faith. Up to 30% Faith per prayer.",
+      "notes": "Triggers on both taken hits and blocked hits across all shielded operatives."
+    },
+    {
+      "id": "dauntless_ability_whip_replenish_toughness",
+      "name": "Invigorating Lashes",
+      "type": "subnode",
+      "x": 0.98,
+      "y": 3.37,
+      "img": "icons/dauntless/dauntless_ability_whip_replenish_toughness.png",
+      "icon": "✦",
+      "requiresAll": [
+        "dauntless_ability_whip"
+      ],
+      "description": "Replenish 5% Toughness for every Target hit by Neural Whip. Up to 25% per attack.",
+      "notes": "Caps at 5 enemies per crack. Scales with Inspiring Aura & Shared Boon."
+    },
+    {
+      "id": "dauntless_ability_empowering_prayer",
+      "name": "Shield of Resolve",
+      "type": "subnode",
+      "x": 12.69,
+      "y": 4.19,
+      "img": "icons/dauntless/dauntless_ability_empowering_prayer.png",
+      "icon": "✦",
+      "requiresAll": [
+        "dauntless_ability_prayer"
+      ],
+      "description": "Shield of Aversion staggers nearby Enemies around the Operative, granting +20% Movement Speed, Stun Immunity, and Suppression Immunity for duration + 5s.",
+      "notes": "4m non-damaging stagger burst around each buffed player; 10s total buff duration."
+    },
+    {
+      "id": "dauntless_ability_whip_holy_debuff",
+      "name": "Chastising Neural Whip",
+      "type": "subnode",
+      "x": 0.51,
+      "y": 4.36,
+      "img": "icons/dauntless/dauntless_ability_whip_holy_debuff.png",
+      "icon": "✦",
+      "exclusiveGroup": "whip_1",
+      "requiresAll": [
+        "dauntless_ability_whip"
+      ],
+      "description": "Instead of being shocked, Enemies hit by the whip receive 8 stacks of Sanctification.",
+      "notes": "Applies 8 Sanctification (up to 20 max); bypasses Bulwark shields. Marked mutually exclusive with Pin-Point Lash (toggleable in Editor)."
+    },
+    {
+      "id": "dauntless_ability_holy_grenade_cleanse",
+      "name": "Purifying Fumes",
+      "type": "subnode",
+      "x": 0.14,
+      "y": 5.61,
+      "img": "icons/dauntless/dauntless_ability_holy_grenade_cleanse.png",
+      "icon": "✦",
+      "requiresAll": [
+        "dauntless_ability_holy_grenade"
+      ],
+      "description": "Allies touched by the cloud of holy vapor heal up to 25 Corruption from their current Wound over 20s. Triggers once per Ally per grenade.",
+      "notes": "Removes 1.25 corruption/s for 20s up to current wound boundary; persists after leaving cloud."
+    },
+    {
+      "id": "dauntless_ability_syringe_dash",
+      "name": "Swift Response",
+      "type": "subnode",
+      "x": 13.12,
+      "y": 5.61,
+      "img": "icons/dauntless/dauntless_ability_syringe_dash.png",
+      "icon": "✦",
+      "requiresAll": [
+        "dauntless_ability_syringe"
+      ],
+      "description": "Using Chirurgeon's Tools on an Ally out of range causes you to dash towards them, moving through enemies on the way.",
+      "notes": "Extends targeting to 3m–21m. Uncancelable charge with is_dodging active and enemy collision disabled."
+    },
+    {
+      "id": "dauntless_ability_holy_grenade_smoke",
+      "name": "Obscuring Incense",
+      "type": "subnode",
+      "x": 0.0,
+      "y": 7.09,
+      "img": "icons/dauntless/dauntless_ability_holy_grenade_smoke.png",
+      "icon": "✦",
+      "requiresAll": [
+        "dauntless_ability_holy_grenade"
+      ],
+      "description": "The vapor cloud now blocks line of sight for most enemies and reduces the sight range of enemies inside it.",
+      "notes": "Grants concealed inside 6m cloud (5m enemy detection, blocks Hounds/Trappers/Flamers outside 5m). Known bug: cloud blocks ranged LOS by default even without this node."
+    },
+    {
+      "id": "dauntless_ability_syringe_cleanse",
+      "name": "Blessed Salve",
+      "type": "subnode",
+      "x": 13.26,
+      "y": 7.09,
+      "img": "icons/dauntless/dauntless_ability_syringe_cleanse.png",
+      "icon": "✦",
+      "requiresAll": [
+        "dauntless_ability_syringe"
+      ],
+      "description": "Chirurgeon's Tools heals 40 Corruption from all recipients' current Wounds over 8s.",
+      "notes": "Removes 5 corruption/s for 8s on allied recipients (does not heal corruption on self)."
+    },
+    {
+      "id": "dauntless_ability_holy_grenade_condemning",
+      "name": "Sanctification Blast",
+      "type": "subnode",
+      "x": 0.0,
+      "y": 8.57,
+      "img": "icons/dauntless/dauntless_ability_holy_grenade_condemning.png",
+      "icon": "✦",
+      "requiresAll": [
+        "dauntless_ability_holy_grenade"
+      ],
+      "description": "Sanctification Grenade deals +100% Damage and +75% Stagger against Infested and Unyielding Enemies when exploding.",
+      "notes": "Allows staggering Beast of Nurgle, Pack Master, and Plague Ogryn. Known bug: buffs currently only apply to the 1.5m epicenter."
+    },
+    {
+      "id": "dauntless_ability_syringe_group_heal",
+      "name": "Miraculous Recovery",
+      "type": "subnode",
+      "x": 13.26,
+      "y": 8.57,
+      "img": "icons/dauntless/dauntless_ability_syringe_group_heal.png",
+      "icon": "✦",
+      "requiresAll": [
+        "dauntless_ability_syringe"
+      ],
+      "description": "When using Chirurgeon's Tools on an Ally, any other Allies within 5m are granted 25 Gilded Health as well.",
+      "notes": "Also spreads forced revives/assists (12.5 Gilded HP) and Blessed Salve corruption heal within 5m."
+    },
+    {
+      "id": "dauntless_passive_toughness_share",
+      "name": "Strength in Congregation",
+      "type": "talent",
+      "x": 3.32,
+      "y": 10.66,
+      "img": "icons/dauntless/dauntless_passive_toughness_share.png",
+      "description": "For each Ally in Coherency, restore 1% Toughness every 1s. Allies in Coherency restore Toughness equal to 50% of your benefit.",
+      "notes": "Procs independently of coherency toughness regen (works in melee!). Scales with Inspiring Aura & Shared Boon."
+    },
+    {
+      "id": "dauntless_passive_toughness_on_hit",
+      "name": "Restored by Violence",
+      "type": "talent",
+      "x": 9.95,
+      "y": 10.66,
+      "img": "icons/dauntless/dauntless_passive_toughness_on_hit.png",
+      "description": "Hits restore 4% Toughness. For each sequential target hit by the same attack, restore 1% less Toughness.",
+      "notes": "1 target = 4%, 2 = 7%, 3 = 9%, 4+ = 10% Toughness per melee or ranged attack. Flamers proc once per shooting action."
+    },
+    {
+      "id": "dauntless_passive_weakspot_toughness",
+      "name": "Punishing Shot",
+      "type": "talent",
+      "x": 1.66,
+      "y": 12.44,
+      "img": "icons/dauntless/dauntless_passive_weakspot_toughness.png",
+      "description": "Weakspot kills restore 5% Toughness and grant 15% Toughness Damage Reduction for 8s.",
+      "notes": "Works on both melee and ranged weakspot kills (stacks with base 5% melee kill toughness)."
+    },
+    {
+      "id": "dauntless_passive_ranged_kills_restore_toughness_over_time",
+      "name": "Emboldened by Persecution",
+      "type": "talent",
+      "x": 3.32,
+      "y": 12.44,
+      "img": "icons/dauntless/dauntless_passive_ranged_kills_restore_toughness_over_time.png",
+      "description": "Ranged kills restore 15% Toughness over 3 seconds.",
+      "notes": "5% Toughness/s for 3s; refreshable; scales with Inspiring Aura & Shared Boon."
+    },
+    {
+      "id": "dauntless_passive_allies_get_toughness_replenishment_and_corruption_resistance",
+      "name": "Inspiring Aura",
+      "type": "talent",
+      "x": 4.97,
+      "y": 12.44,
+      "img": "icons/dauntless/dauntless_passive_allies_get_toughness_replenishment_and_corruption_resistance.png",
+      "stats": {
+        "Toughness Replenishment %": 20,
+        "Corruption Resistance %": 20
+      },
+      "description": "You and allies in Coherency gain +20% Toughness Replenishment and +20% Corruption Resistance. Toughness Replenishment does not stack.",
+      "notes": "Toughness replenishment boosts melee kills & talents (not coherency regen). Corruption Resistance CAN stack with multiple Sisters (up to 80%)."
+    },
+    {
+      "id": "dauntless_passive_spent_stamina_replenish_toughness",
+      "name": "Effort Brings Reward",
+      "type": "talent",
+      "x": 8.29,
+      "y": 12.44,
+      "img": "icons/dauntless/dauntless_passive_spent_stamina_replenish_toughness.png",
+      "description": "Spending 1 Stamina replenishes 10% Toughness over 3s.",
+      "notes": "3.33% Toughness/s for 3s on spending 1 full stamina unit (sprint, push, block, etc.)."
+    },
+    {
+      "id": "dauntless_passive_melee_hits_dmg",
+      "name": "Driven by Faith",
+      "type": "talent",
+      "x": 9.95,
+      "y": 12.44,
+      "img": "icons/dauntless/dauntless_passive_melee_hits_dmg.png",
+      "description": "Melee Hits grant +3% Melee Damage for 8s, stacking 5 times.",
+      "notes": "Up to +15% Melee Damage; refreshable."
+    },
+    {
+      "id": "dauntless_passive_heavy_attacks_increases_heavy_attacks_damage",
+      "name": "Hammer Blows",
+      "type": "talent",
+      "x": 11.61,
+      "y": 12.44,
+      "img": "icons/dauntless/dauntless_passive_heavy_attacks_increases_heavy_attacks_damage.png",
+      "description": "Heavy Attacks increase Heavy Attack Strength by +3% for 5s, stacking 4 times.",
+      "notes": "Up to +12% heavy melee power level (damage, stagger, cleave)."
+    },
+    {
+      "id": "dauntless_passive_increased_weakspot_damage",
+      "name": "Zealous Focus",
+      "type": "talent",
+      "x": 0.55,
+      "y": 14.22,
+      "img": "icons/dauntless/dauntless_passive_increased_weakspot_damage.png",
+      "stats": {
+        "Weakspot Damage %": 25
+      },
+      "description": "+25% Weakspot Damage.",
+      "notes": "Applies to melee and ranged weakspot hits; additive with finesse damage, multiplicative with base damage & power."
+    },
+    {
+      "id": "dauntless_passive_ranged_dmg_on_elite_kill",
+      "name": "Sanctioned Slaughter",
+      "type": "talent",
+      "x": 2.39,
+      "y": 14.22,
+      "img": "icons/dauntless/dauntless_passive_ranged_dmg_on_elite_kill.png",
+      "description": "+15% Ranged Damage for 6s on Ranged Elite or Specialist kill.",
+      "notes": "Refreshable 6s duration."
+    },
+    {
+      "id": "dauntless_passive_toughness_sharing",
+      "name": "Shared Boon",
+      "type": "talent",
+      "x": 4.24,
+      "y": 14.22,
+      "img": "icons/dauntless/dauntless_passive_toughness_sharing.png",
+      "stats": {
+        "Toughness Replenishment %": 15
+      },
+      "description": "+15% Toughness Replenishment. Allies in Coherency Replenish 25% of any Toughness that you Replenish.",
+      "notes": "Spreads 25% of active toughness generation even while you are at 100% toughness!"
+    },
+    {
+      "id": "dauntless_passive_coherency_radius_increase",
+      "name": "Beacon of Virtue",
+      "type": "talent",
+      "x": 6.08,
+      "y": 14.22,
+      "img": "icons/dauntless/dauntless_passive_coherency_radius_increase.png",
+      "stats": {
+        "Revive Speed %": 20,
+        "Coherency Radius (m)": 4
+      },
+      "description": "Gain +20% Revive Speed and +50% Coherency radius.",
+      "notes": "Increases base 8m coherency radius to 12m. Revive speed applies to revives, rescues, ledges, and nets (not Chirurgeon's Tools)."
+    },
+    {
+      "id": "dauntless_passive_windup_is_uninterruptible",
+      "name": "Inviolable Onslaught",
+      "type": "talent",
+      "x": 7.18,
+      "y": 14.22,
+      "img": "icons/dauntless/dauntless_passive_windup_is_uninterruptible.png",
+      "description": "Uninterruptible while charging Heavy Attacks. -100% Heavy Melee Attack Movement Speed Penalties.",
+      "notes": "Grants uninterruptible, stun immunity, and removes windup movement penalties during both light & heavy windup animations."
+    },
+    {
+      "id": "dauntless_passive_damage_on_melee_multi_hit",
+      "name": "Righteous Fury",
+      "type": "talent",
+      "x": 9.03,
+      "y": 14.22,
+      "img": "icons/dauntless/dauntless_passive_damage_on_melee_multi_hit.png",
+      "description": "Hitting 3 or more Enemies with a Melee Attack grants +15% Damage for 4 seconds.",
+      "notes": "Boosts all damage (melee, ranged, DoTs, explosions). Neural Whip hits are processed individually and do NOT proc this."
+    },
+    {
+      "id": "dauntless_passive_attack_speed_based_on_faith",
+      "name": "Blessed Swiftness",
+      "type": "talent",
+      "x": 10.87,
+      "y": 14.22,
+      "img": "icons/dauntless/dauntless_passive_attack_speed_based_on_faith.png",
+      "description": "+2.5% Attack Speed for every 10 Current Faith, up to a maximum of +12.5%.",
+      "notes": "Maxes at >=50 current Faith (5 stacks). Applies to both melee and ranged weapons."
+    },
+    {
+      "id": "dauntless_passive_ranged_defense_while_sprinting",
+      "name": "Fleet of Foot",
+      "type": "talent",
+      "x": 12.71,
+      "y": 14.22,
+      "img": "icons/dauntless/dauntless_passive_ranged_defense_while_sprinting.png",
+      "stats": {
+        "Sprint Speed %": 5
+      },
+      "description": "+5% Sprint Speed. While Sprinting you have +20% Ranged Damage Reduction.",
+      "notes": "Multiplicative with move speed buffs; 20% ranged DR covers both toughness and health."
+    },
+    {
+      "id": "dauntless_passive_elite_and_special_ranged_kills_increase_ability_resource_restored",
+      "name": "Apostate Execution",
+      "type": "talent",
+      "x": 0.0,
+      "y": 16.01,
+      "img": "icons/dauntless/dauntless_passive_elite_and_special_ranged_kills_increase_ability_resource_restored.png",
+      "description": "Elite and Specialist Ranged Kills grant +50% Faith Regeneration for 5s.",
+      "notes": "Raises base 1/s Faith regen by +0.5/s; additive with Combat Ability Regen curios."
+    },
+    {
+      "id": "dauntless_passive_strength_on_ability_used",
+      "name": "Empowered by the Divine",
+      "type": "talent",
+      "x": 1.66,
+      "y": 16.01,
+      "img": "icons/dauntless/dauntless_passive_strength_on_ability_used.png",
+      "description": "+10% Strength for 10s when using an Act of Faith.",
+      "notes": "+10% power level (damage, stagger, cleave) for melee, ranged, explosions, and DoTs."
+    },
+    {
+      "id": "dauntless_passive_sanctification_toughness",
+      "name": "Sanctified Restoration",
+      "type": "talent",
+      "x": 3.32,
+      "y": 16.01,
+      "img": "icons/dauntless/dauntless_passive_sanctification_toughness.png",
+      "description": "Each second, replenish 1.5% Toughness for each nearby enemy affected by Sanctification or Burning, up to a maximum of 7.5%.",
+      "notes": "12.5m radius; maxes at 5 enemies. Scales with Inspiring Aura & Shared Boon."
+    },
+    {
+      "id": "dauntless_passive_damage_vs_close_targets",
+      "name": "Lethal Proximity",
+      "type": "talent",
+      "x": 4.97,
+      "y": 16.01,
+      "img": "icons/dauntless/dauntless_passive_damage_vs_close_targets.png",
+      "description": "+15% Ranged Damage and +10% Melee Damage against targets in Close Range (12.5m).",
+      "notes": "Additive with other damage buffs, multiplicative with power level buffs."
+    },
+    {
+      "id": "dauntless_passive_toughness_boost",
+      "name": "Hardened Warrior",
+      "type": "talent",
+      "x": 6.63,
+      "y": 16.01,
+      "img": "icons/dauntless/dauntless_passive_toughness_boost.png",
+      "description": "Gain Toughness Damage Reduction of +7.5% to +15% based on Faith. Spending 10 or more Faith at one time replenishes 15% Toughness over 5s.",
+      "notes": "Linear TDR from 7.5% (0% Faith) to 15% (100% Faith), multiplicative. Replenishes 3% Toughness/s for 5s."
+    },
+    {
+      "id": "dauntless_passive_sanctification_melee_hits",
+      "name": "Sanctified Punishment",
+      "type": "talent",
+      "x": 8.29,
+      "y": 16.01,
+      "img": "icons/dauntless/dauntless_passive_sanctification_melee_hits.png",
+      "description": "Your Melee Attacks Smite enemies with 1 stack of Sanctification, increased to 2 stacks to the first enemy hit.",
+      "notes": "Up to 20 max stacks; cannot apply through shields. Sanctification deals 2.5% current HP/s (capped at 200) with 1.0x vs all armor."
+    },
+    {
+      "id": "dauntless_passive_melee_hits_give_impact",
+      "name": "Might of the Ecclesiarchy",
+      "type": "talent",
+      "x": 9.95,
+      "y": 16.01,
+      "img": "icons/dauntless/dauntless_passive_melee_hits_give_impact.png",
+      "description": "Melee Hits increase Melee Impact by +5% and Melee Cleave by +10% for 5 seconds, stacking 5 times.",
+      "notes": "Up to +25% Melee Impact & +50% Melee Hit Mass Cleave."
+    },
+    {
+      "id": "dauntless_passive_melee_faith_scaling",
+      "name": "Resolute",
+      "type": "talent",
+      "x": 11.61,
+      "y": 16.01,
+      "img": "icons/dauntless/dauntless_passive_melee_faith_scaling.png",
+      "description": "Gain up to +15% Damage based on Current Faith. Gain up to +15% Damage Resistance based on Missing Faith.",
+      "notes": "Linear scaling: at 50% Faith = +7.5% Damage & +7.5% all-DR."
+    },
+    {
+      "id": "dauntless_passive_melee_kills_increase_ability_resource_restored",
+      "name": "Ardent Vengeance",
+      "type": "talent",
+      "x": 13.26,
+      "y": 16.01,
+      "img": "icons/dauntless/dauntless_passive_melee_kills_increase_ability_resource_restored.png",
+      "description": "Melee Kills grant +15% Faith Regeneration for 5s, stacking 3 times.",
+      "notes": "Up to +45% Faith regen (1.45/s) at 3 stacks; refreshable."
+    },
+    {
+      "id": "dauntless_passive_increased_ammo_reserve",
+      "name": "Sanctified Ammunition",
+      "type": "talent",
+      "x": 0.0,
+      "y": 20.76,
+      "img": "icons/dauntless/dauntless_passive_increased_ammo_reserve.png",
+      "stats": {
+        "Ammo Reserve %": 25
+      },
+      "description": "+25% Ammo Reserve.",
+      "notes": "Increases max reserve ammo by 25%, rounded down."
+    },
+    {
+      "id": "dauntless_passive_ally_ranged_on_ability",
+      "name": "Inspiring Piety",
+      "type": "talent",
+      "x": 1.66,
+      "y": 20.76,
+      "img": "icons/dauntless/dauntless_passive_ally_ranged_on_ability.png",
+      "description": "Using an Act of Faith grants +5% Movement Speed and +15% Damage to you and Allies in Coherency for 10s.",
+      "notes": "Refreshable 10s coherency buff; stacks additively with move speed and damage buffs."
+    },
+    {
+      "id": "dauntless_passive_cleave_ranged_reload",
+      "name": "Relentless Barrage",
+      "type": "talent",
+      "x": 3.32,
+      "y": 20.76,
+      "img": "icons/dauntless/dauntless_passive_cleave_ranged_reload.png",
+      "stats": {
+        "Ranged Cleave %": 25
+      },
+      "description": "+25% Ranged Cleave. Hitting 2 or more targets with the same Ranged Attack grants +5% Reload Speed for your next Reload. Stacking 5 times.",
+      "notes": "Up to +25% Reload Speed on next reload; consumed upon reloading."
+    },
+    {
+      "id": "dauntless_passive_stacking_block_cost_reduction",
+      "name": "Expert Duellist",
+      "type": "talent",
+      "x": 4.97,
+      "y": 20.76,
+      "img": "icons/dauntless/dauntless_passive_stacking_block_cost_reduction.png",
+      "description": "Gain 5 stacks of -10% Block Cost. Blocking spends one stack. Refresh all stacks after 5s of no blocking.",
+      "notes": "Up to ~41% multiplicative BCR at 5 stacks. Hidden bonus: blocking ANY attack also replenishes 5% Toughness with no internal cooldown!"
+    },
+    {
+      "id": "dauntless_passive_wound_bonus",
+      "name": "Blessed Constitution",
+      "type": "talent",
+      "x": 6.63,
+      "y": 20.76,
+      "img": "icons/dauntless/dauntless_passive_wound_bonus.png",
+      "stats": {
+        "Wounds": 1
+      },
+      "description": "+1 Wound. Gain 2.5% Damage Resistance per Max Wound.",
+      "notes": "Stacks linearly per wound (e.g. 4 wounds = 10% all-DR, max 7 wounds = 17.5% DR with 3 wound curios), multiplicative with other DR."
+    },
+    {
+      "id": "dauntless_passive_sanctification_toughness_damage_taken",
+      "name": "Sanctified Retribution",
+      "type": "talent",
+      "x": 8.29,
+      "y": 20.76,
+      "img": "icons/dauntless/dauntless_passive_sanctification_toughness_damage_taken.png",
+      "description": "Taking damage generates 15% Toughness over 5s, and Smites the attacker with 3 Stacks of Sanctification.",
+      "notes": "3% Toughness/s for 5s; applies 3 Sanctification at any distance through shields. Known bug: Sanctification not attributed to player."
+    },
+    {
+      "id": "dauntless_passive_melee_kills_reload_ammo",
+      "name": "Miraculous Replenishment",
+      "type": "talent",
+      "x": 9.95,
+      "y": 20.76,
+      "img": "icons/dauntless/dauntless_passive_melee_kills_reload_ammo.png",
+      "description": "Melee Kills reload 10% of your clip from your reserve, rounded up.",
+      "notes": "Procs once per melee swing regardless of how many enemies died."
+    },
+    {
+      "id": "dauntless_passive_stun_immunity",
+      "name": "Unshakeable Belief",
+      "type": "talent",
+      "x": 11.61,
+      "y": 20.76,
+      "img": "icons/dauntless/dauntless_passive_stun_immunity.png",
+      "stats": {
+        "Toughness DR %": 10
+      },
+      "description": "You are Immune to Stuns and have 10% Toughness Damage Reduction.",
+      "notes": "Permanent melee & ranged stun immunity + 10% multiplicative TDR."
+    },
+    {
+      "id": "dauntless_passive_aoe_push_and_attack_speed_on_resource_consumption",
+      "name": "Conduit of His Will",
+      "type": "talent",
+      "x": 13.26,
+      "y": 20.76,
+      "img": "icons/dauntless/dauntless_passive_aoe_push_and_attack_speed_on_resource_consumption.png",
+      "description": "When spending 10 or more Faith at one time, gain +10% Attack Speed and +5% Movement Speed for 6s.",
+      "notes": "Affects both melee and ranged attack speed; refreshable 6s duration."
+    },
+    {
+      "id": "dauntless_passive_ranged_specials_and_elite_kills_give_tdr",
+      "name": "Protection Through Persecution",
+      "type": "talent",
+      "x": 0.83,
+      "y": 21.95,
+      "img": "icons/dauntless/dauntless_passive_ranged_specials_and_elite_kills_give_tdr.png",
+      "description": "Ranged Elite and Specialist Kills grant +1% Toughness Damage Reduction, stacking 20 times. Becoming knocked down or incapacitated resets all stacks.",
+      "notes": "Up to 20% TDR (linear with itself, multiplicative with other DR). Resets on net, hound, mutant, spawn, BoN, ledge, or down."
+    },
+    {
+      "id": "dauntless_passive_ranged_holy_debuff",
+      "name": "Beatific Ballistics",
+      "type": "talent",
+      "x": 2.49,
+      "y": 21.95,
+      "img": "icons/dauntless/dauntless_passive_ranged_holy_debuff.png",
+      "description": "After spending 10+ Faith at one time your Ranged Weapon becomes blessed for 8s. Close Ranged Hits (12.5m) Smite with 1–4 stacks of Sanctification (max 12 stacks) based on ammo/clip ratio.",
+      "notes": "4 stacks at >=25% clip/shot (1-4 mag at 1 ammo/shot); 3 stacks (5-8); 2 stacks (9-24); 1 stack (25+). Bypasses void shields, not Bulwark shields."
+    },
+    {
+      "id": "dauntless_passive_block_unblockables_with_ability_resource",
+      "name": "My Faith is Unbreakable",
+      "type": "talent",
+      "x": 5.8,
+      "y": 21.95,
+      "img": "icons/dauntless/dauntless_passive_block_unblockables_with_ability_resource.png",
+      "description": "Block otherwise unblockable Melee Attacks at the cost of 10 Faith (-50% Block Cost). Health Damage Taken is limited to 75.",
+      "notes": "Novitiate Blade & Shield blocks unblockables for free (0 Faith spent). 75 HP cap applies per hit including fall damage (ignores DR)."
+    },
+    {
+      "id": "dauntless_passive_sanctification_defense",
+      "name": "Sanctified Protection",
+      "type": "talent",
+      "x": 7.46,
+      "y": 21.95,
+      "img": "icons/dauntless/dauntless_passive_sanctification_defense.png",
+      "description": "For each enemy affected by Sanctification or Burning within 12.5m range, gain 3% Toughness Damage Reduction, up to a maximum of 15%.",
+      "notes": "Counts Burn, Phosphor, Sanctification, and Soulblaze within 12.5m (checked every 0.25s). Max at 5 enemies."
+    },
+    {
+      "id": "dauntless_passive_stamina_on_melee_kill",
+      "name": "Bloodlust",
+      "type": "talent",
+      "x": 10.78,
+      "y": 21.95,
+      "img": "icons/dauntless/dauntless_passive_stamina_on_melee_kill.png",
+      "description": "Melee kills restore 7.5% Stamina. Can only occur once per attack.",
+      "notes": "Procs once per melee swing regardless of multi-kills."
+    },
+    {
+      "id": "dauntless_passive_dodge_toughness",
+      "name": "Unburdened",
+      "type": "talent",
+      "x": 12.43,
+      "y": 21.95,
+      "img": "icons/dauntless/dauntless_passive_dodge_toughness.png",
+      "stats": {
+        "Effective Dodges": 1
+      },
+      "description": "Gain +1 Effective Dodge. Successful dodges replenish 10% Toughness over 3s.",
+      "notes": "3.33% Toughness/s for 3s; also triggered by Ghost, Hit & Run, and Stripped Down blessings."
+    },
+    {
+      "id": "dauntless_keystone_increased_ability_resource",
+      "name": "Path of the Reliquarius",
+      "type": "talent",
+      "x": 1.66,
+      "y": 23.14,
+      "img": "icons/dauntless/dauntless_keystone_increased_ability_resource.png",
+      "stats": {
+        "Max Faith": 50
+      },
+      "description": "+50 Faith.",
+      "notes": "Adds +50 to base 100 Max Faith; stacks additively with Revered Reliquae (up to 200)."
+    },
+    {
+      "id": "dauntless_passive_double_tag_taunt",
+      "name": "Accusing Oratory",
+      "type": "talent",
+      "x": 6.63,
+      "y": 23.14,
+      "img": "icons/dauntless/dauntless_passive_double_tag_taunt.png",
+      "description": "Double tagging an Enemy will Stagger and Taunt them, making them only attack you for 15s. Take 25% less Damage from Taunted Enemies.\nCost: 25 Faith.",
+      "notes": "100m range; 1s forced light stagger; 1 target at a time. Overwrites Ogryn Loyal Protector taunt. Multiplicative 25% DR."
+    },
+    {
+      "id": "dauntless_keystone_increased_ability_resource_regen_health_scaling",
+      "name": "Path of the Penitent",
+      "type": "talent",
+      "x": 11.61,
+      "y": 23.14,
+      "img": "icons/dauntless/dauntless_keystone_increased_ability_resource_regen_health_scaling.png",
+      "stats": {
+        "Min Faith Regen %": 25
+      },
+      "description": "Gain between +25% and +75% Faith Regeneration Speed, based on Missing Health.",
+      "notes": "Always gives at least +25% (1.25/s), scaling linearly up to +75% near 1 HP. Golden health is ignored."
+    },
+    {
+      "id": "dauntless_passive_monster_faith",
+      "name": "Blessed are His Warriors",
+      "type": "talent",
+      "x": 0.83,
+      "y": 24.33,
+      "img": "icons/dauntless/dauntless_passive_monster_faith.png",
+      "description": "Hits on Elites, Monstrosities, and Captains grant +35% Faith generation for 8s.",
+      "notes": "Procs on melee, ranged, explosions, and DoT ticks; refreshable."
+    },
+    {
+      "id": "dauntless_passive_suppression_immune",
+      "name": "Unstoppable Crusader",
+      "type": "talent",
+      "x": 2.49,
+      "y": 24.33,
+      "img": "icons/dauntless/dauntless_passive_suppression_immune.png",
+      "description": "Gain Suppression Immunity. On taking Ranged Damage, gain 15% Toughness Damage Reduction for 8s.",
+      "notes": "Permanent suppression immunity + refreshable 15% multiplicative TDR on taking ranged damage."
+    },
+    {
+      "id": "dauntless_passive_power_level_and_damage_reduction_on_corruption_heal",
+      "name": "Protective Mantra",
+      "type": "talent",
+      "x": 5.8,
+      "y": 24.33,
+      "img": "icons/dauntless/dauntless_passive_power_level_and_damage_reduction_on_corruption_heal.png",
+      "description": "When suffering Corruption, gain +10% Damage Resistance for 10s. When healing Corruption, gain +10% Strength for 10s.",
+      "notes": "Both buffs last 10s and are refreshable; great synergy with Uncorruptable or Purifying Fumes."
+    },
+    {
+      "id": "dauntless_passive_corruption_heal_on_interval",
+      "name": "Uncorruptable",
+      "type": "talent",
+      "x": 7.46,
+      "y": 24.33,
+      "img": "icons/dauntless/dauntless_passive_corruption_heal_on_interval.png",
+      "description": "Every 10 seconds, heal Corruption equal to your total amount of Wounds from your current Wounds, at the cost of 5 Faith.",
+      "notes": "Only spends 5 Faith if you currently have corruption damage. Great trigger for Protective Mantra!"
+    },
+    {
+      "id": "dauntless_passive_increased_melee_damage_on_first_target",
+      "name": "Punishing Strike",
+      "type": "talent",
+      "x": 10.78,
+      "y": 24.33,
+      "img": "icons/dauntless/dauntless_passive_increased_melee_damage_on_first_target.png",
+      "description": "+10% Melee Damage against first Enemy hit with each attack. Heavy Melee Attacks instead deal +20%.",
+      "notes": "Applies to up to the first 4 targets when proccing Brutal Momentum!"
+    },
+    {
+      "id": "dauntless_passive_burn_on_melee_hit",
+      "name": "Purifying Flame",
+      "type": "talent",
+      "x": 12.43,
+      "y": 24.33,
+      "img": "icons/dauntless/dauntless_passive_burn_on_melee_hit.png",
+      "description": "Melee hits apply 1 stack of Burn, up to 12 stacks.",
+      "notes": "Cannot apply through shields. Known bug: Burn from this node is not attributed to the player (unaffected by buffs / no kill credit)."
+    },
+    {
+      "id": "dauntless_passive_ranged_damage_on_elites_monsters_captains",
+      "name": "Purge the Unclean",
+      "type": "talent",
+      "x": 0.0,
+      "y": 25.52,
+      "img": "icons/dauntless/dauntless_passive_ranged_damage_on_elites_monsters_captains.png",
+      "description": "Increase Ranged Damage vs Elites, Captains and Monstrosities by +20%.",
+      "notes": "Additive with other damage buffs, multiplicative with power level."
+    },
+    {
+      "id": "dauntless_passive_ranged_damage_for_current_health",
+      "name": "Vital Ruin",
+      "type": "talent",
+      "x": 3.32,
+      "y": 25.52,
+      "img": "icons/dauntless/dauntless_passive_ranged_damage_for_current_health.png",
+      "description": "+2% Ranged Damage for every 10 Current Health, up to +20%.",
+      "notes": "Maxes at >=100 current regular HP (golden health not counted)."
+    },
+    {
+      "id": "dauntless_passive_unkillable_revive",
+      "name": "Unkillable",
+      "type": "talent",
+      "x": 4.97,
+      "y": 25.52,
+      "img": "icons/dauntless/dauntless_passive_unkillable_revive.png",
+      "description": "Whenever you or an Ally in Coherency are revived, restore 25 Faith to yourself and grant the revived target Unkillable for 6s.",
+      "notes": "Procs on revives, rescues, ledges, and nets even if another teammate assists. Does NOT proc on Chirurgeon's Tools revives."
+    },
+    {
+      "id": "dauntless_passive_reduced_damage_taken_based_on_current_ability_resource",
+      "name": "Shield of Faith",
+      "type": "talent",
+      "x": 8.29,
+      "y": 25.52,
+      "img": "icons/dauntless/dauntless_passive_reduced_damage_taken_based_on_current_ability_resource.png",
+      "description": "Gain 2% Damage Reduction for every 10 Faith you currently have, up to a maximum of 20%.",
+      "notes": "Up to 20% all-DR at >=100 current Faith (10 stacks). Multiplicative with other DR."
+    },
+    {
+      "id": "dauntless_passive_resist_death",
+      "name": "Miraculous Resilience",
+      "type": "talent",
+      "x": 9.95,
+      "y": 25.52,
+      "img": "icons/dauntless/dauntless_passive_resist_death.png",
+      "stats": {
+        "Faith Cost Reduction %": 15
+      },
+      "description": "-15% Faith Cost. Taking Lethal Damage doesn't knock you down. Instead, replenish 100% Faith and drain 10 Faith/s. Reaching 0% Faith knocks you down.",
+      "notes": "Reduces Act, talent, and weapon-special Faith costs by 15%. Effective drain is 9/s (~11.1s at 100 Faith). Won't proc if already Unkillable. Known bug: reduces Auto-Chastise damage absorption."
+    },
+    {
+      "id": "dauntless_passive_rending_on_weakspot_hit",
+      "name": "Press the Advantage",
+      "type": "talent",
+      "x": 13.26,
+      "y": 25.52,
+      "img": "icons/dauntless/dauntless_passive_rending_on_weakspot_hit.png",
+      "description": "+4% Melee Rending for 4s on Melee Weakspot Hit, stacking 3 times.",
+      "notes": "Up to +12% Melee Rending vs Carapace, Flak, Maniac, Unyielding; additive with Rending/Brittleness."
+    },
+    {
+      "id": "dauntless_keystone_spell_slinger",
+      "name": "Sainted Reliquae",
+      "type": "keystone",
+      "x": 1.66,
+      "y": 17.2,
+      "img": "icons/dauntless/dauntless_keystone_spell_slinger.png",
+      "icon": "⚖",
+      "exclusiveGroup": "keystones",
+      "description": "Perform your primary Act of Faith to enter Attack Mode (+10% Strength in Coherency).\nPerform your secondary Act of Faith to enter Defence Mode (+20% Stamina Regen & +15% Toughness DR in Coherency).",
+      "notes": "Modes last indefinitely until switched. Coherency buffs do not stack with another Sister Novitiate."
+    },
+    {
+      "id": "dauntless_keystone_radiance",
+      "name": "God Emperor's Beacon",
+      "type": "keystone",
+      "x": 6.63,
+      "y": 17.2,
+      "img": "icons/dauntless/dauntless_keystone_radiance.png",
+      "icon": "☀",
+      "exclusiveGroup": "keystones",
+      "description": "Staggering Attacks or blocking grants 1 stack of Radiance (+1% DR & +1.5% Faith Regen for 8s, max 25).\nAt max stacks, spending 15+ Faith consumes 25 stacks to Radiate: pushes nearby enemies and grants +50% Impact & +50% Cleave for 8s.",
+      "notes": "Up to 25% DR & +37.5% Faith Regen. Radiate creates an 8m stagger burst (light/medium stagger) and boosts both melee & ranged hit mass by 50%."
+    },
+    {
+      "id": "dauntless_keystone_auto_chastise",
+      "name": "Auto-Chastise",
+      "type": "keystone",
+      "x": 11.61,
+      "y": 17.2,
+      "img": "icons/dauntless/dauntless_keystone_auto_chastise.png",
+      "icon": "🔥",
+      "exclusiveGroup": "keystones",
+      "description": "25% of Damage Taken is instead absorbed by Faith.\nMelee Kills grant +1% Melee Strength & +0.5% Move Speed (max 12 stacks, 5s, drop 1 at a time).\nCannot generate Faith while wielding a ranged weapon.",
+      "notes": "Absorbs 25% of incoming health damage, spending Faith equal to 50% of damage absorbed. Known bug: Faith Cost Reduction (Pious Mantra / Miraculous Resilience) worsens absorption."
+    },
+    {
+      "id": "dauntless_keystone_spell_slinger_improved_attack_mode",
+      "name": "Sainted Fury",
+      "type": "keystone_mod",
+      "x": 0.83,
+      "y": 18.38,
+      "img": "icons/dauntless/dauntless_keystone_spell_slinger_improved_attack_mode.png",
+      "icon": "◆",
+      "requiresAll": [
+        "dauntless_keystone_spell_slinger"
+      ],
+      "description": "In Attack Mode, +15% Damage vs Captains & Monsters (Coherency). In Defence Mode, -33% Damage Taken from Captains & Monstrosities (Coherency).",
+      "notes": "Lingers with Echoes of Faith, but is NOT doubled by Empowerment Through Repetition."
+    },
+    {
+      "id": "dauntless_keystone_spell_slinger_extra_ability_resource",
+      "name": "Revered Reliquae",
+      "type": "keystone_mod",
+      "x": 1.66,
+      "y": 18.38,
+      "img": "icons/dauntless/dauntless_keystone_spell_slinger_extra_ability_resource.png",
+      "icon": "◆",
+      "requiresAll": [
+        "dauntless_keystone_spell_slinger"
+      ],
+      "stats": {
+        "Max Faith": 50
+      },
+      "description": "+50 Faith.",
+      "notes": "Stacks additively with Path of the Reliquarius (up to 200 Max Faith)."
+    },
+    {
+      "id": "dauntless_keystone_spell_slinger_lingering_modes",
+      "name": "Echoes of Faith",
+      "type": "keystone_mod",
+      "x": 2.49,
+      "y": 18.38,
+      "img": "icons/dauntless/dauntless_keystone_spell_slinger_lingering_modes.png",
+      "icon": "◆",
+      "requiresAll": [
+        "dauntless_keystone_spell_slinger"
+      ],
+      "description": "The effects of each mode linger for 10s after switching.",
+      "notes": "Also causes Sainted Fury and Battlefield Meditation (Tranquility Mode) to linger for 10s!"
+    },
+    {
+      "id": "dauntless_keystone_radiance_holy",
+      "name": "Pious Scorn",
+      "type": "keystone_mod",
+      "x": 5.8,
+      "y": 18.38,
+      "img": "icons/dauntless/dauntless_keystone_radiance_holy.png",
+      "icon": "◆",
+      "exclusiveGroup": "keystone_2",
+      "requiresAll": [
+        "dauntless_keystone_radiance"
+      ],
+      "description": "Radiating Smites Enemies in Close Range (12.5m) with 1 stack of Sanctification, +1 per 10 Faith used.",
+      "notes": "Rounds down (e.g. 75 Faith = 1 + 7 = 8 stacks; 100 Faith = 11 stacks). Bypasses shields."
+    },
+    {
+      "id": "dauntless_keystone_radiance_damage_vs_burn_holy",
+      "name": "Divine Weapon",
+      "type": "keystone_mod",
+      "x": 6.63,
+      "y": 18.38,
+      "img": "icons/dauntless/dauntless_keystone_radiance_damage_vs_burn_holy.png",
+      "icon": "◆",
+      "requiresAll": [
+        "dauntless_keystone_radiance"
+      ],
+      "description": "+10% Damage vs enemies affected by Burning or Sanctification. Increased by +0.5% per stack of Radiance.",
+      "notes": "Up to +22.5% all damage at 25 Radiance stacks against Burn, Phosphor, Sanctification, or Soulblaze targets."
+    },
+    {
+      "id": "dauntless_keystone_radiance_burn",
+      "name": "Burning Light",
+      "type": "keystone_mod",
+      "x": 7.46,
+      "y": 18.38,
+      "img": "icons/dauntless/dauntless_keystone_radiance_burn.png",
+      "icon": "◆",
+      "exclusiveGroup": "keystone_2",
+      "requiresAll": [
+        "dauntless_keystone_radiance"
+      ],
+      "description": "Radiating applies 2 stacks of Burn to Enemies in Close Range (12.5m) and grants +100% Impact to God Emperor's Beacon's push.",
+      "notes": "Upgrades the 8m Radiate explosion to heavy stagger on non-boss/non-Mutant enemies."
+    },
+    {
+      "id": "dauntless_keystone_auto_chastise_abilities",
+      "name": "Pious Mantra",
+      "type": "keystone_mod",
+      "x": 10.78,
+      "y": 18.38,
+      "img": "icons/dauntless/dauntless_keystone_auto_chastise_abilities.png",
+      "icon": "◆",
+      "requiresAll": [
+        "dauntless_keystone_auto_chastise"
+      ],
+      "description": "Each stack reduces Faith Costs by -1%.",
+      "notes": "Up to -12% (-20% with Austerity) on Acts, talents, and weapon specials."
+    },
+    {
+      "id": "dauntless_keystone_auto_chastise_rending",
+      "name": "Catechism of Rivening",
+      "type": "keystone_mod",
+      "x": 11.61,
+      "y": 18.38,
+      "img": "icons/dauntless/dauntless_keystone_auto_chastise_rending.png",
+      "icon": "◆",
+      "requiresAll": [
+        "dauntless_keystone_auto_chastise"
+      ],
+      "description": "+10% Melee Rending while at or above 8 stacks.",
+      "notes": "Boosts melee damage vs Carapace, Flak, Maniac, and Unyielding."
+    },
+    {
+      "id": "dauntless_keystone_auto_chastise_damage_taken_faith",
+      "name": "Catechism of Aversion",
+      "type": "keystone_mod",
+      "x": 12.43,
+      "y": 18.38,
+      "img": "icons/dauntless/dauntless_keystone_auto_chastise_damage_taken_faith.png",
+      "icon": "◆",
+      "requiresAll": [
+        "dauntless_keystone_auto_chastise"
+      ],
+      "description": "Each stack increases the Damage Taken absorbed by Faith by 1%.",
+      "notes": "Up to 37% absorption at 12 stacks (45% at 20 stacks with Austerity)."
+    },
+    {
+      "id": "dauntless_keystone_spell_slinger_empowered_modes",
+      "name": "Empowerment Through Repetition",
+      "type": "keystone_mod",
+      "x": 0.83,
+      "y": 19.57,
+      "img": "icons/dauntless/dauntless_keystone_spell_slinger_empowered_modes.png",
+      "icon": "◆",
+      "exclusiveGroup": "keystone_1_1",
+      "requiresAll": [
+        "dauntless_keystone_spell_slinger"
+      ],
+      "description": "Performing the same Act of Faith a second time doubles the effect granted for 10 seconds.",
+      "notes": "Doubles Attack/Defence Mode core stats (+20% Strength or +40% Stam Regen & +30% TDR). Marked mutually exclusive with Battlefield Meditation (toggleable in Editor)."
+    },
+    {
+      "id": "dauntless_keystone_spell_slinger_shout_on_trigger",
+      "name": "Deafening Oratory",
+      "type": "keystone_mod",
+      "x": 1.66,
+      "y": 19.57,
+      "img": "icons/dauntless/dauntless_keystone_spell_slinger_shout_on_trigger.png",
+      "icon": "◆",
+      "requiresAll": [
+        "dauntless_keystone_spell_slinger"
+      ],
+      "description": "When switching mode, shout and stagger nearby Enemies.",
+      "notes": "5m forced heavy stagger (2.5s) with 5s internal cooldown; staggers unshielded Captains."
+    },
+    {
+      "id": "dauntless_keystone_spell_slinger_tranquility_mode",
+      "name": "Battlefield Meditation",
+      "type": "keystone_mod",
+      "x": 2.49,
+      "y": 19.57,
+      "img": "icons/dauntless/dauntless_keystone_spell_slinger_tranquility_mode.png",
+      "icon": "◆",
+      "exclusiveGroup": "keystone_1_1",
+      "requiresAll": [
+        "dauntless_keystone_spell_slinger"
+      ],
+      "description": "Performing the same Act of Faith a second time enters Tranquility Mode: +15% Ability Cooldown Reduction or Faith Regen Speed in Coherency.",
+      "notes": "Grants +15% Faith regen to Sisters and +15% Combat Ability CDR to other classes."
+    },
+    {
+      "id": "dauntless_keystone_radiance_stamina_toughness_on_kill",
+      "name": "Revitalising Aura",
+      "type": "keystone_mod",
+      "x": 5.8,
+      "y": 19.57,
+      "img": "icons/dauntless/dauntless_keystone_radiance_stamina_toughness_on_kill.png",
+      "icon": "◆",
+      "requiresAll": [
+        "dauntless_keystone_radiance"
+      ],
+      "description": "Killing an enemy affected by Burning or Sanctification replenishes 5% Toughness & 10% Stamina to you (2.5% / 5% to Allies in Coherency).",
+      "notes": "Known bug: race condition can cause inconsistent procs on enemy death."
+    },
+    {
+      "id": "dauntless_keystone_radiance_linger",
+      "name": "Reverberations of Faith",
+      "type": "keystone_mod",
+      "x": 6.63,
+      "y": 19.57,
+      "img": "icons/dauntless/dauntless_keystone_radiance_linger.png",
+      "icon": "◆",
+      "requiresAll": [
+        "dauntless_keystone_radiance"
+      ],
+      "description": "The Damage Resistance and Faith Regeneration Speed bonuses of God Emperor's Beacon linger for 8s after Radiating.",
+      "notes": "25% DR & +37.5% Faith Regen linger for 8s AND stack with new Radiance stacks you build during those 8s!"
+    },
+    {
+      "id": "dauntless_keystone_radiance_attack_speed",
+      "name": "God Emperor Guide Me",
+      "type": "keystone_mod",
+      "x": 7.46,
+      "y": 19.57,
+      "img": "icons/dauntless/dauntless_keystone_radiance_attack_speed.png",
+      "icon": "◆",
+      "requiresAll": [
+        "dauntless_keystone_radiance"
+      ],
+      "description": "Radiating also grants you +10% Attack Speed for 8s.",
+      "notes": "Applies to both melee and ranged weapons."
+    },
+    {
+      "id": "dauntless_keystone_auto_chastise_faith_gen",
+      "name": "Catechism of Devotion",
+      "type": "keystone_mod",
+      "x": 10.78,
+      "y": 19.57,
+      "img": "icons/dauntless/dauntless_keystone_auto_chastise_faith_gen.png",
+      "icon": "◆",
+      "requiresAll": [
+        "dauntless_keystone_auto_chastise"
+      ],
+      "description": "+1.5% Faith Regeneration per stack.",
+      "notes": "Up to +18% Faith Regen at 12 stacks (+30% at 20 stacks)."
+    },
+    {
+      "id": "dauntless_keystone_auto_chastise_toughness",
+      "name": "Catechism of Repulsion",
+      "type": "keystone_mod",
+      "x": 11.61,
+      "y": 19.57,
+      "img": "icons/dauntless/dauntless_keystone_auto_chastise_toughness.png",
+      "icon": "◆",
+      "requiresAll": [
+        "dauntless_keystone_auto_chastise"
+      ],
+      "description": "5% Toughness replenished on Melee and Ranged kills while at or above 8 stacks.",
+      "notes": "Stacks with base 5% melee kill toughness replenishment."
+    },
+    {
+      "id": "dauntless_keystone_auto_chastise_no_abilities",
+      "name": "Catechism of Austerity",
+      "type": "keystone_mod",
+      "x": 12.43,
+      "y": 19.57,
+      "img": "icons/dauntless/dauntless_keystone_auto_chastise_no_abilities.png",
+      "icon": "◆",
+      "requiresAll": [
+        "dauntless_keystone_auto_chastise"
+      ],
+      "description": "Increase Max Stacks to 20 when no more than one Ability is selected.",
+      "notes": "Active if 0 or 1 Act of Faith is selected (up to +20% Melee Strength & +10% Move Speed)."
+    }
+  ],
+  "edges": [
+    [
+      "dauntless_ability_banner",
+      "dauntless_ability_banner_faith_return"
+    ],
+    [
+      "dauntless_ability_banner",
+      "dauntless_ability_banner_shout"
+    ],
+    [
+      "dauntless_ability_banner",
+      "dauntless_ability_banner_vs_monsters"
+    ],
+    [
+      "dauntless_ability_banner",
+      "hub_faith"
+    ],
+    [
+      "dauntless_ability_buff_drone",
+      "dauntless_ability_buff_drone_brittleness"
+    ],
+    [
+      "dauntless_ability_buff_drone",
+      "dauntless_ability_buff_drone_holy"
+    ],
+    [
+      "dauntless_ability_buff_drone",
+      "dauntless_ability_buff_drone_suppression"
+    ],
+    [
+      "dauntless_ability_buff_drone",
+      "hub_faith"
+    ],
+    [
+      "dauntless_ability_empowering_prayer",
+      "dauntless_ability_prayer"
+    ],
+    [
+      "dauntless_ability_holy_grenade",
+      "dauntless_ability_holy_grenade_cleanse"
+    ],
+    [
+      "dauntless_ability_holy_grenade",
+      "dauntless_ability_holy_grenade_condemning"
+    ],
+    [
+      "dauntless_ability_holy_grenade",
+      "dauntless_ability_holy_grenade_smoke"
+    ],
+    [
+      "dauntless_ability_holy_grenade",
+      "hub_faith"
+    ],
+    [
+      "dauntless_ability_prayer",
+      "dauntless_ability_prayer_bubble"
+    ],
+    [
+      "dauntless_ability_prayer",
+      "dauntless_ability_prayer_holy"
+    ],
+    [
+      "dauntless_ability_prayer",
+      "hub_faith"
+    ],
+    [
+      "dauntless_ability_syringe",
+      "dauntless_ability_syringe_cleanse"
+    ],
+    [
+      "dauntless_ability_syringe",
+      "dauntless_ability_syringe_dash"
+    ],
+    [
+      "dauntless_ability_syringe",
+      "dauntless_ability_syringe_group_heal"
+    ],
+    [
+      "dauntless_ability_syringe",
+      "hub_faith"
+    ],
+    [
+      "dauntless_ability_whip",
+      "dauntless_ability_whip_allies"
+    ],
+    [
+      "dauntless_ability_whip",
+      "dauntless_ability_whip_focused_attacks"
+    ],
+    [
+      "dauntless_ability_whip",
+      "dauntless_ability_whip_holy_debuff"
+    ],
+    [
+      "dauntless_ability_whip",
+      "dauntless_ability_whip_replenish_toughness"
+    ],
+    [
+      "dauntless_ability_whip",
+      "hub_faith"
+    ],
+    [
+      "dauntless_keystone_auto_chastise",
+      "dauntless_keystone_auto_chastise_abilities"
+    ],
+    [
+      "dauntless_keystone_auto_chastise",
+      "dauntless_keystone_auto_chastise_damage_taken_faith"
+    ],
+    [
+      "dauntless_keystone_auto_chastise",
+      "dauntless_keystone_auto_chastise_rending"
+    ],
+    [
+      "dauntless_keystone_auto_chastise",
+      "dauntless_passive_melee_faith_scaling"
+    ],
+    [
+      "dauntless_keystone_auto_chastise",
+      "dauntless_passive_melee_hits_give_impact"
+    ],
+    [
+      "dauntless_keystone_auto_chastise",
+      "dauntless_passive_melee_kills_increase_ability_resource_restored"
+    ],
+    [
+      "dauntless_keystone_auto_chastise_abilities",
+      "dauntless_keystone_auto_chastise_faith_gen"
+    ],
+    [
+      "dauntless_keystone_auto_chastise_damage_taken_faith",
+      "dauntless_keystone_auto_chastise_no_abilities"
+    ],
+    [
+      "dauntless_keystone_auto_chastise_faith_gen",
+      "dauntless_keystone_auto_chastise_rending"
+    ],
+    [
+      "dauntless_keystone_auto_chastise_faith_gen",
+      "dauntless_keystone_auto_chastise_toughness"
+    ],
+    [
+      "dauntless_keystone_auto_chastise_faith_gen",
+      "dauntless_passive_stun_immunity"
+    ],
+    [
+      "dauntless_keystone_auto_chastise_no_abilities",
+      "dauntless_keystone_auto_chastise_rending"
+    ],
+    [
+      "dauntless_keystone_auto_chastise_no_abilities",
+      "dauntless_keystone_auto_chastise_toughness"
+    ],
+    [
+      "dauntless_keystone_auto_chastise_no_abilities",
+      "dauntless_passive_stun_immunity"
+    ],
+    [
+      "dauntless_keystone_auto_chastise_rending",
+      "dauntless_keystone_auto_chastise_toughness"
+    ],
+    [
+      "dauntless_keystone_auto_chastise_toughness",
+      "dauntless_passive_stun_immunity"
+    ],
+    [
+      "dauntless_keystone_increased_ability_resource",
+      "dauntless_passive_monster_faith"
+    ],
+    [
+      "dauntless_keystone_increased_ability_resource",
+      "dauntless_passive_ranged_holy_debuff"
+    ],
+    [
+      "dauntless_keystone_increased_ability_resource",
+      "dauntless_passive_ranged_specials_and_elite_kills_give_tdr"
+    ],
+    [
+      "dauntless_keystone_increased_ability_resource",
+      "dauntless_passive_suppression_immune"
+    ],
+    [
+      "dauntless_keystone_increased_ability_resource_regen_health_scaling",
+      "dauntless_passive_burn_on_melee_hit"
+    ],
+    [
+      "dauntless_keystone_increased_ability_resource_regen_health_scaling",
+      "dauntless_passive_dodge_toughness"
+    ],
+    [
+      "dauntless_keystone_increased_ability_resource_regen_health_scaling",
+      "dauntless_passive_increased_melee_damage_on_first_target"
+    ],
+    [
+      "dauntless_keystone_increased_ability_resource_regen_health_scaling",
+      "dauntless_passive_stamina_on_melee_kill"
+    ],
+    [
+      "dauntless_keystone_radiance",
+      "dauntless_keystone_radiance_burn"
+    ],
+    [
+      "dauntless_keystone_radiance",
+      "dauntless_keystone_radiance_holy"
+    ],
+    [
+      "dauntless_keystone_radiance",
+      "dauntless_passive_damage_vs_close_targets"
+    ],
+    [
+      "dauntless_keystone_radiance",
+      "dauntless_passive_sanctification_melee_hits"
+    ],
+    [
+      "dauntless_keystone_radiance",
+      "dauntless_passive_toughness_boost"
+    ],
+    [
+      "dauntless_keystone_radiance_attack_speed",
+      "dauntless_keystone_radiance_burn"
+    ],
+    [
+      "dauntless_keystone_radiance_attack_speed",
+      "dauntless_keystone_radiance_linger"
+    ],
+    [
+      "dauntless_keystone_radiance_attack_speed",
+      "dauntless_passive_wound_bonus"
+    ],
+    [
+      "dauntless_keystone_radiance_burn",
+      "dauntless_keystone_radiance_damage_vs_burn_holy"
+    ],
+    [
+      "dauntless_keystone_radiance_burn",
+      "dauntless_keystone_radiance_linger"
+    ],
+    [
+      "dauntless_keystone_radiance_damage_vs_burn_holy",
+      "dauntless_keystone_radiance_holy"
+    ],
+    [
+      "dauntless_keystone_radiance_damage_vs_burn_holy",
+      "dauntless_keystone_radiance_linger"
+    ],
+    [
+      "dauntless_keystone_radiance_holy",
+      "dauntless_keystone_radiance_linger"
+    ],
+    [
+      "dauntless_keystone_radiance_holy",
+      "dauntless_keystone_radiance_stamina_toughness_on_kill"
+    ],
+    [
+      "dauntless_keystone_radiance_linger",
+      "dauntless_keystone_radiance_stamina_toughness_on_kill"
+    ],
+    [
+      "dauntless_keystone_radiance_linger",
+      "dauntless_passive_wound_bonus"
+    ],
+    [
+      "dauntless_keystone_radiance_stamina_toughness_on_kill",
+      "dauntless_passive_wound_bonus"
+    ],
+    [
+      "dauntless_keystone_spell_slinger",
+      "dauntless_keystone_spell_slinger_improved_attack_mode"
+    ],
+    [
+      "dauntless_keystone_spell_slinger",
+      "dauntless_keystone_spell_slinger_lingering_modes"
+    ],
+    [
+      "dauntless_keystone_spell_slinger",
+      "dauntless_passive_elite_and_special_ranged_kills_increase_ability_resource_restored"
+    ],
+    [
+      "dauntless_keystone_spell_slinger",
+      "dauntless_passive_sanctification_toughness"
+    ],
+    [
+      "dauntless_keystone_spell_slinger",
+      "dauntless_passive_strength_on_ability_used"
+    ],
+    [
+      "dauntless_keystone_spell_slinger_empowered_modes",
+      "dauntless_keystone_spell_slinger_extra_ability_resource"
+    ],
+    [
+      "dauntless_keystone_spell_slinger_empowered_modes",
+      "dauntless_keystone_spell_slinger_improved_attack_mode"
+    ],
+    [
+      "dauntless_keystone_spell_slinger_empowered_modes",
+      "dauntless_keystone_spell_slinger_shout_on_trigger"
+    ],
+    [
+      "dauntless_keystone_spell_slinger_empowered_modes",
+      "dauntless_passive_ally_ranged_on_ability"
+    ],
+    [
+      "dauntless_keystone_spell_slinger_extra_ability_resource",
+      "dauntless_keystone_spell_slinger_improved_attack_mode"
+    ],
+    [
+      "dauntless_keystone_spell_slinger_extra_ability_resource",
+      "dauntless_keystone_spell_slinger_lingering_modes"
+    ],
+    [
+      "dauntless_keystone_spell_slinger_extra_ability_resource",
+      "dauntless_keystone_spell_slinger_shout_on_trigger"
+    ],
+    [
+      "dauntless_keystone_spell_slinger_extra_ability_resource",
+      "dauntless_keystone_spell_slinger_tranquility_mode"
+    ],
+    [
+      "dauntless_keystone_spell_slinger_lingering_modes",
+      "dauntless_keystone_spell_slinger_tranquility_mode"
+    ],
+    [
+      "dauntless_keystone_spell_slinger_shout_on_trigger",
+      "dauntless_keystone_spell_slinger_tranquility_mode"
+    ],
+    [
+      "dauntless_keystone_spell_slinger_shout_on_trigger",
+      "dauntless_passive_ally_ranged_on_ability"
+    ],
+    [
+      "dauntless_keystone_spell_slinger_tranquility_mode",
+      "dauntless_passive_ally_ranged_on_ability"
+    ],
+    [
+      "dauntless_passive_allies_get_toughness_replenishment_and_corruption_resistance",
+      "dauntless_passive_coherency_radius_increase"
+    ],
+    [
+      "dauntless_passive_allies_get_toughness_replenishment_and_corruption_resistance",
+      "dauntless_passive_toughness_share"
+    ],
+    [
+      "dauntless_passive_allies_get_toughness_replenishment_and_corruption_resistance",
+      "dauntless_passive_toughness_sharing"
+    ],
+    [
+      "dauntless_passive_ally_ranged_on_ability",
+      "dauntless_passive_cleave_ranged_reload"
+    ],
+    [
+      "dauntless_passive_ally_ranged_on_ability",
+      "dauntless_passive_increased_ammo_reserve"
+    ],
+    [
+      "dauntless_passive_ally_ranged_on_ability",
+      "dauntless_passive_ranged_holy_debuff"
+    ],
+    [
+      "dauntless_passive_ally_ranged_on_ability",
+      "dauntless_passive_ranged_specials_and_elite_kills_give_tdr"
+    ],
+    [
+      "dauntless_passive_aoe_push_and_attack_speed_on_resource_consumption",
+      "dauntless_passive_dodge_toughness"
+    ],
+    [
+      "dauntless_passive_aoe_push_and_attack_speed_on_resource_consumption",
+      "dauntless_passive_melee_kills_increase_ability_resource_restored"
+    ],
+    [
+      "dauntless_passive_aoe_push_and_attack_speed_on_resource_consumption",
+      "dauntless_passive_rending_on_weakspot_hit"
+    ],
+    [
+      "dauntless_passive_aoe_push_and_attack_speed_on_resource_consumption",
+      "dauntless_passive_stun_immunity"
+    ],
+    [
+      "dauntless_passive_attack_speed_based_on_faith",
+      "dauntless_passive_damage_on_melee_multi_hit"
+    ],
+    [
+      "dauntless_passive_attack_speed_based_on_faith",
+      "dauntless_passive_heavy_attacks_increases_heavy_attacks_damage"
+    ],
+    [
+      "dauntless_passive_attack_speed_based_on_faith",
+      "dauntless_passive_melee_faith_scaling"
+    ],
+    [
+      "dauntless_passive_attack_speed_based_on_faith",
+      "dauntless_passive_melee_hits_dmg"
+    ],
+    [
+      "dauntless_passive_attack_speed_based_on_faith",
+      "dauntless_passive_melee_hits_give_impact"
+    ],
+    [
+      "dauntless_passive_attack_speed_based_on_faith",
+      "dauntless_passive_ranged_defense_while_sprinting"
+    ],
+    [
+      "dauntless_passive_block_unblockables_with_ability_resource",
+      "dauntless_passive_double_tag_taunt"
+    ],
+    [
+      "dauntless_passive_block_unblockables_with_ability_resource",
+      "dauntless_passive_power_level_and_damage_reduction_on_corruption_heal"
+    ],
+    [
+      "dauntless_passive_block_unblockables_with_ability_resource",
+      "dauntless_passive_sanctification_defense"
+    ],
+    [
+      "dauntless_passive_block_unblockables_with_ability_resource",
+      "dauntless_passive_stacking_block_cost_reduction"
+    ],
+    [
+      "dauntless_passive_block_unblockables_with_ability_resource",
+      "dauntless_passive_wound_bonus"
+    ],
+    [
+      "dauntless_passive_burn_on_melee_hit",
+      "dauntless_passive_dodge_toughness"
+    ],
+    [
+      "dauntless_passive_burn_on_melee_hit",
+      "dauntless_passive_increased_melee_damage_on_first_target"
+    ],
+    [
+      "dauntless_passive_burn_on_melee_hit",
+      "dauntless_passive_rending_on_weakspot_hit"
+    ],
+    [
+      "dauntless_passive_cleave_ranged_reload",
+      "dauntless_passive_ranged_damage_for_current_health"
+    ],
+    [
+      "dauntless_passive_cleave_ranged_reload",
+      "dauntless_passive_ranged_holy_debuff"
+    ],
+    [
+      "dauntless_passive_cleave_ranged_reload",
+      "dauntless_passive_sanctification_toughness"
+    ],
+    [
+      "dauntless_passive_coherency_radius_increase",
+      "dauntless_passive_damage_vs_close_targets"
+    ],
+    [
+      "dauntless_passive_coherency_radius_increase",
+      "dauntless_passive_toughness_boost"
+    ],
+    [
+      "dauntless_passive_coherency_radius_increase",
+      "dauntless_passive_toughness_sharing"
+    ],
+    [
+      "dauntless_passive_corruption_heal_on_interval",
+      "dauntless_passive_double_tag_taunt"
+    ],
+    [
+      "dauntless_passive_corruption_heal_on_interval",
+      "dauntless_passive_power_level_and_damage_reduction_on_corruption_heal"
+    ],
+    [
+      "dauntless_passive_corruption_heal_on_interval",
+      "dauntless_passive_reduced_damage_taken_based_on_current_ability_resource"
+    ],
+    [
+      "dauntless_passive_corruption_heal_on_interval",
+      "dauntless_passive_sanctification_defense"
+    ],
+    [
+      "dauntless_passive_damage_on_melee_multi_hit",
+      "dauntless_passive_melee_hits_dmg"
+    ],
+    [
+      "dauntless_passive_damage_on_melee_multi_hit",
+      "dauntless_passive_melee_hits_give_impact"
+    ],
+    [
+      "dauntless_passive_damage_on_melee_multi_hit",
+      "dauntless_passive_sanctification_melee_hits"
+    ],
+    [
+      "dauntless_passive_damage_on_melee_multi_hit",
+      "dauntless_passive_spent_stamina_replenish_toughness"
+    ],
+    [
+      "dauntless_passive_damage_on_melee_multi_hit",
+      "dauntless_passive_windup_is_uninterruptible"
+    ],
+    [
+      "dauntless_passive_damage_vs_close_targets",
+      "dauntless_passive_sanctification_toughness"
+    ],
+    [
+      "dauntless_passive_damage_vs_close_targets",
+      "dauntless_passive_stacking_block_cost_reduction"
+    ],
+    [
+      "dauntless_passive_damage_vs_close_targets",
+      "dauntless_passive_toughness_boost"
+    ],
+    [
+      "dauntless_passive_damage_vs_close_targets",
+      "dauntless_passive_toughness_sharing"
+    ],
+    [
+      "dauntless_passive_dodge_toughness",
+      "dauntless_passive_stamina_on_melee_kill"
+    ],
+    [
+      "dauntless_passive_dodge_toughness",
+      "dauntless_passive_stun_immunity"
+    ],
+    [
+      "dauntless_passive_double_tag_taunt",
+      "dauntless_passive_power_level_and_damage_reduction_on_corruption_heal"
+    ],
+    [
+      "dauntless_passive_double_tag_taunt",
+      "dauntless_passive_sanctification_defense"
+    ],
+    [
+      "dauntless_passive_elite_and_special_ranged_kills_increase_ability_resource_restored",
+      "dauntless_passive_increased_ammo_reserve"
+    ],
+    [
+      "dauntless_passive_elite_and_special_ranged_kills_increase_ability_resource_restored",
+      "dauntless_passive_increased_weakspot_damage"
+    ],
+    [
+      "dauntless_passive_elite_and_special_ranged_kills_increase_ability_resource_restored",
+      "dauntless_passive_strength_on_ability_used"
+    ],
+    [
+      "dauntless_passive_heavy_attacks_increases_heavy_attacks_damage",
+      "dauntless_passive_ranged_defense_while_sprinting"
+    ],
+    [
+      "dauntless_passive_heavy_attacks_increases_heavy_attacks_damage",
+      "dauntless_passive_toughness_on_hit"
+    ],
+    [
+      "dauntless_passive_increased_ammo_reserve",
+      "dauntless_passive_ranged_damage_on_elites_monsters_captains"
+    ],
+    [
+      "dauntless_passive_increased_ammo_reserve",
+      "dauntless_passive_ranged_specials_and_elite_kills_give_tdr"
+    ],
+    [
+      "dauntless_passive_increased_melee_damage_on_first_target",
+      "dauntless_passive_resist_death"
+    ],
+    [
+      "dauntless_passive_increased_melee_damage_on_first_target",
+      "dauntless_passive_stamina_on_melee_kill"
+    ],
+    [
+      "dauntless_passive_increased_weakspot_damage",
+      "dauntless_passive_ranged_dmg_on_elite_kill"
+    ],
+    [
+      "dauntless_passive_increased_weakspot_damage",
+      "dauntless_passive_strength_on_ability_used"
+    ],
+    [
+      "dauntless_passive_increased_weakspot_damage",
+      "dauntless_passive_weakspot_toughness"
+    ],
+    [
+      "dauntless_passive_melee_faith_scaling",
+      "dauntless_passive_melee_hits_give_impact"
+    ],
+    [
+      "dauntless_passive_melee_faith_scaling",
+      "dauntless_passive_melee_kills_increase_ability_resource_restored"
+    ],
+    [
+      "dauntless_passive_melee_faith_scaling",
+      "dauntless_passive_ranged_defense_while_sprinting"
+    ],
+    [
+      "dauntless_passive_melee_hits_dmg",
+      "dauntless_passive_toughness_on_hit"
+    ],
+    [
+      "dauntless_passive_melee_hits_give_impact",
+      "dauntless_passive_melee_kills_reload_ammo"
+    ],
+    [
+      "dauntless_passive_melee_hits_give_impact",
+      "dauntless_passive_sanctification_melee_hits"
+    ],
+    [
+      "dauntless_passive_melee_kills_increase_ability_resource_restored",
+      "dauntless_passive_ranged_defense_while_sprinting"
+    ],
+    [
+      "dauntless_passive_melee_kills_reload_ammo",
+      "dauntless_passive_resist_death"
+    ],
+    [
+      "dauntless_passive_melee_kills_reload_ammo",
+      "dauntless_passive_stamina_on_melee_kill"
+    ],
+    [
+      "dauntless_passive_melee_kills_reload_ammo",
+      "dauntless_passive_stun_immunity"
+    ],
+    [
+      "dauntless_passive_monster_faith",
+      "dauntless_passive_ranged_damage_on_elites_monsters_captains"
+    ],
+    [
+      "dauntless_passive_monster_faith",
+      "dauntless_passive_ranged_specials_and_elite_kills_give_tdr"
+    ],
+    [
+      "dauntless_passive_monster_faith",
+      "dauntless_passive_suppression_immune"
+    ],
+    [
+      "dauntless_passive_power_level_and_damage_reduction_on_corruption_heal",
+      "dauntless_passive_unkillable_revive"
+    ],
+    [
+      "dauntless_passive_ranged_damage_for_current_health",
+      "dauntless_passive_ranged_damage_on_elites_monsters_captains"
+    ],
+    [
+      "dauntless_passive_ranged_damage_for_current_health",
+      "dauntless_passive_suppression_immune"
+    ],
+    [
+      "dauntless_passive_ranged_dmg_on_elite_kill",
+      "dauntless_passive_ranged_kills_restore_toughness_over_time"
+    ],
+    [
+      "dauntless_passive_ranged_dmg_on_elite_kill",
+      "dauntless_passive_sanctification_toughness"
+    ],
+    [
+      "dauntless_passive_ranged_dmg_on_elite_kill",
+      "dauntless_passive_strength_on_ability_used"
+    ],
+    [
+      "dauntless_passive_ranged_dmg_on_elite_kill",
+      "dauntless_passive_toughness_sharing"
+    ],
+    [
+      "dauntless_passive_ranged_dmg_on_elite_kill",
+      "dauntless_passive_weakspot_toughness"
+    ],
+    [
+      "dauntless_passive_ranged_holy_debuff",
+      "dauntless_passive_ranged_specials_and_elite_kills_give_tdr"
+    ],
+    [
+      "dauntless_passive_ranged_holy_debuff",
+      "dauntless_passive_suppression_immune"
+    ],
+    [
+      "dauntless_passive_ranged_kills_restore_toughness_over_time",
+      "dauntless_passive_toughness_share"
+    ],
+    [
+      "dauntless_passive_ranged_kills_restore_toughness_over_time",
+      "dauntless_passive_toughness_sharing"
+    ],
+    [
+      "dauntless_passive_reduced_damage_taken_based_on_current_ability_resource",
+      "dauntless_passive_sanctification_toughness_damage_taken"
+    ],
+    [
+      "dauntless_passive_reduced_damage_taken_based_on_current_ability_resource",
+      "dauntless_passive_unkillable_revive"
+    ],
+    [
+      "dauntless_passive_rending_on_weakspot_hit",
+      "dauntless_passive_resist_death"
+    ],
+    [
+      "dauntless_passive_sanctification_defense",
+      "dauntless_passive_sanctification_toughness_damage_taken"
+    ],
+    [
+      "dauntless_passive_sanctification_defense",
+      "dauntless_passive_wound_bonus"
+    ],
+    [
+      "dauntless_passive_sanctification_melee_hits",
+      "dauntless_passive_sanctification_toughness_damage_taken"
+    ],
+    [
+      "dauntless_passive_sanctification_melee_hits",
+      "dauntless_passive_toughness_boost"
+    ],
+    [
+      "dauntless_passive_sanctification_melee_hits",
+      "dauntless_passive_windup_is_uninterruptible"
+    ],
+    [
+      "dauntless_passive_sanctification_toughness",
+      "dauntless_passive_strength_on_ability_used"
+    ],
+    [
+      "dauntless_passive_sanctification_toughness",
+      "dauntless_passive_toughness_sharing"
+    ],
+    [
+      "dauntless_passive_sanctification_toughness_damage_taken",
+      "dauntless_passive_wound_bonus"
+    ],
+    [
+      "dauntless_passive_spent_stamina_replenish_toughness",
+      "dauntless_passive_toughness_on_hit"
+    ],
+    [
+      "dauntless_passive_spent_stamina_replenish_toughness",
+      "dauntless_passive_windup_is_uninterruptible"
+    ],
+    [
+      "dauntless_passive_stacking_block_cost_reduction",
+      "dauntless_passive_unkillable_revive"
+    ],
+    [
+      "dauntless_passive_stacking_block_cost_reduction",
+      "dauntless_passive_wound_bonus"
+    ],
+    [
+      "dauntless_passive_stamina_on_melee_kill",
+      "dauntless_passive_stun_immunity"
+    ],
+    [
+      "dauntless_passive_toughness_boost",
+      "dauntless_passive_windup_is_uninterruptible"
+    ],
+    [
+      "dauntless_passive_toughness_on_hit",
+      "hub_faith"
+    ],
+    [
+      "dauntless_passive_toughness_share",
+      "dauntless_passive_weakspot_toughness"
+    ],
+    [
+      "dauntless_passive_toughness_share",
+      "hub_faith"
+    ]
+  ]
+}

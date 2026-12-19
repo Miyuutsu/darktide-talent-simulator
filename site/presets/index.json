@@ -1,0 +1,17 @@
+[
+  {
+    "id": "sn-1.14",
+    "name": "Darktide — Sister Novitiate (1.14.x)",
+    "file": "sister-novitiate-1.14.json"
+  },
+  {
+    "id": "psy-1.14",
+    "name": "Darktide — Psyker (1.14.x)",
+    "file": "psyker-1.14.json"
+  },
+  {
+    "id": "vet-1.14",
+    "name": "Darktide — Veteran (1.14.x)",
+    "file": "veteran-1.14.json"
+  }
+]

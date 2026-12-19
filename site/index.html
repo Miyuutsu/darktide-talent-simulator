@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modular Talent Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div class="title-group">
+    <h1 id="tree-title">Talent Simulator</h1>
+    <span id="tree-subtitle">Select a preset or load a .json file</span>
+  </div>
+  <div class="toolbar">
+    <select id="preset-select" class="preset-select" title="Load a tree from presets/">
+      <option value="">-- Select Preset --</option>
+    </select>
+    <input type="text" id="search-box" class="search-input" placeholder="Highlight talent / keyword..." />
+    <div class="mode-switch">
+      <button id="mode-play" class="active">Play</button>
+      <button id="mode-edit">Visual Editor</button>
+    </div>
+    <div class="points-badge">
+      Points: <strong id="points-spent">0</strong> / <span id="points-max">0</span>
+    </div>
+    <button id="btn-copy-code" class="primary" title="Copy short build code">Copy Code</button>
+    <button id="btn-apply-code">Apply Code</button>
+    <button id="btn-share-url" title="Copy shareable URL with build code">Copy Link</button>
+    <button id="btn-reset" class="danger">Reset</button>
+    <button id="btn-edit-config">JSON</button>
+    <label class="file-btn">
+      Load .json
+      <input type="file" id="file-load-config" accept=".json" />
+    </label>
+  </div>
+</header>
+
+<main>
+  <div id="canvas-wrapper">
+    <div id="empty-state">
+      <h2>No Talent Tree Loaded</h2>
+      <p>Choose a tree from the <strong>Preset</strong> dropdown, click <strong>Load .json</strong>, or switch to <strong>Visual Editor</strong> to build one from scratch.</p>
+    </div>
+
+    <div id="editor-hud" class="canvas-hud-top">
+      <button data-tool="select" class="tool-active" title="Select & Drag Nodes (V)">Move (V)</button>
+      <button data-tool="swap" title="Click 2 nodes to swap their talent data (S)">Swap Data (S)</button>
+      <button data-tool="add" title="Click empty canvas to add node (A)">+ Node (A)</button>
+      <button data-tool="edge" title="Click 2 nodes to toggle edge (E)">Edge (E)</button>
+      <button data-tool="conflict" title="Click 2 nodes to toggle X-not-Y (X)">X-not-Y (X)</button>
+      <label class="snap-label"><input type="checkbox" id="chk-snap" checked /> Snap 0.2</label>
+      <span id="editor-tool-hint" style="font-size:0.73rem; color:var(--gold); margin-left:4px;"></span>
+    </div>
+
+    <div id="tree-stage">
+      <svg id="edges-svg"></svg>
+      <div id="nodes-layer"></div>
+    </div>
+
+    <div class="canvas-hud-bottom">
+      <button id="btn-zoom-out" title="Zoom Out">-</button>
+      <span id="zoom-readout" class="zoom-readout">100%</span>
+      <button id="btn-zoom-in" title="Zoom In">+</button>
+      <button id="btn-zoom-100" title="Reset Zoom to 100%">100%</button>
+      <button id="btn-fit" title="Fit Entire Tree">Fit</button>
+      <button id="btn-top-view" title="Focus Top of Tree">Top</button>
+      <button id="btn-bottom-view" title="Focus Bottom of Tree">Bottom</button>
+      <label class="snap-label"><input type="checkbox" id="chk-labels" checked /> Labels</label>
+    </div>
+  </div>
+
+  <aside>
+    <div id="loadout-bar" class="loadout-bar hidden"></div>
+    <div id="play-tabs" class="tabs">
+      <button class="active" data-tab="inspector">Inspector</button>
+      <button data-tab="stats">Stats</button>
+      <button data-tab="builds">Builds</button>
+    </div>
+
+    <div id="tab-inspector" class="tab-pane active">
+      <div id="inspector-body" style="margin-bottom:14px; color:var(--muted); font-size:0.83rem;">
+        Load a tree, then hover or click any node to inspect its details.
+      </div>
+      <div style="border-top:1px solid var(--border); padding-top:12px;">
+        <h2 class="section-title">Selected Talents (<span id="selected-count">0</span>)</h2>
+        <ul id="summary-list" class="picked-list"></ul>
+      </div>
+    </div>
+
+    <div id="tab-stats" class="tab-pane">
+      <h2 class="section-title">Stats Summary</h2>
+      <p style="font-size:0.73rem; color:var(--muted); margin-top:0;">
+        Base stats plus passive numeric bonuses from selected nodes.
+      </p>
+      <table class="stats-table">
+        <thead>
+          <tr><th>Stat</th><th class="num">Base</th><th class="num">Talents</th><th class="num">Total</th></tr>
+        </thead>
+        <tbody id="stats-tbody"></tbody>
+      </table>
+    </div>
+
+    <div id="tab-builds" class="tab-pane">
+      <h2 class="section-title">Share / Load Build Code</h2>
+      <div class="build-save-row">
+        <input type="text" id="build-code-input" placeholder="Paste code (e.g. sn-1.14:AQ...) or link" />
+        <button id="btn-load-code" class="primary">Load</button>
+      </div>
+      <div style="display:flex; gap:6px; margin-bottom:14px;">
+        <button id="btn-copy-code-2">Copy Code</button>
+        <button id="btn-copy-url-2">Copy Link</button>
+      </div>
+
+      <div style="border-top:1px solid var(--border); padding-top:12px;">
+        <h2 class="section-title">Saved Build Slots (Local)</h2>
+        <div class="build-save-row">
+          <input type="text" id="input-build-name" placeholder="e.g. Whip + Shield Beacon" />
+          <button id="btn-save-build" class="primary">Save</button>
+        </div>
+        <div id="saved-builds-list"></div>
+      </div>
+    </div>
+
+    <div id="editor-pane" class="tab-pane">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h2 class="section-title" style="margin:0;">Tree Settings</h2>
+        <button id="btn-new-blank" class="danger" style="padding:3px 7px; font-size:0.72rem;">New Blank Tree</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-field"><label>Title</label><input type="text" id="ed-tree-title" /></div>
+        <div class="form-field"><label>Max Points</label><input type="number" id="ed-tree-maxpts" min="1" max="500" /></div>
+      </div>
+
+      <div style="border-top:1px solid var(--border); padding-top:10px; margin-top:4px;">
+        <h2 class="section-title">Selected Node Properties</h2>
+        <div id="ed-no-selection" style="font-size:0.79rem; color:var(--muted);">
+          Click a node to edit it, drag to move, or use <strong>Swap Data (S)</strong> to swap two nodes' talent info without touching edges.
+        </div>
+        <div id="ed-node-form" style="display:none;">
+          <div class="form-grid">
+            <div class="form-field"><label>Node ID</label><input type="text" id="ed-id" /></div>
+            <div class="form-field">
+              <label>Type</label>
+              <select id="ed-type">
+                <option value="talent">talent</option>
+                <option value="stat">stat</option>
+                <option value="act">act</option>
+                <option value="blitz">blitz</option>
+                <option value="aura">aura</option>
+                <option value="ability">ability</option>
+                <option value="subnode">subnode</option>
+                <option value="keystone">keystone</option>
+                <option value="keystone_mod">keystone_mod</option>
+                <option value="hub">hub</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field"><label>Display Name</label><input type="text" id="ed-name" /></div>
+            <div class="form-field"><label>Fallback Glyph</label><input type="text" id="ed-icon" maxlength="4" /></div>
+          </div>
+
+          <div class="form-field"><label>Icon Image URL</label><input type="text" id="ed-img" placeholder="https://..." /></div>
+
+          <div class="form-grid">
+            <div class="form-field"><label>X Coord</label><input type="number" step="0.1" id="ed-x" /></div>
+            <div class="form-field"><label>Y Coord</label><input type="number" step="0.1" id="ed-y" /></div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field"><label>Cost / Rank</label><input type="number" min="0" id="ed-cost" /></div>
+            <div class="form-field"><label>Max Rank</label><input type="number" min="1" id="ed-maxrank" /></div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field"><label>Exclusive Group</label><input type="text" id="ed-group" placeholder="e.g. acts_of_faith" /></div>
+            <div class="form-field"><label>Min Pts Gate</label><input type="number" min="0" id="ed-mingate" /></div>
+          </div>
+
+          <div class="check-row">
+            <label><input type="checkbox" id="ed-root" /> Entry Root</label>
+            <label><input type="checkbox" id="ed-auto" /> Auto-Active</label>
+          </div>
+
+          <div class="form-field"><label>Requires All (comma IDs)</label><input type="text" id="ed-reqall" /></div>
+          <div class="form-field"><label>Incompatible With (comma IDs)</label><input type="text" id="ed-incompat" /></div>
+          <div class="form-field"><label>Passive Stats (Stat: Value per line)</label><textarea id="ed-stats"></textarea></div>
+          <div class="form-field"><label>Tooltip Description</label><textarea id="ed-desc"></textarea></div>
+          <div class="form-field"><label>Mechanics / Notes</label><textarea id="ed-notes"></textarea></div>
+
+          <div style="display:flex; gap:8px; justify-content:space-between;">
+            <button id="btn-ed-apply" class="primary">Apply Changes</button>
+            <button id="btn-ed-delete" class="danger">Delete Node</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hint-bar">
+      <strong>Nav:</strong> Drag to pan &bull; Scroll to zoom &bull;
+      <strong>Play:</strong> Click toggle, Right-click remove, <strong>Shift+Click</strong> cascade.
+    </div>
+  </aside>
+</main>
+
+<div id="toast"></div>
+
+<dialog id="config-modal">
+  <h3 style="margin-top:0; color:var(--gold);">Tree Configuration JSON</h3>
+  <textarea id="config-textarea" spellcheck="false"></textarea>
+  <div class="modal-footer">
+    <span id="config-error" style="color:#ff9c99; font-size:0.79rem;"></span>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button id="btn-copy-config">Copy JSON</button>
+      <button id="btn-download-config">Download .json</button>
+      <button id="btn-close-modal">Cancel</button>
+      <button id="btn-apply-config" class="primary">Apply Config</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
