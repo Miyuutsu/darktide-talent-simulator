@@ -7,18 +7,18 @@
       "id": "melee",
       "label": "Melee Weapon",
       "options": [
-        "Novitiate Blade",
-        "Novitiate Blade & Shield",
-        "Mace of the Righteous",
         "Penitent Eviscerator",
-        "Chainsword",
-        "Combat Blade",
-        "Devil's Claw Sword",
         "Heavy Sword",
-        "Power Sword",
-        "Relic Blade",
+        "Novitiate Blade & Shield",
+        "Combat Axe",
+        "Assault Chainsword",
+        "Tactical Axe",
         "Shock Maul",
-        "Tactical Axe"
+        "Assault Chainaxe",
+        "Mace of the Righteous",
+        "Crusher",
+        "Heavy Eviscerator",
+        "Novitiate Blade"
       ]
     },
     {
@@ -26,17 +26,17 @@
       "label": "Ranged Weapon",
       "options": [
         "Stakethrower",
-        "Hand Flamer",
-        "Purgation Flamer",
-        "Bolt Pistol",
-        "Boltgun",
-        "Combat Shotgun",
-        "Double-Barrelled Shotgun",
         "Infantry Autogun",
+        "Shredder Autopistol",
+        "Combat Shotgun",
+        "Hand Flamer",
+        "Quickdraw Stub Revolver",
+        "Double-Barelled Shotgun",
         "Braced Autogun",
-        "Infantry Lasgun",
-        "Laspistol",
-        "Quickdraw Stub Revolver"
+        "Purgation Flamer",
+        "Vigilant Autogun",
+        "Huntsman's Shotgun",
+        "Meltagun"
       ]
     }
   ],
