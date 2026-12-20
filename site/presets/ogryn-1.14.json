@@ -1,0 +1,1515 @@
+{
+  "title": "Darktide — Ogryn",
+  "subtitle": "Synced from ogryn_tree.lua (layout v25)",
+  "maxPoints": 30,
+  "baseStats": {
+    "Health": 300,
+    "Toughness": 125,
+    "Wounds": 3,
+    "Stamina": 4,
+    "Crit Chance %": 2.5,
+    "Coherency Radius (m)": 8,
+    "Toughness DR %": 0,
+    "Damage Resistance %": 0,
+    "Melee Damage %": 0,
+    "Ammo Reserve %": 0,
+    "Reload Speed %": 0
+  },
+  "exclusiveGroups": {
+    "blitz": {
+      "label": "Blitz (Max 1)",
+      "max": 1
+    },
+    "combat": {
+      "label": "Combat (Max 1)",
+      "max": 1
+    },
+    "speshul_modifiers": {
+      "label": "Speshul Modifiers (Max 1)",
+      "max": 1
+    },
+    "taunt_1": {
+      "label": "Taunt 1 (Max 1)",
+      "max": 1
+    },
+    "aura": {
+      "label": "Aura (Max 1)",
+      "max": 1
+    },
+    "keystone": {
+      "label": "Keystone (Max 1)",
+      "max": 1
+    },
+    "hh_1": {
+      "label": "Hh 1 (Max 1)",
+      "max": 1
+    },
+    "blo_1": {
+      "label": "Blo 1 (Max 1)",
+      "max": 1
+    },
+    "hh_2": {
+      "label": "Hh 2 (Max 1)",
+      "max": 1
+    },
+    "blo_2": {
+      "label": "Blo 2 (Max 1)",
+      "max": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "name": "Ogryn Start",
+      "type": "hub",
+      "x": 4.7,
+      "y": 0.0,
+      "img": "icons/ogryn/start.png",
+      "cost": 0,
+      "isRoot": true,
+      "autoActive": true,
+      "description": "Starting node for Ogryn."
+    },
+    {
+      "id": "ogryn_grenade_friend_rock",
+      "name": "Big Friendly Rock",
+      "type": "blitz",
+      "x": 1.93,
+      "y": 5.05,
+      "img": "icons/ogryn/ogryn_grenade_friend_rock.png",
+      "exclusiveGroup": "blitz",
+      "description": "Toss a big rock or hunk of junk at a Single Enemy. Reduced effectiveness against Carapace Armoured Enemies and Unyielding Enemies. You pick up a new rock every 45s and can hold up to 4 rocks at a time.",
+      "notes": "Throws a projectile (rock) with a curving trajectory.\n\n• Max travel time: 2s (the rock disappears after this time if it didn't hit a target)\n• Max velocity: 60 (aimed), 50 (quick throw, underhand)\n• Suppression radius (on kill): 8m\n• Cleave (projectile): Does not cleave\n• Projectile impact damage: 1200 base damage (within 12m to the target); has damage falloff against Flak and Unyielding (starting at 12m to the target, reaching lowest damage at 35m and beyond); has instakill overrides for Gunners, Shotgunners, Dreg Rager, Corruptor, and all specials; direct impact damage is increased by 'rending' / 'brittleness', by Skullcrusher blessing debuff (while staggered), by Combat Stimm, and by buffs from Bash and Blast, Bulletstorm, Burst Limiter Override, Coward Culling (while suppressed), For the Lil'Uns, Hail of Fire, Heavyweight (against ogryns), No Hurting Friends!, Payback Time, Point-Bla"
+    },
+    {
+      "id": "ogryn_grenade_frag",
+      "name": "Frag Bomb",
+      "type": "blitz",
+      "x": 4.7,
+      "y": 5.05,
+      "img": "icons/ogryn/ogryn_grenade_frag.png",
+      "exclusiveGroup": "blitz",
+      "description": "Throw an Ogryn-sized (the only proper kind!) frag grenade with a 16m blast radius, dealing increased Damage at the centre. Human-sized, Non-Captain enemies, are always killed.",
+      "notes": "Throws a grenade that explodes.\n\n• Fuse time: 2s (thrown), 0.9s (after impact)\n• Max velocity: 32 (aimed), 22 (quick throw), 10 (underhand)\n• Explosion radius: 16m (max), 2m (epicenter)\n• Suppression radius (explosion): 25m\n• Impact damage: low damage on direct impact; has instakill override for Corruptor\n• Explosion damage: enemies inside epicenter will take more damage, enemies between epicenter and max radius will take less damage depending on distance; base damage epicenter: 1500, base damage between epicenter and max radius: 1250 (decreasing to 600 at max radius); has instakill overrides for all enemies except for enemy ogryns, monstrosities, and Captains/Twins; explosion damage is increased by 'rending' / 'brittleness', by Skullcrusher blessing debuff (while staggered), by Combat Stimm, and by buffs from Coward Culling (while suppressed), For the Lil'Uns, Heavyweight (against ogryn"
+    },
+    {
+      "id": "ogryn_box_explodes",
+      "name": "Bombs Away!",
+      "type": "blitz",
+      "x": 7.46,
+      "y": 5.05,
+      "img": "icons/ogryn/ogryn_box_explodes.png",
+      "exclusiveGroup": "blitz",
+      "description": "Throw a box of grenades with great strength and enthusiasm to deal high Damage to a Single Enemy.\n\nHitting an Enemy causes the box to break open, releasing 6 grenades around the target.",
+      "notes": "Starting version: (Big Box of Hurt)\nThrows a projectile (grenade box) with a curving trajectory.\n\n• Max travel time: 2s (the box disappears after this time if it didn't hit a target)\n• Max velocity: 60 (aimed), 50 (quick throw, underhand)\n• Suppression radius  (on kill): 8m\n• Cleave (projectile): Does not cleave\n• Projectile impact damage: 1850 base damage; no damage falloff; has instakill overrides for Gunners, Shotgunners, Dreg Rager, Scab Mauler, Mutants, Pox Hounds, Poxburster, Corruptor; direct impact damage is increased by 'rending' / 'brittleness', by Skullcrusher blessing debuff (while staggered), by Combat Stimm, and by buffs from Bash and Blast, Bulletstorm, Burst Limiter Override, Coward Culling (while suppressed), For the Lil'Uns, Hail of Fire, Heavyweight (against ogryns), No Hurting Friends!, Payback Time, Point-Blank Barrage, Reloaded and Ready, Soften Them Up, Trample, an"
+    },
+    {
+      "id": "ogryn_taunt_shout",
+      "name": "Loyal Protector",
+      "type": "ability",
+      "x": 4.7,
+      "y": 10.4,
+      "img": "icons/ogryn/ogryn_taunt_shout.png",
+      "exclusiveGroup": "combat",
+      "description": "Taunt Enemies within 12m, making them attack only you for 15s. The effect repeats after 3s, and after 6s.\n\nBase Cooldown: 50s",
+      "notes": "Releases a shout around Ogryn taunting enemies within range.\n\n• Holding the ability button shows taunt range; preview can be block-canceled\n• Shout radius: 12m\n• On activation, forces a light stagger on all enemies within radius for 1s\n• Taunt adds orange VFX to enemies' heads\n• Taunts enemies which forces them to exclusively attack Ogryn; enemies engaged in ranged combat are forced into melee combat (except Gunners and Reaper); Captains/Twins can be taunted, monstrosities may disregard the taunt eventually and switch targets\n• Automatically repeats the shout two more times after initial activation: after 3s and after 6s; the repeated shouts have the same effect on enemies as the initial one but do not force stagger; if an enemy is already taunted, the 15s duration of the taunt effect is refreshed\n• Loyal Protector's taunt duration (15s) cannot be overwritten by Attention Seeker's taunt"
+    },
+    {
+      "id": "ogryn_longer_charge",
+      "name": "Indomitable",
+      "type": "ability",
+      "x": 1.38,
+      "y": 11.0,
+      "img": "icons/ogryn/ogryn_longer_charge.png",
+      "exclusiveGroup": "combat",
+      "description": "Charge forward with great force, knocking back Enemies and Staggering them. Gain +25% Attack Speed and +25% Movement Speed for 5s. Charge is stopped on collision with Monstrosities.\n\nBase Cooldown: 25s",
+      "notes": "stat buffs: \nmelee_attack_speed\nmovement_speed\n\nCharge:\n• Cannot be activated while jumping or falling\n• Can be canceled by backwards movement input\n• Can slightly change direction while charging\n• While charging, puts Ogryn in is_dodging state and pushes enemies away, including monstrosities (unless frontal collision); direct impact hits deal no damage, only stagger\n• On charge end, creates a non-damaging explosion with a 2.5m radius in front of Ogryn that staggers enemies (significantly less stagger strength than the direct impact hit)\n• On charge end, increases melee weapon attack animation speed by 25% for 5s; stacks additively with related buff from Frenzied Blows, Just Getting Started, and Spray and Slay\n• On charge end, increases movement speed by 25% for 5s; stacks additively with Get Stuck In and Unstoppable Momentum\n\nStarting version: (Bull Rush)\n• Range: 12m\n• Stops at enemies"
+    },
+    {
+      "id": "ogryn_special_ammo",
+      "name": "Point-Blank Barrage",
+      "type": "ability",
+      "x": 8.01,
+      "y": 11.0,
+      "img": "icons/ogryn/ogryn_special_ammo.png",
+      "exclusiveGroup": "combat",
+      "description": "Swaps to and reloads your Ranged Weapon. You have +25% Rate of Fire, +65% Reload Speed, 50% Reduced Braced Movement Speed penalties, and gain +15% Close Range Damage for the next 12s. 50% of Ammo consumed while active is returned to your Reserve once finished.\n\nBase Cooldown: 60s",
+      "notes": "stat buffs: \nranged_attack_speed\nreload_speed\nalternate_fire_movement_speed_reduction_modifier\nweapon_action_movespeed_reduction_multiplier\ndamage_near\n\nUpon activation, forces a swap to ranged weapon and reloads automatically by transferring the required ammo from the ammo in reserve to the clip; if ammo in reserve is 0, the ranged weapon cannot be reloaded. This forced reload always procs Reloaded and Ready (even if the weapon's clip is full). \n\nAdditionally, grants the following buffs while the ranged weapon is wielded for 12s:\n• Increases ranged weapon attack animation speed by 25%; stacks additively with Heat of Battle, Just Getting Started and Celerity Stimm\n• Increases reload animation speed by 65%; stacks additively with reload speed buff from Keep Shooting, Pacemaker, weapon perks and blessings, and Celerity Stimm\n• Reduces applicable movement speed penalties from ranged weapons"
+    },
+    {
+      "id": "ogryn_melee_damage_coherency_improved",
+      "name": "Bonebreaker's Aura",
+      "type": "aura",
+      "x": 1.38,
+      "y": 13.97,
+      "img": "icons/ogryn/ogryn_melee_damage_coherency_improved.png",
+      "exclusiveGroup": "aura",
+      "description": "+X% Melee Attack Damage for you and Allies in Coherency.",
+      "notes": "stat buff: melee_damage\n\nIncreases the damage of melee attacks for Ogryn and allies who are in coherency with Ogryn. This also buffs the melee special actions of Grenadier Gauntlet (melee part), Kickback, Ripper Guns, Rumbler, Thugshot, and Twin-Linked Stubbers. Stacks additively with other related damage buffs, and multiplicatively with power level buffs. Does not stack with the same aura version of another Ogryn.\n\nStarting version: (Intimidating Presence)\n\nIncreases the damage of melee attacks by 7.5%.\n\nAugmented version: (Bonebreaker's Aura)\n\nIncreases the damage of melee attacks by 10%."
+    },
+    {
+      "id": "ogryn_toughness_regen_aura",
+      "name": "Stay Close!",
+      "type": "aura",
+      "x": 4.7,
+      "y": 13.97,
+      "img": "icons/ogryn/ogryn_toughness_regen_aura.png",
+      "exclusiveGroup": "aura",
+      "description": "+20% Toughness Replenishment for you and Allies in Coherency.",
+      "stats": {
+        "Toughness Replenishment %": 20
+      },
+      "notes": "stat buff: toughness_replenish_modifier\n\nIncreases the amount of any toughness replenished by melee kills, talents, and select weapon blessings (only Momentum) by 20% for Ogryn and allies who are in coherency with Ogryn; stacks additively with related buff from Feel No Pain (including Toughest!), Too Stubborn to Die, Sister Novitiate's Inspiring Aura, and with toughness replenishment debuffs like being in toxic gas. Does not apply to coherency toughness regeneration. Does not stack with the same aura of another Ogryn."
+    },
+    {
+      "id": "ogryn_damage_vs_suppressed_coherency",
+      "name": "Coward Culling",
+      "type": "aura",
+      "x": 8.01,
+      "y": 13.97,
+      "img": "icons/ogryn/ogryn_damage_vs_suppressed_coherency.png",
+      "exclusiveGroup": "aura",
+      "description": "+20% Damage against Suppressed Enemies for you and Allies in Coherency. +25% Suppression dealt.",
+      "notes": "stat buffs: \ndamage_vs_suppressed\nsuppression_dealt\n\nIncreases the amount of suppression dealt by 25% and any damage against enemies who are suppressed by 20% for Ogryn and allies who are in coherency with Ogryn. For Ogryn, the suppression buff stacks additively with related buff from Ceaseless Barrage weapon blessing; the damage buff stacks additively with other damage buffs, and multiplicatively with power level buffs. Does not stack with the same aura of another Ogryn.\n\nBreeds that can be suppressed: Armored Groaner, Groaner, Dreg Gunner, Dreg Stalker, Radio Operator, Reaper, Scab Gunner, Scab Shooter, Scab Stalker"
+    },
+    {
+      "id": "ogryn_replenish_rock_on_miss",
+      "name": "That One Didn't Count",
+      "type": "subnode",
+      "x": 1.96,
+      "y": 6.27,
+      "img": "icons/ogryn/ogryn_replenish_rock_on_miss.png",
+      "requiresAll": [
+        "ogryn_grenade_friend_rock"
+      ],
+      "description": "Big Friendly Rock Replenishes a Charge if you hit a Weakspot or hit no enemies. 5s Cooldown.",
+      "notes": "Instantly replenishes one rock if the thrown projectile hits an enemy weakspot or if the projectile did not hit any enemy during its lifetime; goes on cooldown for 5s if a rock has been replenished by the talent."
+    },
+    {
+      "id": "ogryn_big_box_of_hurt_more_bombs",
+      "name": "Bigger Box of Hurt",
+      "type": "subnode",
+      "x": 7.48,
+      "y": 6.27,
+      "img": "icons/ogryn/ogryn_big_box_of_hurt_more_bombs.png",
+      "requiresAll": [
+        "ogryn_box_explodes"
+      ],
+      "description": "+3 grenades released.",
+      "notes": "stat buff: ogryn_grenade_box_cluster_amount\n\nIncreases the amount of frag grenades dropped by the grenade box by 3, to a total of 9."
+    },
+    {
+      "id": "ogryn_charge_toughness",
+      "name": "Stomping Boots",
+      "type": "subnode",
+      "x": 0.0,
+      "y": 11.0,
+      "img": "icons/ogryn/ogryn_charge_toughness.png",
+      "requiresAll": [
+        "ogryn_longer_charge"
+      ],
+      "description": "Replenish +10% Toughness per Enemy Hit with Indomitable.",
+      "notes": "function: recover_percentage_toughness\n\nReplenishes 10% of maximum toughness for each enemy hit while charging. The effectiveness of this toughness replenishment is affected by Feel No Pain (including Toughest!), Stay Close!, Too Stubborn to Die, and certain player debuffs like toxic gas."
+    },
+    {
+      "id": "ogryn_ranged_stance_toughness_regen",
+      "name": "Bullet Bravado",
+      "type": "subnode",
+      "x": 9.39,
+      "y": 11.0,
+      "img": "icons/ogryn/ogryn_ranged_stance_toughness_regen.png",
+      "requiresAll": [
+        "ogryn_special_ammo"
+      ],
+      "description": "While Point-Blank Barrage is active, Replenish +2.5% Toughness for every shot fired and +15% Toughness on each reload.",
+      "notes": "function: recover_percentage_toughness\n\nReplenishes 2.5% of maximum toughness per single shot fired. If a shooting action entails multiple shots (e.g. Ripper Gun left-clicks), each shot fired during this action will trigger the replenishment.\n\nAlso replenishes 15% of maximum toughness per reload. The forced reload upon activating Point-Blank Barrage always triggers this replenishment.\n\nThe effectiveness of this toughness replenishment is affected by Feel No Pain (including Toughest!), Stay Close!, Too Stubborn to Die, and certain player debuffs like toxic gas."
+    },
+    {
+      "id": "ogryn_special_ammo_armor_pen",
+      "name": "Hail of Fire",
+      "type": "subnode",
+      "x": 10.5,
+      "y": 11.0,
+      "img": "icons/ogryn/ogryn_special_ammo_armor_pen.png",
+      "exclusiveGroup": "speshul_modifiers",
+      "requiresAll": [
+        "ogryn_special_ammo"
+      ],
+      "description": "+15% Rending and +15% Damage to your Ranged Attacks while Point-Blank Barrage is active.",
+      "notes": "stat buffs: \nranged_rending_multiplier\nranged_damage\n\nGrants 15% rending to ranged attacks (including explosions created by Grenadier Gauntlet and Rumbler) boosting damage against armor types Carapace, Flak, Maniac, Unyielding; only affects Ogryn's own damage; stacks additively with other rending buffs, including rending debuffs that are applied to enemies ('brittleness').\n\nAlso increases the damage of ranged attacks by 15% (including explosions created by ranged weapons); stacks additively with other related damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "ogryn_taunt_restore_toughness",
+      "name": "No Pain!",
+      "type": "subnode",
+      "x": 4.7,
+      "y": 11.59,
+      "img": "icons/ogryn/ogryn_taunt_restore_toughness.png",
+      "requiresAll": [
+        "ogryn_taunt_shout"
+      ],
+      "description": "Loyal Protector and its Repeats, Replenish 10% Toughness and an additional 0.5% each 1s per enemy affected, up to 10%, for 3s.",
+      "notes": "function: recover_percentage_toughness\n\nWhenever a shout is released, immediately replenishes 10% of maximum toughness.\n\nAdditionally, any enemy hit by Loyal Protector's shouts grants stacks (up to 20); stacks last for 3.25s and can be refreshed during active duration by the repeating shouts. Per stack, replenishes 0.5% of maximum toughness per second.\n\nThe effectiveness of this talent's toughness replenishment is affected by Feel No Pain (including Toughest!), Stay Close!, Too Stubborn to Die, and certain player debuffs like toxic gas."
+    },
+    {
+      "id": "ogryn_charge_applies_bleed",
+      "name": "Pulverise",
+      "type": "subnode",
+      "x": 0.55,
+      "y": 11.89,
+      "img": "icons/ogryn/ogryn_charge_applies_bleed.png",
+      "requiresAll": [
+        "ogryn_longer_charge"
+      ],
+      "description": "Apply 5 stacks of Bleed on Enemies hit by Indomitable.",
+      "notes": "Applies 5 Bleed stacks to all enemies touched while charging. Can apply Bleed through Bulwark/Vanguards shields and Captains/Twins void shield. \n\nFor details on Bleed, see 'Damage over Time Effects' section.\n\nBleed damage is increased by 'rending' / 'brittleness', by perks of currently wielded weapons, by Combat Stimm, and by the following buffs from:"
+    },
+    {
+      "id": "ogryn_charge_trample",
+      "name": "Trample",
+      "type": "subnode",
+      "x": 2.21,
+      "y": 11.89,
+      "img": "icons/ogryn/ogryn_charge_trample.png",
+      "requiresAll": [
+        "ogryn_longer_charge"
+      ],
+      "description": "For each Enemy hit by Bull Rush you gain a Stack of Trample. Trample increases Base Damage by +2.5% for 10s. Max Stacks 20.",
+      "notes": "stat buff: damage\n\nPer stack, increases any damage by 2.5% (up to +50%) for 8s; stacks additively with other damage buffs, and multiplicatively with power level buffs. Generates 1 stack per enemy touched while charging (up to 20); on charge end, Indomitable's stagger explosion also generates stacks separately for each enemy hit by it."
+    },
+    {
+      "id": "ogryn_taunt_damage_taken_increase",
+      "name": "Valuable Distraction",
+      "type": "subnode",
+      "x": 3.87,
+      "y": 11.89,
+      "img": "icons/ogryn/ogryn_taunt_damage_taken_increase.png",
+      "exclusiveGroup": "taunt_1",
+      "requiresAll": [
+        "ogryn_taunt_shout"
+      ],
+      "description": "Enemies affected by Loyal Protector take +20% Base Damage from all sources.",
+      "notes": "stat buff: damage_taken_multiplier\n\nEnables the shout to apply a debuff to all taunted enemies that increases all their damage taken by 20% for 15s; duration can be refreshed by repeated shouts. Stacks multiplicatively with damage taken debuffs from Hard Knocks, Soften Them Up, the Pickaxe special action (10%) and others, with damage buffs and with power level buffs. Does not stack with the same talent from another Ogryn. Enemies taunted by the means of Attention Seeker do not get this debuff."
+    },
+    {
+      "id": "ogryn_taunt_staggers_reduce_cooldown",
+      "name": "Go Again!",
+      "type": "subnode",
+      "x": 5.53,
+      "y": 11.89,
+      "img": "icons/ogryn/ogryn_taunt_staggers_reduce_cooldown.png",
+      "exclusiveGroup": "taunt_1",
+      "requiresAll": [
+        "ogryn_taunt_shout"
+      ],
+      "description": "Staggering an Enemy replenishes 1.5% Cooldown of your Loyal Protector.",
+      "notes": "function: restore_ability_charge_percentage\n\nHits with melee attacks, pushes, and Ogryn's innate dodge-stagger that successfully stagger the target (including hits against already staggered targets) reduce the remaining ability cooldown of Loyal Protector by 1.5% (i.e. by 0.75s by default); has an internal cooldown of 0.1s. Also procs on melee special actions of Grenadier Gauntlet (melee part), Kickback, Ripper Guns, Rumbler, Thugshot, and Twin-Linked Stubbers. \n\nProcs separately from the remaining cooldown reduction effects of Bruiser, Maximum Firepower, and Concentration Stimm. This talent's percentage-based cooldown reduction is not modified by curio stat Combat Ability Regeneration which only increases the base regen rate of a combat ability."
+    },
+    {
+      "id": "ogryn_special_ammo_fire_shots",
+      "name": "Light 'em Up",
+      "type": "subnode",
+      "x": 10.22,
+      "y": 11.89,
+      "img": "icons/ogryn/ogryn_special_ammo_fire_shots.png",
+      "exclusiveGroup": "speshul_modifiers",
+      "requiresAll": [
+        "ogryn_special_ammo"
+      ],
+      "description": "Ranged Attacks apply 4 Stacks of Burn while Point-Blank Barrage is active. Max Stacks 16.",
+      "notes": "Ranged attacks (including rock and grenade throw direct impact hits and explosions created by ranged weapons) apply 4 stacks of Burn per hit to enemies, up to 16 max Burn stacks on a target. Can apply Burn through shields.\n\nFor details on Burn, see 'Damage over Time Effects' section.\n\nBurn damage is increased by 'rending' / 'brittleness', by perks of currently wielded weapons, by Combat Stimm, and by the following buffs from:"
+    },
+    {
+      "id": "ogryn_targets_recieve_damage_taken_increase_debuff",
+      "name": "Soften Them Up",
+      "type": "talent",
+      "x": 3.04,
+      "y": 1.49,
+      "img": "icons/ogryn/ogryn_targets_recieve_damage_taken_increase_debuff.png",
+      "description": "Enemies damaged by your Melee Attacks take +15% more Damage for 5 seconds.",
+      "notes": "stat buff: damage_taken_modifier\n\nDamaging melee attacks apply a debuff to enemies that increases all their damage taken by 15% for 5s; can be refreshed during active duration. Does not stack with the same talent from another Ogryn. Can also be applied with melee special actions of Grenadier Gauntlet (melee part), Kickback, Ripper Guns, Rumbler, Thugshot, and Twin-Linked Stubbers. \n\nThe debuff stacks additively with the damage taken debuffs from Hard Knocks, the Pickaxe special action (+10%), Arbitrator's Target the Weak, Hive Scum's Virulent Strain, and Skitarius' Artificer Servo-Skull / Servo-Skull; and multiplicatively with Valuable Distraction and other damage taken debuffs. During calculation, stacks multiplicatively with damage buffs and power level buffs."
+    },
+    {
+      "id": "ogryn_more_hits_more_damage",
+      "name": "Furious",
+      "type": "talent",
+      "x": 4.14,
+      "y": 1.49,
+      "img": "icons/ogryn/ogryn_more_hits_more_damage.png",
+      "description": "For each Enemy you hit during the same Melee Attack, gain +3% Damage on your next Melee Attack.",
+      "notes": "stat buff: melee_damage\n\nHitting enemies with a melee attack grants stacks (up to 10); stacks last until next melee attack and are consumed even if the melee attack hits nothing. Per stack, increases melee damage by 3% (up to +30%); stacks additively with other related damage buffs, and multiplicatively with power level buffs. \n\nMelee special actions of Grenadier Gauntlet (melee part), Kickback, Ripper Guns, Rumbler, Thugshot, and Twin-Linked Stubbers can also proc this talent."
+    },
+    {
+      "id": "ogryn_toughness_while_bracing",
+      "name": "Steady Grip",
+      "type": "talent",
+      "x": 5.25,
+      "y": 1.49,
+      "img": "icons/ogryn/ogryn_toughness_while_bracing.png",
+      "description": "+12.5% Toughness Regeneration while bracing or shooting your Ranged Weapon.",
+      "notes": "function: recover_percentage_toughness\n\nReplenishes 12.5% of maximum toughness per second while bracing and while actively shooting from hip; does not interact with coherency toughness regeneration. Bracing, in this talent's case, refers to using a weapon's alt fire, like zooming or firing when zoomed in.\n\nThe effectiveness of this toughness replenishment is affected by Feel No Pain (including Toughest!), Stay Close!, Too Stubborn to Die, and certain player debuffs like toxic gas."
+    },
+    {
+      "id": "ogryn_revenge_damage",
+      "name": "Payback Time",
+      "type": "talent",
+      "x": 6.36,
+      "y": 1.49,
+      "img": "icons/ogryn/ogryn_revenge_damage.png",
+      "description": "+15% Damage for 5s after a Successful Dodge, or being Hit by an Attack.",
+      "notes": "stat buff: damage\n\nIncreases any damage by 15% for 5s; can be refreshed during active duration. Stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\nProcs on taking a melee hit, on blocking a melee hit, and on successfully dodging enemy melee or ranged attacks (except Gunners, Reaper, Sniper), and disabler attacks (Pox Hound jump, Trapper net, Mutant grab). 'Successful dodge' means dodging an enemy attack that is locked on the player with an appropriately timed dodge or sliding action."
+    },
+    {
+      "id": "ogryn_single_heavy_toughness",
+      "name": "Smash 'Em!",
+      "type": "talent",
+      "x": 2.49,
+      "y": 2.67,
+      "img": "icons/ogryn/ogryn_single_heavy_toughness.png",
+      "description": "Replenish 5% Toughness after hitting a single Enemy with a Melee Attack. Increased to 15% Toughness if it is a Heavy Attack.",
+      "notes": "function: recover_percentage_toughness\n\nHitting exactly one enemy with a light melee attack replenishes 5% of maximum toughness; for heavy melee attacks, replenishes 15% of maximum toughness instead. The melee special actions of Grenadier Gauntlet (melee part), Kickback, Ripper Guns, Rumbler, Thugshot, and Twin-Linked Stubbers are considered heavy attacks.\n\nIf the hit enemy dies, the toughness amount replenished from the talent is added to Ogryn's base 5% of maximum toughness gained on melee kill. For example, with 90 max toughness, hitting one target with a heavy melee attack and if the attacked enemy dies, Ogryn would replenish 90×(0.15+0.05)=18 toughness.\n\nThe effectiveness of this toughness replenishment is affected by Feel No Pain (including Toughest!), Stay Close!, Too Stubborn to Die, and certain player debuffs like toxic gas."
+    },
+    {
+      "id": "ogryn_multi_heavy_toughness",
+      "name": "The Best Defence",
+      "type": "talent",
+      "x": 3.87,
+      "y": 2.67,
+      "img": "icons/ogryn/ogryn_multi_heavy_toughness.png",
+      "description": "Replenish 5% Toughness after hitting multiple Enemies with a single Melee Attack. This is increased to 15% on Heavy Melee Attack.",
+      "notes": "function: recover_percentage_toughness\n\nHitting at least two or more enemies with a light melee attack replenishes 5% of maximum toughness; for heavy melee attacks, replenishes 15% of maximum toughness instead. The melee special actions of Grenadier Gauntlet (melee part), Kickback, Ripper Guns, Rumbler, Thugshot, and Twin-Linked Stubbers are considered heavy attacks.\n\nIf one of the hit enemies dies, the toughness amount replenished from the talent is added to Ogryn's base 5% of maximum toughness gained on melee kill. For example, with 140 max toughness, hitting five targets with a heavy melee attack and if two of the attacked targets die, Ogryn would replenish 140×(0.15+0.05+0.05)=35 toughness. \n\nThe effectiveness of this toughness replenishment is affected by Feel No Pain (including Toughest!), Stay Close!, Too Stubborn to Die, and certain player debuffs like toxic gas."
+    },
+    {
+      "id": "ogryn_reload_speed_on_empty",
+      "name": "Keep Shooting",
+      "type": "talent",
+      "x": 5.53,
+      "y": 2.67,
+      "img": "icons/ogryn/ogryn_reload_speed_on_empty.png",
+      "description": "+20% Reload Speed when reloading an Empty Clip.",
+      "notes": "stat buff: reload_speed\n\nIf current ammo in clip is 0, reload animation speed is increased by 20%; stacks additively with reload speed buff from Pacemaker, Point-Blank Barrage, weapon perks and blessings, and Celerity Stimm."
+    },
+    {
+      "id": "ogryn_increased_coherency_toughness",
+      "name": "Lynchpin",
+      "type": "talent",
+      "x": 6.91,
+      "y": 2.67,
+      "img": "icons/ogryn/ogryn_increased_coherency_toughness.png",
+      "description": "+100% Coherency Toughness Regeneration.",
+      "notes": "stat buff: toughness_regen_rate_modifier\n\nIncreases Ogryn's base amount of toughness regenerated from coherency by 100%. Stacks additively with Toughness Regeneration Speed from curios."
+    },
+    {
+      "id": "ogryn_ogryn_killer",
+      "name": "Heavyweight",
+      "type": "talent",
+      "x": 4.7,
+      "y": 3.86,
+      "img": "icons/ogryn/ogryn_ogryn_killer.png",
+      "description": "+30% Damage against Bulwarks, Crushers, Plague Ogryns and Reapers. Also receive +30% Damage Reduction against the same.",
+      "notes": "stat buffs: \ndamage_vs_ogryn\ndamage_vs_chaos_plague_ogryn\nogryn_damage_taken_multiplier\ndamage_taken_by_chaos_plague_ogryn_multiplier\n\nIncreases any damage against Bulwark, Crusher, Pack Master, Plague Ogryn, and Reaper by 30%; stacks additively with other damage buffs, and multiplicatively with power level buffs. \n\nAlso reduces both toughness and health damage taken from Bulwark, Crusher, Pack Master, Plague Ogryn, and Reaper by 30%; stacks multiplicatively with other damage reduction buffs."
+    },
+    {
+      "id": "base_toughness_damage_reduction_node_buff_medium_1",
+      "name": "Toughness Damage Reduction",
+      "type": "stat",
+      "x": 4.7,
+      "y": 6.24,
+      "img": "icons/ogryn/base_toughness_damage_reduction_node_buff_medium_1.png",
+      "description": "+10% Toughness Damage Reduction.",
+      "stats": {
+        "Toughness DR %": 10
+      },
+      "notes": "stat buff: toughness_damage_taken_modifier\n\nGrants 10% toughness damage reduction. Stacks multiplicatively with other damage reduction buffs.\n\nAvailability on tree: 1"
+    },
+    {
+      "id": "ogryn_melee_attacks_give_mtdr",
+      "name": "Focused Fighter",
+      "type": "talent",
+      "x": 2.49,
+      "y": 7.73,
+      "img": "icons/ogryn/ogryn_melee_attacks_give_mtdr.png",
+      "description": "+4% Damage Resistance from Melee Attacks on Successful Melee Attack. Stacks 5 times. Stacks are removed upon taking Damage from a Melee Attack.",
+      "notes": "stat buff: melee_damage_taken_multiplier\n\nAny melee hit grants stacks (up to 5); generates one stack per swing. Stacks last until consumed by taking a damaging melee hit; stacks are not consumed by taking damage from ranged attacks or by taking damage from ground fire, Nurgle slime, or toxic gas.\n\nPer stack, reduces both toughness and health damage taken from melee attacks by 4%; the buff stacks multiplicatively with itself, up to ~18.5% melee damage reduction at max stacks (1-0.96⁵=0.1846), and with other damage reduction buffs."
+    },
+    {
+      "id": "ogryn_damage_reduction_on_high_stamina",
+      "name": "Pumped Up",
+      "type": "talent",
+      "x": 3.87,
+      "y": 7.73,
+      "img": "icons/ogryn/ogryn_damage_reduction_on_high_stamina.png",
+      "description": "+12.5% Damage Resistance while above 75% Stamina.",
+      "notes": "stat buff: damage_taken_multiplier\n\nWhile above 75% of maximum stamina, reduces both toughness and health damage taken by 12.5%; stacks multiplicatively with other damage reduction buffs."
+    },
+    {
+      "id": "ogryn_corruption_resistance",
+      "name": "Simple Minded",
+      "type": "talent",
+      "x": 5.53,
+      "y": 7.73,
+      "img": "icons/ogryn/ogryn_corruption_resistance.png",
+      "description": "+40% Corruption Resistance.",
+      "stats": {
+        "Corruption Resistance %": 40
+      },
+      "notes": "stat buff: corruption_taken_multiplier\n\nReduces corruption damage taken from any enemy source that is dealing corruption damage by 40%; this includes Poxburster explosion, toxic gas, Poxwalker melee attacks, Pox Hound pounce, Beast of Nurgle vomit/slime/consumed, Daemonhost, grimoires, radiation (Expeditions mode), etc. Stacks multiplicatively with Corruption Resistance from curios, and other damage reduction buffs."
+    },
+    {
+      "id": "ogryn_bracing_reduces_damage_taken",
+      "name": "Mobile Emplacement",
+      "type": "talent",
+      "x": 6.91,
+      "y": 7.73,
+      "img": "icons/ogryn/ogryn_bracing_reduces_damage_taken.png",
+      "description": "You take 25% reduced Damage while bracing or shooting a Ranged Weapon.",
+      "notes": "stat buff: damage_taken_multiplier\n\nReduces both toughness and health damage taken by 25% while bracing or while actively shooting from hip; stacks multiplicatively with other damage reduction buffs. Bracing, in this talent's case, refers to using a weapon's alt fire, like zooming or firing when zoomed in."
+    },
+    {
+      "id": "ogryn_damage_reduction_after_elite_kill",
+      "name": "Strongman",
+      "type": "talent",
+      "x": 3.87,
+      "y": 8.92,
+      "img": "icons/ogryn/ogryn_damage_reduction_after_elite_kill.png",
+      "description": "+10% Damage Resistance on Elite Kill or Special Kill. Lasts 5s.",
+      "notes": "stat buff: damage_taken_multiplier\n\nKilling an elite or special reduces both toughness and health damage taken by 10% for 5s; stacks multiplicatively with other damage reduction buffs."
+    },
+    {
+      "id": "ogryn_ranged_damage_immunity",
+      "name": "Can't Hit Me...Again",
+      "type": "talent",
+      "x": 5.53,
+      "y": 8.92,
+      "img": "icons/ogryn/ogryn_ranged_damage_immunity.png",
+      "description": "+20% Damage Resistance vs Ranged for 2.5s after getting hit by a Ranged Attack. 4s Cooldown.",
+      "notes": "stat buff: ranged_damage_taken_multiplier\n\nAfter taking a damaging ranged hit (including hits by Beast of Nurgle vomit, Flamers' direct fire hits, and Bombers' grenade direct impact), reduces both toughness and health damage taken by ranged attacks by 20% for 2.5s before this effect goes on cooldown for 4s; stacks multiplicatively with other damage reduction buffs. The damage of the ranged hit that procs the talent does not get reduced."
+    },
+    {
+      "id": "ogryn_weakspot_damage",
+      "name": "Strike True",
+      "type": "talent",
+      "x": 1.38,
+      "y": 12.78,
+      "img": "icons/ogryn/ogryn_weakspot_damage.png",
+      "description": "+10% Melee Weakspot Strength",
+      "notes": "stat buff: melee_weakspot_power_modifier\n\nIncreases the power level of melee attacks against weakspots; also applies to melee special actions of ranged weapons. Stacks additively with other related power level buffs, and multiplicatively with damage buffs.\n\n'Power level buffs' increase the base power of attacks which benefits damage, stagger, and cleave (where applicable)."
+    },
+    {
+      "id": "ogryn_melee_stagger",
+      "name": "Slam",
+      "type": "talent",
+      "x": 4.7,
+      "y": 12.78,
+      "img": "icons/ogryn/ogryn_melee_stagger.png",
+      "description": "+25% Impact bonus on Melee Attacks. Staggering an enemy with a Melee Attack replenishes 5% Stamina. 0.75s Cooldown.",
+      "notes": "stat buff: melee_impact_modifier\n\nfunction: add_stamina_percent\n\nThis talent does two things:\n\n(1) Increases melee stagger strength by 25%; stacks additively with Crunch!, Impactful, and other related stagger buffs from weapon blessings, and multiplicatively with power level buffs.\n\n(2) Staggering enemies with melee attacks (including hits against already staggered targets), pushes, Indomitable / Bull Rush, or Ogryn's innate dodge-stagger replenishes 5% of maximum stamina; has an internal cooldown of 0.75s."
+    },
+    {
+      "id": "ogryn_increased_ammo_reserve",
+      "name": "Ammo Stash",
+      "type": "talent",
+      "x": 8.01,
+      "y": 12.78,
+      "img": "icons/ogryn/ogryn_increased_ammo_reserve.png",
+      "description": "Increase your ammo reserve by +25%.",
+      "notes": "stat buff: ammo_reserve_capacity\n\nIncreases Ogryn's maximum ammo in reserve by 25%, rounds down."
+    },
+    {
+      "id": "ogryn_melee_damage_after_heavy",
+      "name": "Beat Them Back",
+      "type": "talent",
+      "x": 0.28,
+      "y": 13.97,
+      "img": "icons/ogryn/ogryn_melee_damage_after_heavy.png",
+      "description": "+15% Melee Damage on Successful Heavy Melee Attack. Lasts 5s.",
+      "notes": "stat buff: melee_damage\n\nAfter hitting an enemy with a heavy melee attack, increases the damage of melee attacks by 15% for 5s; can be refreshed during active duration; stacks additively with other related damage buffs, and multiplicatively with power level buffs.\n\nCan also be procced by melee weapon specials of ranged weapons: The melee special actions of Grenadier Gauntlet (melee part), Kickback, Ripper Guns, Rumbler, Thugshot, and Twin-Linked Stubbers are considered heavy attacks."
+    },
+    {
+      "id": "ogryn_heavy_bleeds",
+      "name": "Batter",
+      "type": "talent",
+      "x": 2.49,
+      "y": 13.97,
+      "img": "icons/ogryn/ogryn_heavy_bleeds.png",
+      "description": "Inflict +1 Stacks of Bleed on Melee Hit. Increased to +4 on Heavy Melee Hit.",
+      "notes": "Hitting enemies with light melee attacks applies 1 stack of Bleed; heavy melee attacks apply 4 stacks; up to 16 max Bleed stacks on a target. Can't apply Bleed through shields. The melee special actions of Grenadier Gauntlet (melee part), Kickback, Ripper Guns, Rumbler, Thugshot, and Twin-Linked Stubbers are considered heavy attacks.\n\nFor details on Bleed, see 'Damage over Time Effects' section.\n\nBleed damage is increased by 'rending' / 'brittleness', by perks of currently wielded weapons, by Combat Stimm, and by the following buffs from:"
+    },
+    {
+      "id": "ogryn_pushing_applies_brittleness",
+      "name": "Brutish Strength",
+      "type": "talent",
+      "x": 3.59,
+      "y": 13.97,
+      "img": "icons/ogryn/ogryn_pushing_applies_brittleness.png",
+      "description": "4 Stacks of Brittleness on Push.",
+      "notes": "stat buff: rending_multiplier\n\nPushing enemies applies 4 rending debuff stacks ('brittleness') to enemies boosting damage against armor types Carapace, Flak, Maniac, Unyielding (including damage of explosions and DoTs). The push action does not need to stagger the enemy (procs against monstrosities, Bulwark/Vanguards shields, Captains/Twins void shield).\n\nEach stack applies 2.5% rending (up to 40% max at 16 stacks), lasts 5s, and can be refreshed during active duration. Stacks additively with other rending debuffs ('brittleness'), and with rending buffs that only boost a character's own damage ('rending').\n\nThe following table lists all rending debuffs that are currently in the game. They stack separately with each other in regard to the maximum amount of rending on a target (100%):"
+    },
+    {
+      "id": "ogryn_protect_allies",
+      "name": "For the Lil'Uns",
+      "type": "talent",
+      "x": 5.8,
+      "y": 13.97,
+      "img": "icons/ogryn/ogryn_protect_allies.png",
+      "description": "On Ally getting Toughness Broken, gain +10% Strength, and +25% Toughness Damage Reduction for 10s. 20s Cooldown.\n\nOn Ally getting Knocked Down, gain Stun Immunity, and +25% Revive Speed for 10s.",
+      "notes": "buff keyword: stun_immune\n\nstat buffs: \npower_level_modifier\ntoughness_damage_taken_multiplier\nrevive_speed_modifier\n\nIf not on cooldown and if an ally's toughness reaches 0, does two things for 10s:\n\n(1) Increases the power level of melee and ranged attacks, explosions, and DoTs by 10%; stacks additively with other power level buffs, and multiplicatively with damage buffs. 'Power level buffs' increase the base power of attacks which benefits damage, stagger, and cleave (where applicable).\n\n(2) Reduces toughness damage taken by 25%; stacks multiplicatively with other damage reduction buffs.\n\nIf an ally is knocked down anytime, does two things for 10s:\n\n(1) Grants Ogryn immunity to stuns from both melee and ranged attacks.\n\n(2) Increases Ogryn's interaction speed by 25% when reviving knocked down allies, rescuing respawned allies, pulling allies up from ledges, or freeing allies from nets"
+    },
+    {
+      "id": "ogryn_drain_stamina_for_handling",
+      "name": "Concentrate",
+      "type": "talent",
+      "x": 6.91,
+      "y": 13.97,
+      "img": "icons/ogryn/ogryn_drain_stamina_for_handling.png",
+      "description": "+60% Sway Reduction, +20% Spread Reduction, and +15% Recoil Reduction while bracing your Ranged Weapon, but lose 0.5 Stamina per second.",
+      "notes": "stat buffs: \nsway_modifier\nspread_modifier\nrecoil_modifier\n\nWhile aiming down sights and having more than 0 stamina, grants 60% sway reduction, 20% spread reduction, and 15% recoil reduction; the spread reduction stacks additively with the related buff from Run 'n' Gun weapon blessing (Kickback).\n\nWhile aiming down sights, drains 0.5 stamina per second. The stamina cost reduction buff from Celerity Stimm reduces this drain effect. When stamina reaches 0, the talent loses its effect."
+    },
+    {
+      "id": "ogryn_explosions_burn",
+      "name": "Fire Away",
+      "type": "talent",
+      "x": 9.12,
+      "y": 13.97,
+      "img": "icons/ogryn/ogryn_explosions_burn.png",
+      "description": "Your Explosions apply 1 Stack(s) of Burn. 2 Stack(s) if close range. Max Stacks 8.",
+      "notes": "Damaging explosions created by Ogryn apply Burn to enemies. Targets within the epicenter radius of the explosion receive 2 stacks of Burn, targets between the epicenter radius and the outer maximum radius of the explosion receive 1 stack of Burn; up to 8 max Burn stacks on a target. Can apply Burn through Bulwark/Vanguards shields, cannot through Captains/Twins void shield.\n\nFor details on Burn, see 'Damage over Time Effects' section.\n\n* 80% Blast Radius stat\n** 80% Power Output stat"
+    },
+    {
+      "id": "ogryn_stacking_attack_speed",
+      "name": "Frenzied Blows",
+      "type": "talent",
+      "x": 1.38,
+      "y": 15.16,
+      "img": "icons/ogryn/ogryn_stacking_attack_speed.png",
+      "description": "+2.5% Melee Attack Speed on Chained Hit for 5s. Stacks 5 times.",
+      "notes": "stat buff: melee_attack_speed\n\nChained hits grant stacks (up to 5); generates one stack per swing; stacks last 5s and can be refreshed during active duration. Per stack, increases melee weapon attack animation speed by 2.5% (up to +12.5%); stacks additively with related buff from Indomitable / Bull Rush, Just Getting Started, Spray and Slay, and Celerity Stimm.\n\n'Chained hit' refers to the continuous chaining of, in this talent's case, at least two attacks against targets. Can be any target, does not need to be the same target. The first stack is generated on the second hit; also procs on non-damaging hits against Bulwark shield or Captains/Twins void shield. Missing an attack clears the current chain and removes all stacks."
+    },
+    {
+      "id": "ogryn_ally_elite_kills_grant_cooldown",
+      "name": "Bruiser",
+      "type": "talent",
+      "x": 4.7,
+      "y": 15.16,
+      "img": "icons/ogryn/ogryn_ally_elite_kills_grant_cooldown.png",
+      "description": "+50% Ability Cooldown Regeneration for 4s after you or an Ally in Coherency kill an Elite Enemy.",
+      "notes": "function: restore_ability_resource\n\nWhen an elite is killed by Ogryn or by an ally who is in coherency with Ogryn, reduces Ogryn's remaining ability cooldown by 0.5s per second for 4 seconds in addition to Ogryn's base combat ability cooldown rate of 1s per second. This results in a total cooldown reduction of 6s per proc by default (4s from base rate + 4×0.5s from talent). Can be refreshed during active duration.\n\nProcs separately from the base regen rate increase of curio stat Combat Ability Regeneration and the remaining cooldown reduction effects of Go Again! (1.5% per proc), Maximum Firepower (1s per second), and Concentration Stimm (3s per second)."
+    },
+    {
+      "id": "ogryn_reloading_grants_damage",
+      "name": "Reloaded and Ready",
+      "type": "talent",
+      "x": 8.01,
+      "y": 15.16,
+      "img": "icons/ogryn/ogryn_reloading_grants_damage.png",
+      "description": "+15% Ranged Damage for 8s on reload.",
+      "notes": "stat buff: ranged_damage\n\nAfter reloading, increases the damage of ranged attacks (including explosions created by Grenadier Gauntlet and Rumbler) by 15% for 8s; stacks additively with other related damage buffs, and multiplicatively with power level buffs.\n\nThe forced reload of Point-Blank Barrage procs this talent (even if the weapon's clip is full)."
+    },
+    {
+      "id": "ogryn_fully_charged_attacks_gain_damage_and_stagger",
+      "name": "Crunch!",
+      "type": "talent",
+      "x": 0.28,
+      "y": 16.05,
+      "img": "icons/ogryn/ogryn_fully_charged_attacks_gain_damage_and_stagger.png",
+      "description": "Up to +30% Damage bonus & +30% Impact bonus to your charged Melee Attack, based on charge time.",
+      "notes": "stat buffs: \nmelee_damage\nmelee_impact_modifier\n\nWhile charging heavy melee attacks, grants stacks (up to 4) every 0.25s or every 0.2s (Pickaxes only). The intervals in which stacks are generated are unaffected by attack speed buffs. \n\nPer stack, increases melee damage by 7.5% (up to +30%) and melee stagger strength by 7.5% (up to +30%); stacks additively with other related damage buffs and stagger buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "ogryn_toughness_on_low_health",
+      "name": "Too Stubborn to Die",
+      "type": "talent",
+      "x": 2.49,
+      "y": 16.05,
+      "img": "icons/ogryn/ogryn_toughness_on_low_health.png",
+      "description": "+100% Toughness Replenishment while below 50% Health.",
+      "notes": "stat buff: toughness_replenish_modifier\n\nWhen below 50% of maximum health, doubles the amount of any toughness replenished by melee kills, talents, and select weapon blessings (only Momentum); stacks additively with related buff from Feel No Pain (including Toughest!), Stay Close!, Sister Novitiate's Inspiring Aura, and with toughness replenishment debuffs like being in toxic gas. Does not apply to coherency toughness regeneration."
+    },
+    {
+      "id": "ogryn_blocking_ranged_taunts",
+      "name": "Attention Seeker",
+      "type": "talent",
+      "x": 3.59,
+      "y": 16.05,
+      "img": "icons/ogryn/ogryn_blocking_ranged_taunts.png",
+      "description": "Blocking or Pushing Enemies Taunts them for 8s.",
+      "notes": "Pushing enemies, blocking enemy melee attacks or blocking enemy ranged attacks (shield only) taunts enemies which forces them to attack Ogryn. This talent's taunt effect does not proc against enemies with the monster tag.\n\nTaunting ranged enemies forces them into melee combat (except Gunners and Reapers). Taunted enemies are visually highlighted (orange VFX). The taunt lasts 8s; cannot be refreshed during active duration. Loyal Protector overwrites this talent's taunt duration applying its own 15s duration. When Ogryn gets disabled, the taunt effect is removed from any disabler enemy (Pox Hounds, Mutants, Trapper) that have been taunted by Ogryn before."
+    },
+    {
+      "id": "ogryn_block_all_attacks",
+      "name": "Unbreakable",
+      "type": "talent",
+      "x": 5.8,
+      "y": 16.05,
+      "img": "icons/ogryn/ogryn_block_all_attacks.png",
+      "description": "Your Perfect Blocks can block all Melee Attacks. On Perfect Block gain +20% Melee Damage on next Attack.",
+      "notes": "buff keyword: block_unblockable\n\nstat buff: melee_damage\n\nOn perfect block, this talent does two things:\n\n(1) Allows Ogryn to block any melee attack, including 'unblockable' attacks (e.g. Crusher or Mauler overheads, Plague Ogryn stomp, etc). This prevents any bleedthrough damage that would have happened otherwise; the stamina amount drained by blocking is unaffected.\n\nNote that Ogryn's Battle Maul & Shield can block 'unblockable' melee or ranged attacks (Sniper shot) by default with both the regular blocking action and the weapon special action.\n\n(2) Increases the damage of melee attacks by 20% for 5s; can be refreshed during active duration; stacks additively with other related damage buffs, and multiplicatively with power level buffs.\n\n'Perfect block' refers to perfect blocking. This is a blocking state which requires a successfully executed block action within 0.3s against an incomin"
+    },
+    {
+      "id": "ogryn_multi_hits_grant_reload_speed",
+      "name": "Pacemaker",
+      "type": "talent",
+      "x": 6.91,
+      "y": 16.05,
+      "img": "icons/ogryn/ogryn_multi_hits_grant_reload_speed.png",
+      "description": "Hitting 3 or more Enemies with a single Attack grants +15% reload speed on your next Reload.",
+      "notes": "stat buff: reload_speed\n\nHitting at least 3 enemies within 0.5s with any attack (including Blitz and Combat abilities) increases reload animation speed by 15% for the next reload action; stacks additively with reload speed buff from Keep Shooting, Point-Blank Barrage, weapon perks and blessings, and Celerity Stimm. Can proc on melee and ranged attacks, pushes, explosions, and staggering abilities (Loyal Protector, Pained Outburst)."
+    },
+    {
+      "id": "ogryn_increase_explosion_radius",
+      "name": "Big Boom",
+      "type": "talent",
+      "x": 9.12,
+      "y": 16.05,
+      "img": "icons/ogryn/ogryn_increase_explosion_radius.png",
+      "description": "Increase explosion radius by +27.5%.",
+      "notes": "stat buff: explosion_radius_modifier\n\nIncreases the radius of explosions caused by Ogryn by 27.5%. This increases the radii of both the inner epicenter and the outer maximum of explosions.\n\n* 80% Blast Radius stat\n** 80% Power Output stat\n\nThis talent's increases to explosion radii stack additively with related buffs from weapon blessings Blast Zone (Rumbler) and Power Surge (Power Maul)."
+    },
+    {
+      "id": "ogryn_nearby_bleeds_reduce_damage_taken",
+      "name": "Delight in Destruction",
+      "type": "talent",
+      "x": 1.38,
+      "y": 16.34,
+      "img": "icons/ogryn/ogryn_nearby_bleeds_reduce_damage_taken.png",
+      "description": "+5% Damage Resistance per Bleeding Enemy in Melee range. Stacks 6 times.",
+      "notes": "stat buff: damage_taken_multiplier\n\nReduces both toughness and health damage taken by 5% per bleeding enemy (up to 30%). Considers Bleed stacks applied to enemies within 8m; checks for bleeding enemies every second. Stacks multiplicatively with other damage reduction buffs."
+    },
+    {
+      "id": "ogryn_wield_speed_increase",
+      "name": "Dedicated Practice",
+      "type": "talent",
+      "x": 4.7,
+      "y": 16.34,
+      "img": "icons/ogryn/ogryn_wield_speed_increase.png",
+      "description": "+35% Weapon Swap Speed.",
+      "stats": {
+        "Weapon Swap Speed %": 35
+      },
+      "notes": "stat buff: wield_speed\n\nIncreases wield speed by 35%. This reduces the time of wielding actions when swapping item slots (weapons, grenades, stimms, med packs, ammo crates, books, etc).\n\nObjectively speaking, the effectiveness of this talent is limited because most of Ogryn's weapons do not have excessive wield times. Best use case is for Heavy Stubbers and Twin-Linked Stubber Mk V."
+    },
+    {
+      "id": "ogryn_free_reload_after_ability",
+      "name": "Found Some More",
+      "type": "talent",
+      "x": 8.01,
+      "y": 16.34,
+      "img": "icons/ogryn/ogryn_free_reload_after_ability.png",
+      "description": "Every 15s, replenish 1% of your Max Ammo Reserve.",
+      "notes": "Every 15s, replenishes 1% of max ammo in reserve; rounds down. Note that the 15s check interval starts when the talent is equipped and not when a change is made to the weapon loadout (e.g. in the Psykhanium).\n\nFor example, with a weapon that has 72 bullets max ammo in reserve: On the first check, Ogryn regains 72×0.01=0.72 bullets which is rounded down to 0; the leftover amount of 0.72 is carried over to the next check. On the second check, Ogryn regains 72×0.01+0.72=1.44 bullets which is rounded down to 1; the leftover amount of 1.44-1=0.44 is once again carried over to the next check, and so on. This means, in this case, Ogryn would get 0 bullets on the first check, 1 bullet on the next two checks, 0 bullets on the fourth check, 1 bullet again on the next three checks, 0 bullets on the eighth check, and so on."
+    },
+    {
+      "id": "ogryn_windup_reduces_damage_taken",
+      "name": "Implacable",
+      "type": "talent",
+      "x": 0.28,
+      "y": 17.24,
+      "img": "icons/ogryn/ogryn_windup_reduces_damage_taken.png",
+      "description": "+15% Damage Reduction while charging Melee Attacks.",
+      "notes": "stat buff: damage_taken_multiplier\n\nReduces both toughness and health damage taken while winding up melee attacks; stacks multiplicatively with other damage reduction buffs. 'Windup' refers to a specific action kind in weapon profiles, it is the 'ready up movement' animation before an actual swing is executed. \n\nTechnically, the talent does indeed proc every time a weapon attack is in its windup phase, light attacks included. But windup windows can be very short (especially for light attacks), so the talent works most efficiently during the longer windup windows of heavy melee attacks. Does currently not have a HUD icon."
+    },
+    {
+      "id": "ogryn_rending_on_elite_kills",
+      "name": "Dominate",
+      "type": "talent",
+      "x": 2.49,
+      "y": 17.24,
+      "img": "icons/ogryn/ogryn_rending_on_elite_kills.png",
+      "description": "+15% Rending for 10s on Elite Kill.",
+      "notes": "stat buff: rending_multiplier\n\nKilling an elite grants 15% rending to all attacks for 10s boosting damage against armor types Carapace, Flak, Maniac, Unyielding (including damage of explosions and DoTs like Bleed and Burn applied by Ogryn); can be refreshed during active duration. Only affects Ogryn's own damage. Stacks additively with other rending buffs ('rending') and with rending debuffs that are applied to enemies ('brittleness')."
+    },
+    {
+      "id": "ogryn_blocking_reduces_push_cost",
+      "name": "No Pushover",
+      "type": "talent",
+      "x": 3.59,
+      "y": 17.24,
+      "img": "icons/ogryn/ogryn_blocking_reduces_push_cost.png",
+      "description": "Your Pushes have +250% Stagger. Can only trigger once every 8s.",
+      "notes": "stat buff: push_impact_modifier\n\nIf not on cooldown, increases the stagger strength of pushes by 250%; stacks additively with the stagger debuff from Thunderstrike weapon blessing, and multiplicatively with power level buffs. Allows the push action to stagger all enemies except for Mutants, monstrosties, and Twins (Captains only without void shield)."
+    },
+    {
+      "id": "ogryn_ally_movement_boost_on_ability",
+      "name": "Get Stuck In",
+      "type": "talent",
+      "x": 5.8,
+      "y": 17.24,
+      "img": "icons/ogryn/ogryn_ally_movement_boost_on_ability.png",
+      "description": "On activating your Combat Ability, you and Allies in Coherency gain +20% Movement Speed and are also Immune to Stuns & Suppression for 6s.",
+      "notes": "stat buff: movement_speed\n\nbuff keywords:\nstun_immune\nsuppression_immune\n\nIncreases movement speed by 20% for Ogryn and allies who are in coherency with Ogryn when the buff is triggered; stacks additively with movement speed buffs from Indomitable / Bull Rush and Unstoppable Momentum, and multiplicatively with the movement speed penalty reduction while braced from Point-Blank Barrage. Also grants immunity to stuns from both melee and ranged attacks, and immunity to suppression."
+    },
+    {
+      "id": "ogryn_movement_speed_after_ranged_kills",
+      "name": "Unstoppable Momentum",
+      "type": "talent",
+      "x": 6.91,
+      "y": 17.24,
+      "img": "icons/ogryn/ogryn_movement_speed_after_ranged_kills.png",
+      "description": "+20% Movement Speed for 3s on Ranged Kill.",
+      "notes": "stat buff: movement_speed\n\nKilling an enemy with a ranged attack (including rock or grenade projectile direct impact kills) increases movement speed by 20% for 3s; can be refreshed during active duration. \n\nStacks additively with movement speed buffs from Indomitable / Bull Rush and Get Stuck In, and multiplicatively with movement speed penalty reductions from Point-Blank Barrage and the Roaring Advance weapon blessing."
+    },
+    {
+      "id": "ogryn_kills_grant_crit_chance",
+      "name": "Massacre",
+      "type": "talent",
+      "x": 9.12,
+      "y": 17.24,
+      "img": "icons/ogryn/ogryn_kills_grant_crit_chance.png",
+      "description": "Killing an Enemy grants +2% Critical Chance for 12s. Stacks 8 times.",
+      "notes": "stat buff: critical_strike_chance\n\nGenerates stacks when enemies die to Ogryn's melee and ranged attacks, explosions, and DoTs, and when pushed over ledges into map kill boxes by Ogryn; stacks last 12s and can be refreshed during active duration. Per stack, grants 2% additional crit chance to all attacks that can crit; stacks additively with other sources of crit chance."
+    },
+    {
+      "id": "ogryn_damage_taken_by_all_increases_strength_tdr",
+      "name": "No Hurting Friends!",
+      "type": "talent",
+      "x": 4.7,
+      "y": 18.13,
+      "img": "icons/ogryn/ogryn_damage_taken_by_all_increases_strength_tdr.png",
+      "description": "+2% Strength on Damage Taken by you or Allies in Coherency. 5 Max Stacks. Lasts 10s. +15% Toughness Damage Reduction on Max Stacks.",
+      "stats": {
+        "Toughness DR %": 15
+      },
+      "notes": "stat buffs: \npower_level_modifier\ntoughness_damage_taken_multiplier\n\nThis talent does two things:\n\n(1) Whenever Ogryn or an ally who is in coherency with Ogryn takes damage to toughness or health, grants stacks (up to 5); stacks last for 10s and can be refreshed during active duration. Per stack, increases the power level of melee and ranged attacks, explosions, and DoTs by 2% (up to +10%); stacks additively with other power level buffs, and multiplicatively with damage buffs. 'Power level buffs' increase the base power of attacks which benefits damage, stagger, and cleave (where applicable).\n\n(2) When reaching and while maintaining 5 stacks, reduces toughness damage taken by 15%; stacks multiplicatively with other damage reduction buffs."
+    },
+    {
+      "id": "ogryn_windup_is_uninterruptible",
+      "name": "No Stopping Me!",
+      "type": "talent",
+      "x": 0.28,
+      "y": 18.42,
+      "img": "icons/ogryn/ogryn_windup_is_uninterruptible.png",
+      "description": "Become uninterruptible while charging Heavy Melee Attacks. Remove 100% of Heavy Melee Attack Movement Speed penalties.",
+      "notes": "buff keyword: uninterruptible\n\nstat buff: weapon_action_movespeed_reduction_multiplier\n\nDuring the windup phases of light and heavy melee attacks, removes applicable action movement speed penalties (also while sprinting) and makes any of Ogryn's melee attack actions uninterruptible so that they cannot be canceled as a result of hit reactions. 'Windup' refers to a specific action kind in weapon profiles, it is the 'ready up movement' animation before an actual swing is executed.\n\nIn regard to the uninterruptibility, the effectiveness of this talent is limited (mostly because several enemy attacks, especially ranged attacks, have been nerfed over time in regard to stuns): Currently, the only Ogryn weapons that can be interrupted during windup phases are Cleavers, Cruncher, and Pickaxes if the enemy attack is 'strong' enough, e.g. by melee attacks of Bulwark, Crusher, Mauler (overhead only)"
+    },
+    {
+      "id": "ogryn_ranged_improves_melee",
+      "name": "Spray and Slay",
+      "type": "talent",
+      "x": 2.49,
+      "y": 18.42,
+      "img": "icons/ogryn/ogryn_ranged_improves_melee.png",
+      "description": "+15% Melee Damage and +7.5% Melee Attack Speed for 6s after emptying your Clip.",
+      "notes": "stat buffs: \nmelee_damage\nmelee_attack_speed\n\nWhen ammo in clip reaches 0, does two things for 6s:\n\n(1) Increases the damage of melee attacks by 15%; stacks additively with other related damage buffs, and multiplicatively with power level buffs.\n\n(2) Increases melee weapon attack animation speed by 7.5%; stacks additively with related buff from Frenzied Blows, Indomitable / Bull Rush, Just Getting Started, and Celerity Stimm."
+    },
+    {
+      "id": "ogryn_staggering_increases_damage",
+      "name": "Hard Knocks",
+      "type": "talent",
+      "x": 3.59,
+      "y": 18.42,
+      "img": "icons/ogryn/ogryn_staggering_increases_damage.png",
+      "description": "Enemies staggered by your Melee Attacks take +15% more Melee Damage for 5s.",
+      "notes": "stat buff: melee_damage_taken_modifier\n\nHits with melee attacks, pushes, Indomitable / Bull Rush, and Ogryn's innate dodge-stagger that successfully stagger the target (including hits against already staggered targets) apply a debuff to enemies that increases their melee damage taken by 15% for 5s; can be refreshed during active duration. Does not stack with the same talent from another Ogryn. Can also be applied with melee special actions of Grenadier Gauntlet (melee part), Kickback, Ripper Guns, Rumbler, Thugshot, and Twin-Linked Stubbers. \n\nThe debuff stacks additively with the damage taken debuffs from Soften Them Up, the Pickaxe special action (+10%), Arbitrator's Target the Weak, Hive Scum's Virulent Strain, and Skitarius' Artificer Servo-Skull / Servo-Skull; and multiplicatively with Valuable Distraction and other damage taken debuffs. During calculation, stacks multiplicatively w"
+    },
+    {
+      "id": "ogryn_knocked_allies_grant_damage_reduction",
+      "name": "Won't Give In",
+      "type": "talent",
+      "x": 5.8,
+      "y": 18.42,
+      "img": "icons/ogryn/ogryn_knocked_allies_grant_damage_reduction.png",
+      "description": "+20% Damage Reduction for each Knocked Down or Incapacitated Ally within 20 metres.",
+      "notes": "stat buff: damage_taken_multiplier\n\nReduces both toughness and health damage taken by 20% per knocked down or incapacitated ally (including bots) within 20m. Stacks linearly with itself: 1 valid ally=20% damage reduction, 2 allies=40%, 3 allies=60%; stacks multiplicatively with other damage reduction buffs.\n\n'Incapacitated', in this talent's case, includes: netted (by Trapper), pounced (by Pox Hounds), grabbed (by Chaos Spawn, Daemonhost, Mutants), consumed (by Beast of Nurgle), and hanging from ledge."
+    },
+    {
+      "id": "ogryn_melee_improves_ranged",
+      "name": "Bash and Blast",
+      "type": "talent",
+      "x": 6.91,
+      "y": 18.42,
+      "img": "icons/ogryn/ogryn_melee_improves_ranged.png",
+      "description": "+3% Ranged Damage on Melee Kill. Lasts 10s. Max Stacks 5.",
+      "notes": "stat buff: ranged_damage\n\nMelee kills grant stacks (up to 5); can generate multiple stacks per swing; stacks last 10s and can be refreshed during active duration. Per stack, increases the damage of ranged attacks (including explosions created by Grenadier Gauntlet and Rumbler) by 3% (up to +15%); stacks additively with other related damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "ogryn_crit_damage_increase",
+      "name": "Lucky Streak",
+      "type": "talent",
+      "x": 9.12,
+      "y": 18.42,
+      "img": "icons/ogryn/ogryn_crit_damage_increase.png",
+      "description": "+75% Critical Strike Damage.",
+      "notes": "stat buff: critical_strike_damage\n\nIncreases critical hit damage of both melee and ranged attacks by 75%; stacks additively with other finesse damage buffs, and multiplicatively with non-finesse damage buffs and power level buffs."
+    },
+    {
+      "id": "ogryn_passive_heavy_hitter",
+      "name": "Heavy Hitter",
+      "type": "keystone",
+      "x": 1.38,
+      "y": 18.13,
+      "img": "icons/ogryn/ogryn_passive_heavy_hitter.png",
+      "exclusiveGroup": "keystone",
+      "description": "+3% Melee Damage for 7.5s on Melee Attack Hit. Stacks 8 times. Gain 2 Stacks on Heavy Attack Hit.",
+      "notes": "stat buff: melee_damage\n\nHitting enemies with melee attacks grants stacks (up to 8); light attacks generate 1 stack, heavy attacks generate 2 stacks; always generates either 1 stack or 2 stacks per swing regardless of how many enemies have been hit. Stacks last 7.5s and can be refreshed during active duration. Per stack, increases melee damage by 3%; stacks additively with other related damage buffs, and multiplicatively with power level buffs.\n\nThe melee special actions of Grenadier Gauntlet (melee part), Kickback, Ripper Guns, Rumbler, Thugshot, and Twin-Linked Stubbers are considered heavy attacks."
+    },
+    {
+      "id": "ogryn_leadbelcher_no_ammo_chance",
+      "name": "Burst Limiter Override",
+      "type": "keystone",
+      "x": 8.01,
+      "y": 18.13,
+      "img": "icons/ogryn/ogryn_leadbelcher_no_ammo_chance.png",
+      "exclusiveGroup": "keystone",
+      "description": "15% chance of triggering Lucky Bullet and not consuming Ammo when making Ranged Attacks.\n\nIn Addition, gain +2% Ranged Damage on Ranged Kills. Max Stacks 10. Lasts 10s.",
+      "notes": "stat buffs: \nranged_damage\n\nEnables every shooting action to have a 15% chance of not consuming ammo (Lucky Bullet). For Ripper Guns, the left-click shooting action entails multiple shots fired per action; none of the shots consume ammo on proc. For the remaining weapons, the talent procs per single shot fired.\n\nAdditionally, killing enemies with ranged attacks grants stacks (up to 10); can generate multiple stacks when cleaving or on explosions; stacks last for 10s and can be refreshed during active duration. \n\nPer kill stack, increases the damage of ranged attacks (including explosions created by Grenadier Gauntlet and Rumbler) by 2%; stacks additively with other related damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "ogryn_carapace_armor",
+      "name": "Feel No Pain",
+      "type": "keystone",
+      "x": 4.7,
+      "y": 19.32,
+      "img": "icons/ogryn/ogryn_carapace_armor.png",
+      "exclusiveGroup": "keystone",
+      "description": "You are blessed with 10 Stacks of Feel No Pain. Each Stack grants +3% Toughness Replenishment and +3% Damage Reduction.\n\nTaking Damage removes one stack. Stacks are restored every 2s.",
+      "notes": "stat buffs: \ntoughness_replenish_modifier\ntoughness_damage_taken_multiplier\n\nGrants 10 stacks of Feel No Pain. Every instance of damage taken removes one stack of Feel No Pain (1s internal cooldown). Regenerates 1 stack every 2s; does not regen stacks while disabled or downed.\n\nPer stack of Feel No Pain, does two things:\n\n(1) Increases the amount of any toughness replenished by melee kills, talents, and select weapon blessings (only Momentum) by 3%; stacks additively with related buff from Stay Close!, Too Stubborn to Die, Sister Novitiate's Inspiring Aura, and with toughness replenishment debuffs like being in toxic gas. Does not apply to coherency toughness regeneration.\n\n(2) Reduces toughness damage taken by 3%. The buff stacks multiplicatively with itself, up to ~26.25% toughness damage reduction at max stacks (1-0.97¹⁰=0.2625), and with other damage reduction buffs."
+    },
+    {
+      "id": "ogryn_heavy_hitter_tdr",
+      "name": "Don't Feel a Thing",
+      "type": "keystone_mod",
+      "x": 0.55,
+      "y": 19.32,
+      "img": "icons/ogryn/ogryn_heavy_hitter_tdr.png",
+      "exclusiveGroup": "hh_1",
+      "requiresAll": [
+        "ogryn_passive_heavy_hitter"
+      ],
+      "description": "Heavy Hitter also grants +1.25% Toughness Damage Reduction for each stack.",
+      "notes": "stat buff: toughness_damage_taken_multiplier\n\nPer stack of Heavy Hitter, reduces toughness damage taken by 1.25% (up to 10%); stacks multiplicatively with other damage reduction buffs."
+    },
+    {
+      "id": "ogryn_heavy_hitter_max_stacks_improves_attack_speed",
+      "name": "Just Getting Started",
+      "type": "keystone_mod",
+      "x": 1.38,
+      "y": 19.32,
+      "img": "icons/ogryn/ogryn_heavy_hitter_max_stacks_improves_attack_speed.png",
+      "requiresAll": [
+        "ogryn_passive_heavy_hitter"
+      ],
+      "description": "While Heavy Hitter is at 8 Stacks, gain +10% Attack Speed.",
+      "notes": "stat buff: attack_speed\n\nWhen reaching and while maintaining 8 stacks of Heavy Hitter, additionally increases attack animation speed of both ranged and melee weapons by 10% for 7.5s; can be refreshed during active duration. Stacks additively with related buff from Frenzied Blows, Indomitable / Bull Rush, Point-Blank Barrage, Spray and Slay, and Celerity Stimm. Does currently not have a HUD icon."
+    },
+    {
+      "id": "ogryn_heavy_hitter_max_stacks_improves_toughness",
+      "name": "Unstoppable",
+      "type": "keystone_mod",
+      "x": 2.21,
+      "y": 19.32,
+      "img": "icons/ogryn/ogryn_heavy_hitter_max_stacks_improves_toughness.png",
+      "exclusiveGroup": "hh_1",
+      "requiresAll": [
+        "ogryn_passive_heavy_hitter"
+      ],
+      "description": "Heavy Hitter also grants +15% Toughness replenished from Melee Kills for each stack.",
+      "notes": "stat buff: toughness_melee_replenish\n\nPer stack of Heavy Hitter, increases Ogryn's base 5% of maximum toughness gained on melee kill by 15% (up to +120%).\n\nFor example, with 160 max toughness and 6 stacks of Heavy Hitter, Ogryn replenishes 160×(0.05×(1+0.15×6))=15.2 toughness on killing a single enemy. The effectiveness of this toughness replenishment is affected by Stay Close!, Too Stubborn to Die, and certain player debuffs like toxic gas."
+    },
+    {
+      "id": "ogryn_blo_melee",
+      "name": "Back Off!",
+      "type": "keystone_mod",
+      "x": 7.18,
+      "y": 19.32,
+      "img": "icons/ogryn/ogryn_blo_melee.png",
+      "exclusiveGroup": "blo_1",
+      "requiresAll": [
+        "ogryn_leadbelcher_no_ammo_chance"
+      ],
+      "description": "On Killing Melee Attack gain +10% chance to trigger Lucky Bullet on next Shot. Stacks 10 times.",
+      "notes": "stat buff: leadbelcher_chance_bonus\n\nKilling an enemy with a melee attack grants stacks (up to 10); generates one stack per swing regardless of how many enemies have been killed; stacks last until consumed by Lucky Bullet proc. Per stack, adds a 10% chance for Lucky Bullet to trigger; with the base proc chance being 15%, this effectively guarantees a Lucky Bullet proc at 9 stacks."
+    },
+    {
+      "id": "ogryn_leadbelcher_cooldown_reduction",
+      "name": "Maximum Firepower",
+      "type": "keystone_mod",
+      "x": 8.01,
+      "y": 19.32,
+      "img": "icons/ogryn/ogryn_leadbelcher_cooldown_reduction.png",
+      "requiresAll": [
+        "ogryn_leadbelcher_no_ammo_chance"
+      ],
+      "description": "+100% Ability Cooldown Reduction for 2.5s when Lucky Bullet triggers.",
+      "notes": "function: restore_ability_resource\n\nIn addition to Ogryn's base combat ability cooldown rate of 1s per second, reduces the remaining ability cooldown by 1s per second for 2.5 seconds when Burst Limiter Override procs. This results in a total cooldown reduction of 5s per proc by default (2.5s from base rate + 2.5×1s from talent). Can be refreshed during active duration.\n\nProcs separately from the base regen rate increase of curio stat Combat Ability Regeneration and the remaining cooldown reduction effects of Bruiser (0.5s per second), Go Again! (1.5% per proc), and Concentration Stimm (3s per second)."
+    },
+    {
+      "id": "ogryn_leadbelcher_crits",
+      "name": "Good Shootin'",
+      "type": "keystone_mod",
+      "x": 8.84,
+      "y": 19.32,
+      "img": "icons/ogryn/ogryn_leadbelcher_crits.png",
+      "exclusiveGroup": "blo_1",
+      "requiresAll": [
+        "ogryn_leadbelcher_no_ammo_chance"
+      ],
+      "description": "The shot that triggers Lucky Bullet is a guaranteed Critical (if it Hits).",
+      "notes": "Makes every shot that procs Lucky Bullet be a critical hit. If a shooting action entails multiple shots (Ripper Guns and Twin-Linked Stubbers left-clicks) and if one of these shots crits, then all subsequent shots of that action will be converted into crit shots.\n\nFor Twin-Linked Stubbers' alt fire (full auto), any crit shot granted by this talent procs the guaranteed crit sequence of 6 shots."
+    },
+    {
+      "id": "ogryn_heavy_hitter_cleave",
+      "name": "Great Cleaver",
+      "type": "keystone_mod",
+      "x": 0.83,
+      "y": 20.21,
+      "img": "icons/ogryn/ogryn_heavy_hitter_cleave.png",
+      "exclusiveGroup": "hh_2",
+      "requiresAll": [
+        "ogryn_passive_heavy_hitter"
+      ],
+      "description": "Heavy Hitter also grants +12.5% Cleave for each stack.",
+      "notes": "stat buff: max_melee_hit_mass_attack_modifier\n\nPer stack of Heavy Hitter, increases the maximum hit mass limit of melee attacks by 12.5% (up to +100%), thereby allowing melee attacks to cleave more enemies; stacks additively with related buff from weapon blessings Devastating Strike, Savage Sweep, and Wrath, and multiplicatively with power level buffs.\n\nHit mass & cleave:\nEvery enemy has a specific hit mass, and every attack has a specific hit mass budget. In order to successfully cleave an enemy, an attack's (remaining) hit mass budget is required to be greater than the hit mass of the enemy that is to be cleaved.\n\nFor example, the Heavy1 of the Cleaver Mk VI has a max hit mass limit of 28.1 (with an 80% Cleave Damage stat). It can, on body hits, cleave two Scab Maulers (10 hit mass each) and hit a third one. With 10 stacks of Heavy Hitter, the Heavy1 now has a max hit mass limit of 28."
+    },
+    {
+      "id": "ogryn_heavy_hitter_stagger",
+      "name": "Impactful",
+      "type": "keystone_mod",
+      "x": 1.93,
+      "y": 20.21,
+      "img": "icons/ogryn/ogryn_heavy_hitter_stagger.png",
+      "exclusiveGroup": "hh_2",
+      "requiresAll": [
+        "ogryn_passive_heavy_hitter"
+      ],
+      "description": "Heavy Hitter also grants +7.5% Impact for each stack.",
+      "notes": "stat buff: melee_impact_modifier\n\nPer stack of Heavy Hitter, increases melee stagger strength by 7.5% (up to +60%); stacks additively with Crunch!, Slam, and other related stagger buffs from weapon blessings, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "ogryn_carapace_armor_trigger_on_zero_stacks",
+      "name": "Pained Outburst",
+      "type": "keystone_mod",
+      "x": 3.87,
+      "y": 20.21,
+      "img": "icons/ogryn/ogryn_carapace_armor_trigger_on_zero_stacks.png",
+      "requiresAll": [
+        "ogryn_carapace_armor"
+      ],
+      "description": "When Feel No Pain reaches 5 stacks or below, you push back Enemies and Replenish +50% Toughness.\n\nThis effect can occur once every 30s.",
+      "notes": "function: recover_percentage_toughness\n\nIf not on cooldown and if five or more stacks of Feel No Pain are removed, replenishes 50% of maximum toughness and creates an explosion at Ogryn's location that deals no damage but staggers surrounding enemies. The effectiveness of this toughness replenishment is affected by Feel No Pain (including Toughest!), Stay Close!, Too Stubborn to Die, and certain player debuffs like toxic gas.\n\nWhen Ogryn is disabled (e.g. pounced, netted, etc), losing five or more stacks of Feel No Pain triggers the staggering explosion and the toughness replenishment. This also allows Ogryn to free himself from Pox Hounds. When Ogryn gets downed, the current stack amount is set to 0 which also procs the staggering explosion; however, this does not proc the toughness replenishment. \n\nThe explosion has a radius of 2.5m and staggers all enemies except for Mutants, monstros"
+    },
+    {
+      "id": "ogryn_carapace_armor_add_stack_on_push",
+      "name": "Strongest!",
+      "type": "keystone_mod",
+      "x": 5.53,
+      "y": 20.21,
+      "img": "icons/ogryn/ogryn_carapace_armor_add_stack_on_push.png",
+      "requiresAll": [
+        "ogryn_carapace_armor"
+      ],
+      "description": "Pushing Enemies restores one stack of Feel No Pain.",
+      "notes": "Allows pushes to generate stacks of Feel No Pain. Always generates 1 stack per push action regardless of how many enemies have been pushed."
+    },
+    {
+      "id": "ogryn_blo_wield_speed",
+      "name": "Heat of Battle",
+      "type": "keystone_mod",
+      "x": 7.46,
+      "y": 20.21,
+      "img": "icons/ogryn/ogryn_blo_wield_speed.png",
+      "exclusiveGroup": "blo_2",
+      "requiresAll": [
+        "ogryn_leadbelcher_no_ammo_chance"
+      ],
+      "description": "Burst Limiter Override also grants +1.5% Fire Rate per Stack.",
+      "notes": "stat buff: ranged_attack_speed\n\nPer kill stack, increases ranged weapon attack animation speed by 1.5%; stacks additively with related buff from Point-Blank Barrage and Celerity Stimm."
+    },
+    {
+      "id": "ogryn_blo_ally_ranged_buffs",
+      "name": "Bulletstorm",
+      "type": "keystone_mod",
+      "x": 8.57,
+      "y": 20.21,
+      "img": "icons/ogryn/ogryn_blo_ally_ranged_buffs.png",
+      "exclusiveGroup": "blo_2",
+      "requiresAll": [
+        "ogryn_leadbelcher_no_ammo_chance"
+      ],
+      "description": "+15% Ranged Damage to you and Allies in Coherency on Lucky Bullet. Lasts 8s.",
+      "notes": "stat buff: ranged_damage\n\nWhen Lucky Bullet procs, increases the damage of ranged attacks by 15% (including explosions created by Grenadier Gauntlet and Rumbler) for 8s for Ogryn and allies who are in coherency with Ogryn; can be refreshed during active duration. Allies get the buff as long as they are in coherency when the buff is triggered. Stacks additively with other related damage buffs, and multiplicatively with power level buffs. Does not stack with the same talent from another Ogryn."
+    },
+    {
+      "id": "ogryn_carapace_armor_more_toughness",
+      "name": "Toughest!",
+      "type": "keystone_mod",
+      "x": 4.7,
+      "y": 20.8,
+      "img": "icons/ogryn/ogryn_carapace_armor_more_toughness.png",
+      "requiresAll": [
+        "ogryn_carapace_armor"
+      ],
+      "description": "Feel No Pain grants +2.5% Toughness Replenishment per stack.",
+      "notes": "stat buff: toughness_replenish_modifier\n\nIncreases Feel No Pain's increase to the amount of any toughness replenished by melee kills, talents, and select weapon blessings (only Momentum) from 3% to 5.5% per stack; stacks additively with related buff from Stay Close!, Too Stubborn to Die, Sister Novitiate's Inspiring Aura, and with toughness replenishment debuffs like being in toxic gas. Does not apply to coherency toughness regeneration."
+    }
+  ],
+  "edges": [
+    [
+      "base_toughness_damage_reduction_node_buff_medium_1",
+      "ogryn_box_explodes"
+    ],
+    [
+      "base_toughness_damage_reduction_node_buff_medium_1",
+      "ogryn_bracing_reduces_damage_taken"
+    ],
+    [
+      "base_toughness_damage_reduction_node_buff_medium_1",
+      "ogryn_corruption_resistance"
+    ],
+    [
+      "base_toughness_damage_reduction_node_buff_medium_1",
+      "ogryn_damage_reduction_on_high_stamina"
+    ],
+    [
+      "base_toughness_damage_reduction_node_buff_medium_1",
+      "ogryn_grenade_frag"
+    ],
+    [
+      "base_toughness_damage_reduction_node_buff_medium_1",
+      "ogryn_grenade_friend_rock"
+    ],
+    [
+      "base_toughness_damage_reduction_node_buff_medium_1",
+      "ogryn_melee_attacks_give_mtdr"
+    ],
+    [
+      "ogryn_ally_elite_kills_grant_cooldown",
+      "ogryn_block_all_attacks"
+    ],
+    [
+      "ogryn_ally_elite_kills_grant_cooldown",
+      "ogryn_blocking_ranged_taunts"
+    ],
+    [
+      "ogryn_ally_elite_kills_grant_cooldown",
+      "ogryn_reloading_grants_damage"
+    ],
+    [
+      "ogryn_ally_elite_kills_grant_cooldown",
+      "ogryn_stacking_attack_speed"
+    ],
+    [
+      "ogryn_ally_elite_kills_grant_cooldown",
+      "ogryn_toughness_regen_aura"
+    ],
+    [
+      "ogryn_ally_elite_kills_grant_cooldown",
+      "ogryn_wield_speed_increase"
+    ],
+    [
+      "ogryn_ally_movement_boost_on_ability",
+      "ogryn_block_all_attacks"
+    ],
+    [
+      "ogryn_ally_movement_boost_on_ability",
+      "ogryn_damage_taken_by_all_increases_strength_tdr"
+    ],
+    [
+      "ogryn_ally_movement_boost_on_ability",
+      "ogryn_knocked_allies_grant_damage_reduction"
+    ],
+    [
+      "ogryn_ally_movement_boost_on_ability",
+      "ogryn_wield_speed_increase"
+    ],
+    [
+      "ogryn_big_box_of_hurt_more_bombs",
+      "ogryn_box_explodes"
+    ],
+    [
+      "ogryn_blo_ally_ranged_buffs",
+      "ogryn_leadbelcher_cooldown_reduction"
+    ],
+    [
+      "ogryn_blo_melee",
+      "ogryn_leadbelcher_no_ammo_chance"
+    ],
+    [
+      "ogryn_blo_wield_speed",
+      "ogryn_leadbelcher_cooldown_reduction"
+    ],
+    [
+      "ogryn_blocking_ranged_taunts",
+      "ogryn_blocking_reduces_push_cost"
+    ],
+    [
+      "ogryn_blocking_reduces_push_cost",
+      "ogryn_damage_taken_by_all_increases_strength_tdr"
+    ],
+    [
+      "ogryn_blocking_reduces_push_cost",
+      "ogryn_staggering_increases_damage"
+    ],
+    [
+      "ogryn_blocking_reduces_push_cost",
+      "ogryn_wield_speed_increase"
+    ],
+    [
+      "ogryn_box_explodes",
+      "ogryn_ogryn_killer"
+    ],
+    [
+      "ogryn_bracing_reduces_damage_taken",
+      "ogryn_corruption_resistance"
+    ],
+    [
+      "ogryn_bracing_reduces_damage_taken",
+      "ogryn_ranged_damage_immunity"
+    ],
+    [
+      "ogryn_carapace_armor",
+      "ogryn_carapace_armor_add_stack_on_push"
+    ],
+    [
+      "ogryn_carapace_armor",
+      "ogryn_carapace_armor_more_toughness"
+    ],
+    [
+      "ogryn_carapace_armor",
+      "ogryn_carapace_armor_trigger_on_zero_stacks"
+    ],
+    [
+      "ogryn_carapace_armor",
+      "ogryn_damage_taken_by_all_increases_strength_tdr"
+    ],
+    [
+      "ogryn_carapace_armor",
+      "ogryn_knocked_allies_grant_damage_reduction"
+    ],
+    [
+      "ogryn_carapace_armor",
+      "ogryn_staggering_increases_damage"
+    ],
+    [
+      "ogryn_charge_applies_bleed",
+      "ogryn_longer_charge"
+    ],
+    [
+      "ogryn_charge_toughness",
+      "ogryn_longer_charge"
+    ],
+    [
+      "ogryn_charge_trample",
+      "ogryn_longer_charge"
+    ],
+    [
+      "ogryn_corruption_resistance",
+      "ogryn_ranged_damage_immunity"
+    ],
+    [
+      "ogryn_crit_damage_increase",
+      "ogryn_kills_grant_crit_chance"
+    ],
+    [
+      "ogryn_damage_reduction_after_elite_kill",
+      "ogryn_damage_reduction_on_high_stamina"
+    ],
+    [
+      "ogryn_damage_reduction_after_elite_kill",
+      "ogryn_longer_charge"
+    ],
+    [
+      "ogryn_damage_reduction_after_elite_kill",
+      "ogryn_melee_attacks_give_mtdr"
+    ],
+    [
+      "ogryn_damage_reduction_after_elite_kill",
+      "ogryn_ranged_damage_immunity"
+    ],
+    [
+      "ogryn_damage_reduction_after_elite_kill",
+      "ogryn_taunt_shout"
+    ],
+    [
+      "ogryn_damage_reduction_on_high_stamina",
+      "ogryn_melee_attacks_give_mtdr"
+    ],
+    [
+      "ogryn_damage_taken_by_all_increases_strength_tdr",
+      "ogryn_wield_speed_increase"
+    ],
+    [
+      "ogryn_damage_vs_suppressed_coherency",
+      "ogryn_increased_ammo_reserve"
+    ],
+    [
+      "ogryn_damage_vs_suppressed_coherency",
+      "ogryn_reloading_grants_damage"
+    ],
+    [
+      "ogryn_drain_stamina_for_handling",
+      "ogryn_increased_ammo_reserve"
+    ],
+    [
+      "ogryn_explosions_burn",
+      "ogryn_increased_ammo_reserve"
+    ],
+    [
+      "ogryn_free_reload_after_ability",
+      "ogryn_kills_grant_crit_chance"
+    ],
+    [
+      "ogryn_free_reload_after_ability",
+      "ogryn_leadbelcher_no_ammo_chance"
+    ],
+    [
+      "ogryn_free_reload_after_ability",
+      "ogryn_movement_speed_after_ranged_kills"
+    ],
+    [
+      "ogryn_free_reload_after_ability",
+      "ogryn_reloading_grants_damage"
+    ],
+    [
+      "ogryn_fully_charged_attacks_gain_damage_and_stagger",
+      "ogryn_stacking_attack_speed"
+    ],
+    [
+      "ogryn_fully_charged_attacks_gain_damage_and_stagger",
+      "ogryn_windup_reduces_damage_taken"
+    ],
+    [
+      "ogryn_grenade_frag",
+      "ogryn_ogryn_killer"
+    ],
+    [
+      "ogryn_grenade_friend_rock",
+      "ogryn_ogryn_killer"
+    ],
+    [
+      "ogryn_grenade_friend_rock",
+      "ogryn_replenish_rock_on_miss"
+    ],
+    [
+      "ogryn_heavy_bleeds",
+      "ogryn_weakspot_damage"
+    ],
+    [
+      "ogryn_heavy_hitter_cleave",
+      "ogryn_heavy_hitter_max_stacks_improves_attack_speed"
+    ],
+    [
+      "ogryn_heavy_hitter_max_stacks_improves_attack_speed",
+      "ogryn_heavy_hitter_stagger"
+    ],
+    [
+      "ogryn_heavy_hitter_max_stacks_improves_attack_speed",
+      "ogryn_passive_heavy_hitter"
+    ],
+    [
+      "ogryn_heavy_hitter_max_stacks_improves_toughness",
+      "ogryn_passive_heavy_hitter"
+    ],
+    [
+      "ogryn_heavy_hitter_tdr",
+      "ogryn_passive_heavy_hitter"
+    ],
+    [
+      "ogryn_increase_explosion_radius",
+      "ogryn_kills_grant_crit_chance"
+    ],
+    [
+      "ogryn_increase_explosion_radius",
+      "ogryn_reloading_grants_damage"
+    ],
+    [
+      "ogryn_increased_ammo_reserve",
+      "ogryn_melee_stagger"
+    ],
+    [
+      "ogryn_increased_ammo_reserve",
+      "ogryn_special_ammo"
+    ],
+    [
+      "ogryn_increased_coherency_toughness",
+      "ogryn_ogryn_killer"
+    ],
+    [
+      "ogryn_increased_coherency_toughness",
+      "ogryn_revenge_damage"
+    ],
+    [
+      "ogryn_kills_grant_crit_chance",
+      "ogryn_leadbelcher_no_ammo_chance"
+    ],
+    [
+      "ogryn_leadbelcher_cooldown_reduction",
+      "ogryn_leadbelcher_no_ammo_chance"
+    ],
+    [
+      "ogryn_leadbelcher_crits",
+      "ogryn_leadbelcher_no_ammo_chance"
+    ],
+    [
+      "ogryn_leadbelcher_no_ammo_chance",
+      "ogryn_movement_speed_after_ranged_kills"
+    ],
+    [
+      "ogryn_longer_charge",
+      "ogryn_weakspot_damage"
+    ],
+    [
+      "ogryn_melee_damage_after_heavy",
+      "ogryn_weakspot_damage"
+    ],
+    [
+      "ogryn_melee_damage_coherency_improved",
+      "ogryn_stacking_attack_speed"
+    ],
+    [
+      "ogryn_melee_damage_coherency_improved",
+      "ogryn_weakspot_damage"
+    ],
+    [
+      "ogryn_melee_improves_ranged",
+      "ogryn_movement_speed_after_ranged_kills"
+    ],
+    [
+      "ogryn_melee_stagger",
+      "ogryn_protect_allies"
+    ],
+    [
+      "ogryn_melee_stagger",
+      "ogryn_pushing_applies_brittleness"
+    ],
+    [
+      "ogryn_melee_stagger",
+      "ogryn_taunt_restore_toughness"
+    ],
+    [
+      "ogryn_melee_stagger",
+      "ogryn_toughness_regen_aura"
+    ],
+    [
+      "ogryn_melee_stagger",
+      "ogryn_weakspot_damage"
+    ],
+    [
+      "ogryn_more_hits_more_damage",
+      "ogryn_multi_heavy_toughness"
+    ],
+    [
+      "ogryn_more_hits_more_damage",
+      "start"
+    ],
+    [
+      "ogryn_movement_speed_after_ranged_kills",
+      "ogryn_multi_hits_grant_reload_speed"
+    ],
+    [
+      "ogryn_multi_heavy_toughness",
+      "ogryn_ogryn_killer"
+    ],
+    [
+      "ogryn_multi_heavy_toughness",
+      "ogryn_targets_recieve_damage_taken_increase_debuff"
+    ],
+    [
+      "ogryn_multi_hits_grant_reload_speed",
+      "ogryn_reloading_grants_damage"
+    ],
+    [
+      "ogryn_nearby_bleeds_reduce_damage_taken",
+      "ogryn_passive_heavy_hitter"
+    ],
+    [
+      "ogryn_nearby_bleeds_reduce_damage_taken",
+      "ogryn_rending_on_elite_kills"
+    ],
+    [
+      "ogryn_nearby_bleeds_reduce_damage_taken",
+      "ogryn_stacking_attack_speed"
+    ],
+    [
+      "ogryn_nearby_bleeds_reduce_damage_taken",
+      "ogryn_windup_reduces_damage_taken"
+    ],
+    [
+      "ogryn_ogryn_killer",
+      "ogryn_reload_speed_on_empty"
+    ],
+    [
+      "ogryn_ogryn_killer",
+      "ogryn_single_heavy_toughness"
+    ],
+    [
+      "ogryn_passive_heavy_hitter",
+      "ogryn_rending_on_elite_kills"
+    ],
+    [
+      "ogryn_passive_heavy_hitter",
+      "ogryn_windup_reduces_damage_taken"
+    ],
+    [
+      "ogryn_ranged_damage_immunity",
+      "ogryn_special_ammo"
+    ],
+    [
+      "ogryn_ranged_damage_immunity",
+      "ogryn_taunt_shout"
+    ],
+    [
+      "ogryn_ranged_improves_melee",
+      "ogryn_rending_on_elite_kills"
+    ],
+    [
+      "ogryn_ranged_stance_toughness_regen",
+      "ogryn_special_ammo"
+    ],
+    [
+      "ogryn_ranged_stance_toughness_regen",
+      "ogryn_special_ammo_armor_pen"
+    ],
+    [
+      "ogryn_ranged_stance_toughness_regen",
+      "ogryn_special_ammo_fire_shots"
+    ],
+    [
+      "ogryn_reload_speed_on_empty",
+      "ogryn_revenge_damage"
+    ],
+    [
+      "ogryn_reload_speed_on_empty",
+      "ogryn_toughness_while_bracing"
+    ],
+    [
+      "ogryn_rending_on_elite_kills",
+      "ogryn_toughness_on_low_health"
+    ],
+    [
+      "ogryn_revenge_damage",
+      "start"
+    ],
+    [
+      "ogryn_single_heavy_toughness",
+      "ogryn_targets_recieve_damage_taken_increase_debuff"
+    ],
+    [
+      "ogryn_stacking_attack_speed",
+      "ogryn_toughness_on_low_health"
+    ],
+    [
+      "ogryn_targets_recieve_damage_taken_increase_debuff",
+      "start"
+    ],
+    [
+      "ogryn_taunt_damage_taken_increase",
+      "ogryn_taunt_restore_toughness"
+    ],
+    [
+      "ogryn_taunt_restore_toughness",
+      "ogryn_taunt_shout"
+    ],
+    [
+      "ogryn_taunt_restore_toughness",
+      "ogryn_taunt_staggers_reduce_cooldown"
+    ],
+    [
+      "ogryn_toughness_while_bracing",
+      "start"
+    ],
+    [
+      "ogryn_windup_is_uninterruptible",
+      "ogryn_windup_reduces_damage_taken"
+    ]
+  ]
+}

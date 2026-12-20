@@ -68,6 +68,21 @@ MODIFIER_PARENT_TYPES: dict[str, set[str]] = {
     "keystone_modifier": {"keystone"},
 }
 
+ARCHETYPE_DISPLAY_NAMES: dict[str, str] = {
+    "adamant": "Arbitrator",
+    "arbites": "Arbitrator",
+    "broker": "Hive Scum",
+    "scum": "Hive Scum",
+    "cryptic": "Skitarius",
+    "skitarius": "Skitarius",
+    "skitarii": "Skitarius",
+    "dauntless": "Sister Novitiate",
+    "ogryn": "Ogryn",
+    "psyker": "Psyker",
+    "veteran": "Veteran",
+    "zealot": "Zealot",
+}
+
 ARCHETYPE_TO_ED_MODULE: dict[str, str] = {
     "psyker": "TALENTS_Psyker.lua",
     "veteran": "TALENTS_Veteran.lua",
@@ -77,6 +92,7 @@ ARCHETYPE_TO_ED_MODULE: dict[str, str] = {
     "arbites": "TALENTS_Arbites.lua",
     "broker": "TALENTS_Scum.lua",
     "scum": "TALENTS_Scum.lua",
+    "cryptic": "TALENTS_Skitarii.lua",
     "skitarius": "TALENTS_Skitarii.lua",
     "skitarii": "TALENTS_Skitarii.lua",
     "dauntless": "TALENTS_Dauntless.lua",
@@ -87,6 +103,7 @@ KULI_GUIDE_IDS: dict[str, str] = {
     "arbites": "3472722314",
     "broker": "3586590987",
     "scum": "3586590987",
+    "cryptic": "3674757853",
     "ogryn": "3094034467",
     "psyker": "3094028505",
     "skitarius": "3674757853",
@@ -98,6 +115,7 @@ KULI_GUIDE_IDS: dict[str, str] = {
 
 # Internal talent ID -> exact English name for nodes absent from Enhanced Descriptions
 TALENT_NAME_OVERRIDES: dict[str, str] = {
+    # Psyker
     "psyker_2_tier_3_name_2": "Psykinetic's Aura",
     "psyker_venting_improvements": "Mind in Motion",
     "psyker_increased_warp_damage": "Focused Warp",
@@ -106,6 +124,27 @@ TALENT_NAME_OVERRIDES: dict[str, str] = {
     # Veteran
     "veteran_dodging_grants_stamina": "Duck and Dive",
     "veteran_snipers_focus_rending_bonus": "Crack in their Armour",
+    # Hive Scum (broker)
+    "base_toxin_power_boost_1": "Potent Tox",
+    # Ogryn
+    "ogryn_free_reload_after_ability": "Found Some More",
+    # Skitarius (cryptic)
+    "cryptic_grenade_ability_arc_grenade": "Arc Grenades",
+    "cryptic_discharge_attack_speed_increase": "Voltaic Motivator",
+    "cryptic_force_field_capacitance_restore": "Kinetic Repulsion",
+    # Zealot
+    "zealot_bolstering_prayer": "Chorus of Spiritual Fortitude",
+    "zealot_channel_grants_toughness_damage_reduction": "Holy Cause",
+    "zealot_channel_grants_damage": "Ecclesiarch's Call",
+    "zealot_toughness_while_shooting": "The Voice of Terra",
+    "zealot_reduced_damage_from_ranged": "Wait in Line",
+    "zealot_weapon_special_damage": "Holy Tools",
+    "zealot_melee_kills_restore_toughness_to_target": "Got Your Back",
+    "zealot_reload_from_melee": "Out of Pocket",
+    "zealot_dmg_vs_burning_electrocuted": "Purifying Hatred",
+    "zealot_attack_speed": "Faithful Frenzy",
+    "zealot_resist_death_ability": "Zealous Pilgrim",
+    "zealot_resist_death_golden_toughness": "Risen",
 }
 
 TOKEN_RE = re.compile(
@@ -600,6 +639,7 @@ class KuliGuideParser(HTMLParser):
 
         self.table_depth = 0
         self.pending_h1: str | None = None
+        self.table_parent: str | None = None
         self.in_outer_h1 = False
         self.outer_h1_buf: list[str] = []
 
@@ -607,6 +647,7 @@ class KuliGuideParser(HTMLParser):
         self.cell_idx = 0
         self.row_img: str | None = None
         self.row_heading: str | None = None
+        self.row_heading_tag = ""
         self.row_quote: list[str] = []
         self.row_notes: list[str] = []
         self.row_cells: list[list[str]] = []
@@ -643,6 +684,7 @@ class KuliGuideParser(HTMLParser):
                 self.cell_idx = 0
                 self.row_img = None
                 self.row_heading = None
+                self.row_heading_tag = ""
                 self.row_quote = []
                 self.row_notes = []
                 self.row_cells = []
@@ -659,6 +701,8 @@ class KuliGuideParser(HTMLParser):
                 and self.cell_idx == 2
                 and ("bb_h1" in classes or "bb_h3" in classes)
             ):
+                if not self.row_heading:
+                    self.row_heading_tag = "bb_h1" if "bb_h1" in classes else "bb_h3"
                 self.in_cell_heading = True
                 self.cell_heading_buf = []
                 return
@@ -715,11 +759,13 @@ class KuliGuideParser(HTMLParser):
             self.in_section_title = False
             self.current_section = "".join(self.section_title_buf).strip()
             self.pending_h1 = None
+            self.table_parent = None
             return
 
         if self.in_outer_h1 and "bb_h1" in classes:
             self.in_outer_h1 = False
             self.pending_h1 = "".join(self.outer_h1_buf).strip()
+            self.table_parent = self.pending_h1
             return
 
         if self.in_cell_heading and ("bb_h1" in classes or "bb_h3" in classes):
@@ -727,6 +773,8 @@ class KuliGuideParser(HTMLParser):
             txt = "".join(self.cell_heading_buf).strip()
             if txt and not self.row_heading:
                 self.row_heading = txt
+                if self.row_heading_tag == "bb_h1":
+                    self.table_parent = txt
             return
 
         if self.in_row and self.table_depth == 1 and "bb_table_tr" in classes:
@@ -797,18 +845,311 @@ class KuliGuideParser(HTMLParser):
         # Keep notes concise by stripping leading internal stat_buff debug lines if long
         notes = notes_raw[:900].strip() if notes_raw else ""
 
+        if "small node" in sec_low:
+            kind = "stat"
+        elif "blitz" in sec_low:
+            kind = "subnode" if self.row_heading_tag == "bb_h3" else "blitz"
+        elif "aura" in sec_low:
+            kind = "subnode" if self.row_heading_tag == "bb_h3" else "aura"
+        elif "combat ability" in sec_low:
+            kind = "subnode" if self.row_heading_tag == "bb_h3" else "ability"
+        elif "keystone" in sec_low:
+            kind = "keystone_mod" if self.row_heading_tag == "bb_h3" else "keystone"
+        else:
+            kind = "talent"
+
         if title and (self.row_img or quote):
             entry = {
                 "name": title,
                 "img": self.row_img or "",
                 "tooltip": quote,
                 "notes": notes,
+                "kind": kind,
+                "parent": (self.table_parent or "")
+                if self.row_heading_tag == "bb_h3"
+                else "",
             }
             candidates = [title] + [p.strip() for p in title.split("/") if p.strip()]
             for cand in candidates:
                 key = normalize_name(cand)
                 if key and key not in self.entries:
                     self.entries[key] = entry
+
+
+_FUZZY_STOPWORDS = frozenset(
+    {
+        "the",
+        "and",
+        "for",
+        "with",
+        "from",
+        "your",
+        "you",
+        "that",
+        "this",
+        "are",
+        "have",
+        "has",
+        "into",
+        "all",
+        "any",
+        "per",
+        "when",
+        "while",
+        "after",
+        "loc",
+        "talent",
+        "desc",
+        "description",
+        "passive",
+        "ability",
+        "node",
+        "buff",
+        "base",
+        "improved",
+        "new",
+        "clarified",
+        "expanded",
+        "alt",
+        "psyker",
+        "veteran",
+        "zealot",
+        "ogryn",
+        "adamant",
+        "broker",
+        "cryptic",
+        "dauntless",
+    }
+)
+
+_FUZZY_SYNONYMS: dict[str, tuple[str, ...]] = {
+    "vent": ("quell", "quelling"),
+    "venting": ("quell", "quelling"),
+    "warpfire": ("soulblaze",),
+    "soul": ("warp", "charge"),
+    "souls": ("warp", "charge"),
+    "tdr": ("toughness", "damage", "reduction"),
+    "dr": ("damage", "reduction", "resistance"),
+    "cd": ("cooldown",),
+    "cdr": ("cooldown", "reduction"),
+    "crit": ("critical",),
+    "crits": ("critical",),
+    "regen": ("regeneration", "replenish"),
+    "tox": ("toxin",),
+    "dmg": ("damage",),
+    "bfg": ("ogryn", "monstrosities", "monster"),
+    "heavies": ("heavy", "melee"),
+    "atk": ("attack",),
+}
+
+
+def _fuzzy_tokens(text: str) -> set[str]:
+    out: set[str] = set()
+    for tok in re.findall(r"[a-z0-9]+", text.lower()):
+        if len(tok) <= 1 or tok in _FUZZY_STOPWORDS or tok.isdigit():
+            continue
+        out.add(tok)
+        if tok in _FUZZY_SYNONYMS:
+            out.update(_FUZZY_SYNONYMS[tok])
+    return out
+
+
+def _parent_matches(parent_field: str, owner_name: str) -> bool:
+    if not parent_field or not owner_name:
+        return False
+    owner_parts = {normalize_name(p) for p in owner_name.split("/") if p.strip()}
+    parent_parts = {normalize_name(p) for p in parent_field.split("/") if p.strip()}
+    return bool(owner_parts & parent_parts)
+
+
+def _extract_tmeta_numbers(
+    tmeta: dict[str, Any],
+    settings_nums: dict[str, int | float],
+    archetype: str,
+) -> set[str]:
+    fvals = tmeta.get("format_values") or {}
+    if not fvals:
+        return set()
+    arch_re = re.compile(rf"^talent_settings\.{re.escape(archetype)}(?:_\d+)?\.")
+    suffix_map = {arch_re.sub("", k): v for k, v in settings_nums.items()}
+    nums: set[str] = set()
+    for info in fvals.values():
+        raw_val = info.get("value", "")
+        num: float | int | None = None
+        if re.fullmatch(r"-?\d+(?:\.\d+)?", raw_val):
+            num = float(raw_val)
+        elif m_ts := re.match(r"^talent_settings(?:_\d+)?\.(.+)$", raw_val):
+            num = settings_nums.get(raw_val) or suffix_map.get(m_ts.group(1))
+        if num is None:
+            continue
+        val = abs(float(num))
+        if info.get("format_type") == "percentage":
+            val = round(val * 100, 2)
+        nums.add(f"{int(val)}" if val == int(val) else f"{val:g}")
+    return nums
+
+
+def _type_compat_score(ntype: str, ekind: str) -> float:
+    if ntype == ekind:
+        return 6.0
+    if ntype == "stat" or ekind == "stat":
+        return -50.0
+    if ntype in {"ability", "blitz", "aura", "subnode"} and ekind in {
+        "ability",
+        "blitz",
+        "aura",
+        "subnode",
+    }:
+        return 2.0
+    if ntype in {"keystone", "keystone_mod"} and ekind in {"keystone", "keystone_mod"}:
+        return 1.5
+    if ntype == "talent" and ekind in {"subnode", "keystone_mod"}:
+        return 0.0
+    if ekind == "talent" and ntype in {"subnode", "keystone_mod"}:
+        return 0.0
+    return -10.0
+
+
+def fuzzy_match_steam_entries(
+    unmatched: list[dict[str, Any]],
+    resolved_names: dict[str, str],
+    steam_entries: dict[str, dict[str, str]],
+    used_names: set[str],
+    settings_nums: dict[str, int | float],
+    archetype: str,
+) -> dict[str, tuple[dict[str, str], float, str]]:
+    """Match remaining unmatched Lua nodes to unused kuli Steam guide entries."""
+    unique_entries: list[dict[str, str]] = []
+    seen_entry_names: set[str] = set()
+    for k, entry in steam_entries.items():
+        if k == "__guide_preview__":
+            continue
+        ename = entry.get("name", "")
+        if ename and ename not in seen_entry_names:
+            seen_entry_names.add(ename)
+            unique_entries.append(entry)
+
+    entry_meta = [
+        (
+            e,
+            _fuzzy_tokens(f"{e.get('name', '')} {e.get('tooltip', '')}"),
+            _fuzzy_tokens(e.get("notes", "")[:450]),
+            set(re.findall(r"\d+(?:\.\d+)?", e.get("tooltip", ""))),
+        )
+        for e in unique_entries
+    ]
+
+    matches: dict[str, tuple[dict[str, str], float, str]] = {}
+    stages = [
+        [u for u in unmatched if u["ntype"] not in {"subnode", "keystone_mod"}],
+        [u for u in unmatched if u["ntype"] in {"subnode", "keystone_mod"}],
+    ]
+
+    for stage_items in stages:
+        remaining = list(stage_items)
+
+        # Step A: 1-to-1 elimination for unique primary types or parent modifier groups
+        by_bucket: dict[tuple[str, str], list[dict[str, Any]]] = {}
+        for u in remaining:
+            owner_name = resolved_names.get(u.get("owner_id") or "", "")
+            by_bucket.setdefault((u["ntype"], owner_name), []).append(u)
+
+        eliminated_nids: set[str] = set()
+        for (ntype, owner_name), group in by_bucket.items():
+            if len(group) != 1:
+                continue
+            u = group[0]
+            if ntype in {"ability", "blitz", "aura", "keystone"}:
+                cands = [
+                    e
+                    for e in unique_entries
+                    if e["name"] not in used_names and e.get("kind") == ntype
+                ]
+                if len(cands) == 1:
+                    e = cands[0]
+                    matches[u["nid"]] = (e, 99.0, f"sole remaining {ntype}")
+                    used_names.add(e["name"])
+                    resolved_names[u["nid"]] = e["name"]
+                    eliminated_nids.add(u["nid"])
+            elif owner_name:
+                cands = [
+                    e
+                    for e in unique_entries
+                    if e["name"] not in used_names
+                    and _parent_matches(e.get("parent", ""), owner_name)
+                ]
+                if len(cands) == 1:
+                    e = cands[0]
+                    matches[u["nid"]] = (
+                        e,
+                        99.0,
+                        f"sole remaining mod under {owner_name.split('/', 1)[0].strip()}",
+                    )
+                    used_names.add(e["name"])
+                    resolved_names[u["nid"]] = e["name"]
+                    eliminated_nids.add(u["nid"])
+
+        remaining = [u for u in remaining if u["nid"] not in eliminated_nids]
+
+        # Step B: Greedy best-first scoring across unused entries
+        scored: list[tuple[float, dict[str, Any], dict[str, str]]] = []
+        for u in remaining:
+            tmeta = u["tmeta"]
+            fv_keys = " ".join((tmeta.get("format_values") or {}).keys())
+            fv_vals = " ".join(
+                str(info.get("value", ""))
+                for info in (tmeta.get("format_values") or {}).values()
+            )
+            node_toks = _fuzzy_tokens(
+                f"{u['raw_talent']} {u['disp_key']} {u['desc_key']} {fv_keys} {fv_vals} {u.get('ed_desc') or ''}"
+            )
+            node_nums = _extract_tmeta_numbers(tmeta, settings_nums, archetype)
+            owner_name = resolved_names.get(u.get("owner_id") or "", "")
+
+            for e, tip_toks, note_toks, tip_nums in entry_meta:
+                ekind = e.get("kind", "talent")
+                if ekind != "stat" and e["name"] in used_names:
+                    continue
+                score = _type_compat_score(u["ntype"], ekind)
+                if score <= -20.0:
+                    continue
+
+                eparent = e.get("parent", "")
+                if owner_name and eparent:
+                    score += 25.0 if _parent_matches(eparent, owner_name) else -25.0
+
+                tip_hits = len(node_toks & tip_toks)
+                note_hits = len((node_toks & note_toks) - tip_toks)
+                all_entry_toks = tip_toks | note_toks
+                jaccard = (
+                    len(node_toks & all_entry_toks) / len(node_toks | all_entry_toks)
+                    if (node_toks and all_entry_toks)
+                    else 0.0
+                )
+                num_hits = min(3, len(node_nums & tip_nums))
+                score += (
+                    tip_hits * 3.5 + note_hits * 2.0 + jaccard * 10.0 + num_hits * 2.5
+                )
+
+                if score >= 8.0 and (
+                    tip_hits + note_hits > 0
+                    or (owner_name and _parent_matches(eparent, owner_name))
+                ):
+                    scored.append((score, u, e))
+
+        scored.sort(key=lambda x: x[0], reverse=True)
+        for score, u, e in scored:
+            nid = u["nid"]
+            if nid in matches:
+                continue
+            if e.get("kind") != "stat" and e["name"] in used_names:
+                continue
+            matches[nid] = (e, round(score, 1), f"score {score:.1f}")
+            if e.get("kind") != "stat":
+                used_names.add(e["name"])
+            resolved_names[nid] = e["name"]
+
+    return matches
 
 
 def load_steam_guide(
@@ -889,6 +1230,12 @@ def humanize_id(talent_id: str, archetype: str) -> str:
         "base_reload_speed_node_buff": "Reload Speed Boost",
         "base_stamina_cost_node_buff": "Stamina Cost Reduction",
         "base_suppression_node_buff": "Suppression Boost",
+        "base_cleave_node_buff": "Cleave Boost",
+        "base_impact_node_buff": "Impact Boost",
+        "base_toxin_power_boost": "Toxin Damage Boost",
+        "base_toxin_damage_node_buff": "Toxin Damage Boost",
+        "base_damage_node_buff": "Damage Boost",
+        "base_attack_speed_node_buff": "Attack Speed Boost",
     }
     for pfx, label in base_stat_labels.items():
         if talent_id.startswith(pfx):
@@ -1216,6 +1563,119 @@ def _clean_num(s: str) -> int | float:
     return int(val) if val.is_integer() else val
 
 
+_LOC_NOISE_TOKENS = frozenset(
+    {
+        "loc",
+        "talent",
+        "desc",
+        "description",
+        "expanded",
+        "clarified",
+        "new",
+        "alt",
+        "updated",
+        "revised",
+        "base",
+        "v2",
+        "v3",
+    }
+)
+
+
+def _loc_key_tokens(key: str) -> list[str]:
+    raw = [t for t in key.lower().split("_") if t and t not in _LOC_NOISE_TOKENS]
+    deduped: list[str] = []
+    for tok in raw:
+        if not deduped or deduped[-1] != tok:
+            deduped.append(tok)
+    return deduped
+
+
+def match_ed_comment_name(
+    desc_key: str,
+    disp_key: str,
+    comment_names: dict[str, str],
+) -> str | None:
+    """Match a Lua loc key to Enhanced Descriptions titles, surviving minor key renames."""
+    if desc_key in comment_names:
+        return comment_names[desc_key]
+    if disp_key in comment_names:
+        return comment_names[disp_key]
+    if not desc_key or not comment_names:
+        return None
+
+    target_tokens = _loc_key_tokens(desc_key)
+    if not target_tokens:
+        return None
+    target_stem = "_".join(target_tokens)
+    target_set = set(target_tokens)
+
+    # Pass 1: exact stem match after stripping noise/version tokens & duplicate words
+    stem_hits = [
+        title
+        for k, title in comment_names.items()
+        if "_".join(_loc_key_tokens(k)) == target_stem
+    ]
+    if len(stem_hits) == 1:
+        return stem_hits[0]
+
+    # Pass 2: high-confidence token overlap (survives inserted words like "_seconds_")
+    scored: list[tuple[float, str]] = []
+    for k, title in comment_names.items():
+        ktoks = set(_loc_key_tokens(k))
+        if not ktoks:
+            continue
+        inter = len(target_set & ktoks)
+        jaccard = inter / len(target_set | ktoks)
+        if inter >= 3 and jaccard >= 0.72:
+            scored.append((jaccard, title))
+
+    if scored:
+        scored.sort(key=lambda x: x[0], reverse=True)
+        if len(scored) == 1 or scored[0][0] > scored[1][0]:
+            return scored[0][1]
+    return None
+
+
+_CONDITIONAL_RE = re.compile(
+    r"\b(?:when|while|after|if|until|unless|whenever|during|based on|up to|"
+    r"per stack|per\s+\d+|for each|for every|every\s+\d+|stacks?\s+\d+|"
+    r"lasts?\s+\d|for\s+\d+(?:\.\d+)?\s*s(?:ec(?:ond)?s?)?\b|"
+    r"over\s+\d+(?:\.\d+)?\s*s(?:ec(?:ond)?s?)?\b|cooldown|chance\s+to|"
+    r"next\s+\w+|first\s+(?:\d+%?|enemy|target)|within\s+\d+|above\s+\d+%?|"
+    r"below\s+\d+%?|scaling\s+down|depending\s+on|missing|available|spent|"
+    r"killing|hitting|dodging|blocking|sprinting|sliding|reloading|quelling|"
+    r"charging|winding|aiming|bracing|shooting|pushing|taking|activating|"
+    r"entering|leaving|triggering|wielding|backstab\w*|flank\w*|pounced|"
+    r"staggered|suppressed|bleeding|burning|electrocuted|toxined|marked|"
+    r"not targeting|enemies\s+[^.]*\b(?:deal|take|receive)|monstrosities\s+deal|"
+    r"allies\s+you|cyber[- ]?mastiff|companion|overload|stealth|empty|"
+    r"on\s+(?:kill|hit|melee|ranged|weakspot|crit|critical|dodge|successful|"
+    r"reload|leaving|gaining|using|taking|ability|elite|specialist|block|"
+    r"perfect|stagger\w*|push|chained|ally|damage|activating))\b",
+    re.IGNORECASE,
+)
+
+
+def _clean_num(s: str) -> int | float:
+    val = float(s)
+    return int(val) if val.is_integer() else val
+
+
+def _split_stat_clauses(desc: str) -> list[str]:
+    """Keep colon-headed bullet blocks together so triggers aren't split from their values."""
+    clauses: list[str] = []
+    for block in re.split(r"\n{2,}", desc.strip()):
+        blk = block.strip()
+        if not blk:
+            continue
+        if ":" in blk and "\n" in blk:
+            clauses.append(" ".join(blk.splitlines()))
+        else:
+            clauses.extend(re.split(r"(?<=[.!?])\s+|\n+|,\s+in addition,\s+", blk))
+    return clauses
+
+
 def extract_passive_stats(
     talent_id: str,
     node_type: str,
@@ -1233,64 +1693,97 @@ def extract_passive_stats(
         return {}
 
     stats: dict[str, int | float] = {}
-    clauses = re.split(r"(?<=[.!?])\s+|\n+|,\s+in addition,\s+", desc.strip())
+    clauses = _split_stat_clauses(desc)
 
     pct_patterns: list[tuple[str, str]] = [
         (
-            r"([+-]?\d+(?:\.\d+)?)%\s+(?:Reduced\s+)?Toughness\s+Damage\s+Reduction",
+            r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+(?:Reduced\s+)?Toughness\s+Damage\s+Reduction",
             "Toughness DR %",
         ),
-        (r"([+-]?\d+(?:\.\d+)?)%\s+Damage\s+Resistance", "Damage Resistance %"),
-        (r"([+-]?\d+(?:\.\d+)?)%\s+Max(?:imum)?\s+Health", "Health %"),
         (
-            r"([+-]?\d+(?:\.\d+)?)%\s+Toughness\s+Replenish(?:ment|ed)",
+            r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Damage\s+Resistance",
+            "Damage Resistance %",
+        ),
+        (r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Max(?:imum)?\s+Health", "Health %"),
+        (
+            r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Toughness\s+Replenishment\b",
             "Toughness Replenishment %",
         ),
-        (r"([+-]?\d+(?:\.\d+)?)%\s+Corruption\s+Resistance", "Corruption Resistance %"),
         (
-            r"([+-]?\d+(?:\.\d+)?)%\s+Melee\s+Critical\s+(?:Hit\s+)?Chance",
+            r"(?<![+-])(-\d+(?:\.\d+)?)%\s+Toughness\s+Replenished\b",
+            "Toughness Replenishment %",
+        ),
+        (
+            r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Corruption\s+Resistance",
+            "Corruption Resistance %",
+        ),
+        (
+            r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Melee\s+Critical\s+(?:Hit\s+|Strike\s+)?Chance",
             "Melee Crit Chance %",
         ),
         (
-            r"([+-]?\d+(?:\.\d+)?)%\s+Ranged\s+Critical\s+(?:Hit\s+)?Chance",
+            r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Ranged\s+Critical\s+(?:Hit\s+|Strike\s+)?Chance",
             "Ranged Crit Chance %",
         ),
-        (r"([+-]?\d+(?:\.\d+)?)%\s+Critical\s+(?:Hit\s+)?Chance", "Crit Chance %"),
-        (r"([+-]?\d+(?:\.\d+)?)%\s+Melee\s+Finesse", "Melee Finesse %"),
-        (r"([+-]?\d+(?:\.\d+)?)%\s+Weak\s*spot\s+Damage", "Weakspot Damage %"),
-        (r"([+-]?\d+(?:\.\d+)?)%\s+Melee\s+Attack\s+Speed", "Melee Attack Speed %"),
-        (r"([+-]?\d+(?:\.\d+)?)%\s+Melee\s+Damage", "Melee Damage %"),
-        (r"([+-]?\d+(?:\.\d+)?)%\s+Ranged\s+Damage", "Ranged Damage %"),
-        (r"([+-]?\d+(?:\.\d+)?)%\s+Ranged\s+Cleave", "Ranged Cleave %"),
-        (r"([+-]?\d+(?:\.\d+)?)%\s+Ranged\s+Attack\s+Suppression", "Suppression %"),
-        (r"([+-]?\d+(?:\.\d+)?)%\s+Damage\s+on\s+Warp[- ]Attacks?", "Warp Damage %"),
         (
-            r"([+-]?\d+(?:\.\d+)?)%\s+(?:Base\s+)?Damage\s+(?:against|vs\.?|\()\s*Elites?",
+            r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Critical\s+(?:Hit\s+|Strike\s+)?Chance",
+            "Crit Chance %",
+        ),
+        (r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Melee\s+Finesse", "Melee Finesse %"),
+        (r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Weak\s*spot\s+Damage", "Weakspot Damage %"),
+        (
+            r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Melee\s+Attack\s+Speed",
+            "Melee Attack Speed %",
+        ),
+        (
+            r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Melee\s+(?:Attack\s+)?Damage",
+            "Melee Damage %",
+        ),
+        (r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Ranged\s+Damage", "Ranged Damage %"),
+        (r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Ranged\s+Cleave", "Ranged Cleave %"),
+        (
+            r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Ranged\s+Attack\s+Suppression",
+            "Suppression %",
+        ),
+        (
+            r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Damage\s+on\s+Warp[- ]Attacks?",
+            "Warp Damage %",
+        ),
+        (
+            r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+(?:Base\s+)?Damage\s+(?:against|vs\.?|to|\()\s*Elites?",
             "Damage vs Elites %",
         ),
         (
-            r"([+-]?\d+(?:\.\d+)?)%\s+(?:Base\s+)?Damage\s+(?:against|vs\.?|\()\s*Ogryns?",
+            r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+(?:Base\s+)?Damage\s+(?:against|vs\.?|to|\()\s*Ogryns?",
             "Damage vs Ogryns & Monsters %",
         ),
-        (r"([+-]?\d+(?:\.\d+)?)%\s+Rending", "Rending %"),
-        (r"([+-]?\d+(?:\.\d+)?)%\s+Peril\s+Generation", "Peril Generation %"),
-        (r"([+-]?\d+(?:\.\d+)?)%\s+Passive\s+Quelling", "Passive Quelling %"),
+        (r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Rending", "Rending %"),
+        (r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Peril\s+Generation", "Peril Generation %"),
+        (r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Passive\s+Quelling", "Passive Quelling %"),
         (
-            r"(?:([+-]?\d+(?:\.\d+)?)%\s+Quell\s+Speed|Quell\s+Speed\s+by\s+([+-]?\d+(?:\.\d+)?)%)",
+            r"(?:(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Quell\s+Speed|Quell\s+Speed\s+by\s+([+-]?\d+(?:\.\d+)?)%)",
             "Quell Speed %",
         ),
-        (r"([+-]?\d+(?:\.\d+)?)%\s+Movement\s+Speed", "Movement Speed %"),
-        (r"([+-]?\d+(?:\.\d+)?)%\s+Sprint\s+Speed", "Sprint Speed %"),
-        (r"([+-]?\d+(?:\.\d+)?)%\s+Dodge\s+duration", "Dodge Duration %"),
-        (r"([+-]?\d+(?:\.\d+)?)%\s+Weapon\s+Swap\s+Speed", "Weapon Swap Speed %"),
-        (r"([+-]?\d+(?:\.\d+)?)%\s+Reload\s+Speed", "Reload Speed %"),
-        (r"([+-]?\d+(?:\.\d+)?)%\s+Clip\s+Size", "Clip Size %"),
-        (r"([+-]?\d+(?:\.\d+)?)%\s+Ammo(?:\s+Reserve)?\b", "Ammo Reserve %"),
+        (r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Movement\s+Speed", "Movement Speed %"),
+        (r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Sprint\s+Speed", "Sprint Speed %"),
+        (r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Dodge\s+duration", "Dodge Duration %"),
         (
-            r"([+-]?\d+(?:\.\d+)?)%\s+(?:Assist\s+Speed\s*&\s*)?Revive\s+Speed",
+            r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+(?:Weapon\s+)?Swap\s+Speed",
+            "Weapon Swap Speed %",
+        ),
+        (r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Reload\s+Speed", "Reload Speed %"),
+        (r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Clip\s+Size", "Clip Size %"),
+        (
+            r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+(?:to\s+your\s+Maximum\s+)?Ammo(?:\s+(?:Reserve|Capacity))?\b",
+            "Ammo Reserve %",
+        ),
+        (
+            r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+(?:Assist\s+Speed\s*&\s*)?Revive\s+Speed",
             "Revive Speed %",
         ),
-        (r"([+-]?\d+(?:\.\d+)?)%\s+Stamina\s+Regen", "Stamina Regen %"),
+        (r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Stamina\s+Regen", "Stamina Regen %"),
+        (r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Cleave\b", "Cleave %"),
+        (r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+Impact\b", "Impact %"),
     ]
 
     for clause in clauses:
@@ -1301,7 +1794,7 @@ def extract_passive_stats(
         # Flat stats
         if (
             m := re.search(
-                r"([+-]?\d+(?:\.\d+)?)\s+Toughness\b(?!\s*(?:Damage|Replenish|Regen))",
+                r"(?<![+-])([+-]?\d+(?:\.\d+)?)\s+Toughness\b(?!\s*(?:Damage|Replenish|Regen))",
                 c,
                 re.IGNORECASE,
             )
@@ -1312,7 +1805,7 @@ def extract_passive_stats(
 
         if (
             m := re.search(
-                r"([+-]?\d+(?:\.\d+)?)\s+Stamina\b(?!\s*(?:Regen|Cost))",
+                r"(?<![+-])([+-]?\d+(?:\.\d+)?)\s+Stamina\b(?!\s*(?:Regen|Cost))",
                 c,
                 re.IGNORECASE,
             )
@@ -1321,11 +1814,11 @@ def extract_passive_stats(
                 f"{stats.get('Stamina', 0) + _clean_num(m.group(1)):.2f}"
             )
 
-        if m := re.search(r"([+-]?\d+)\s+Wounds?\b", c, re.IGNORECASE):
+        if m := re.search(r"(?<![+-])([+-]?\d+)\s+Wounds?\b", c, re.IGNORECASE):
             stats["Wounds"] = stats.get("Wounds", 0) + int(m.group(1))
 
         if m := re.search(
-            r"(?:([+-]?\d+)\s+Effective\s+Dodges?|number of Dodges[^.]*?by\s+(\d+))",
+            r"(?:(?<![+-])([+-]?\d+)\s+Effective\s+Dodges?|number of Dodges[^.]*?by\s+(\d+))",
             c,
             re.IGNORECASE,
         ):
@@ -1334,7 +1827,7 @@ def extract_passive_stats(
             )
 
         if m := re.search(
-            r"([+-]?\d+(?:\.\d+)?)%\s+(?:Radius\s+for\s+your\s+Coherency|Coherency\s+(?:Aura\s+)?radius)",
+            r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+(?:Radius\s+for\s+your\s+Coherency|Coherency\s+(?:Aura\s+)?radius)",
             c,
             re.IGNORECASE,
         ):
@@ -1354,15 +1847,12 @@ def extract_passive_stats(
                 if "Damage" in label:
                     matched_dmg = True
 
-        if (
-            not matched_dmg
-            and "Overload" not in c
-            and (
-                m := re.search(
-                    r"([+-]?\d+(?:\.\d+)?)%\s+(?:Base\s+)?Damage\b(?!\s+(?:Reduction|Resistance|Taken|to\s+Ranged\s+Backstab))",
-                    c,
-                    re.IGNORECASE,
-                )
+        # Only match truly global Damage % (never "Damage vs/against/to <specific enemy>")
+        if not matched_dmg and (
+            m := re.search(
+                r"(?<![+-])([+-]?\d+(?:\.\d+)?)%\s+(?:Base\s+)?Damage\b(?!\s*(?:Reduction|Resistance|Taken|vs\.?|against|to\b|on\b|from\b))",
+                c,
+                re.IGNORECASE,
             )
         ):
             stats["Damage %"] = _clean_num(
@@ -1517,7 +2007,7 @@ def main() -> None:
     )
 
     prefer_steam = args.desc_source == "steam" or (
-        args.desc_source is None and not ed_strings and bool(steam_entries)
+        args.desc_source is None and bool(steam_entries)
     )
 
     widget_to_id, id_to_lua = assign_stable_node_ids(lua_nodes, set(existing_by_id))
@@ -1609,6 +2099,10 @@ def main() -> None:
     moved_ids: list[str] = []
     matched_ed = 0
     matched_steam = 0
+    used_steam_names: set[str] = set()
+    resolved_steam_names: dict[str, str] = {}
+    unmatched_meta: list[dict[str, Any]] = []
+    node_by_id: dict[str, dict[str, Any]] = {}
 
     for nid, ln in id_to_lua.items():
         ltype = ln["type"]
@@ -1627,7 +2121,7 @@ def main() -> None:
         ed_name = (
             clean_loc_text(ed_strings[disp_key]) if disp_key in ed_strings else None
         )
-        cmt_name = ed_comment_names.get(desc_key)
+        cmt_name = match_ed_comment_name(desc_key, disp_key, ed_comment_names)
         fallback_name = (
             f"{archetype.title()} Start"
             if ltype == "start"
@@ -1662,8 +2156,24 @@ def main() -> None:
                 break
         if steam_hit:
             matched_steam += 1
+            used_steam_names.add(steam_hit["name"])
+            resolved_steam_names[nid] = steam_hit["name"]
             if not prev_is_curated and "/" not in steam_hit["name"]:
                 name = steam_hit["name"]
+        elif ltype != "start":
+            unmatched_meta.append(
+                {
+                    "nid": nid,
+                    "raw_talent": raw_talent,
+                    "ntype": ntype,
+                    "owner_id": mod_owner.get(nid),
+                    "disp_key": disp_key,
+                    "desc_key": desc_key,
+                    "tmeta": tmeta,
+                    "ed_desc": None,
+                    "prev_is_curated": prev_is_curated,
+                }
+            )
 
         # Resolve Enhanced Descriptions text
         ed_desc = None
@@ -1798,7 +2308,56 @@ def main() -> None:
         elif prev is None and desc_key and str(desc).startswith("[TODO:"):
             node["notes"] = f"Loc key: {desc_key}"
 
+        if not steam_hit and unmatched_meta and unmatched_meta[-1]["nid"] == nid:
+            unmatched_meta[-1]["ed_desc"] = ed_desc
+        node_by_id[nid] = node
         out_nodes.append(node)
+
+    # Pass 2: fuzzy-match remaining unmatched nodes against unused Steam guide entries
+    if steam_entries and unmatched_meta:
+        fuzzy_hits = fuzzy_match_steam_entries(
+            unmatched_meta,
+            resolved_steam_names,
+            steam_entries,
+            used_steam_names,
+            settings_nums,
+            archetype,
+        )
+        if fuzzy_hits:
+            print(f"Fuzzy-matched {len(fuzzy_hits)} node(s) to Steam guide:")
+        meta_by_id = {u["nid"]: u for u in unmatched_meta}
+        for nid, (entry, _score, reason) in fuzzy_hits.items():
+            matched_steam += 1
+            node = node_by_id[nid]
+            um = meta_by_id[nid]
+            clean_title = entry["name"].split("/", 1)[0].strip()
+            if not um["prev_is_curated"] or args.refresh_text:
+                node["name"] = clean_title
+            if entry.get("img") and not node.get("img"):
+                node["img"] = entry["img"]
+                if args.download_icons and entry["img"].startswith(
+                    ("http://", "https://")
+                ):
+                    icon_jobs.append((nid, entry["img"]))
+            if entry.get("tooltip") and (
+                prefer_steam or str(node.get("description", "")).startswith("[TODO:")
+            ):
+                node["description"] = entry["tooltip"]
+            if entry.get("notes") and (
+                args.refresh_text
+                or not node.get("notes")
+                or str(node.get("notes", "")).startswith("Loc key:")
+            ):
+                node["notes"] = entry["notes"]
+            auto_stats = extract_passive_stats(
+                um["raw_talent"],
+                um["ntype"],
+                str(node.get("description", "")),
+                base_stats,
+            )
+            if auto_stats:
+                node["stats"] = auto_stats
+            print(f"  {nid} -> {clean_title} ({reason})")
 
     # Preserve existing node order so shared build codes stay valid
     type_order = {
@@ -1853,7 +2412,8 @@ def main() -> None:
     out_filename = args.out_file or (
         args.existing.name if args.existing else f"{archetype}.json"
     )
-    title = args.title or existing_cfg.get("title") or f"Darktide — {archetype.title()}"
+    display_arch = ARCHETYPE_DISPLAY_NAMES.get(archetype, archetype.title())
+    title = args.title or existing_cfg.get("title") or f"Darktide — {display_arch}"
     subtitle = (
         existing_cfg.get("subtitle")
         or f"Synced from {tree_path.name} (layout v{tree.get('version', '?')})"
@@ -1902,6 +2462,15 @@ def main() -> None:
     old_edges = {tuple(sorted(e)) for e in existing_cfg.get("edges", [])}
     print(f"Wrote {len(out_nodes)} nodes, {len(out_edges)} edges -> {out_path}")
     print(f"Matched descriptions: Enhanced={matched_ed}, SteamGuide={matched_steam}")
+    missing_nodes = [
+        n for n in out_nodes if str(n.get("description", "")).startswith("[TODO:")
+    ]
+    if missing_nodes:
+        print(
+            f"Unmatched nodes ({len(missing_nodes)}) — add to TALENT_NAME_OVERRIDES if needed:"
+        )
+        for mn in missing_nodes:
+            print(f'    "{mn["id"]}": "",  # {mn.get("notes", "")}')
     if existing_by_id:
         print(
             f"Topology diff: +{len(added_ids)} added, -{len(removed_ids)} removed, ~{len(moved_ids)} moved "

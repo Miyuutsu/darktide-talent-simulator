@@ -1,0 +1,1471 @@
+{
+  "title": "Darktide — Zealot",
+  "subtitle": "Synced from zealot_tree.lua (layout v29)",
+  "maxPoints": 30,
+  "baseStats": {
+    "Health": 200,
+    "Toughness": 125,
+    "Wounds": 2,
+    "Stamina": 3,
+    "Crit Chance %": 5,
+    "Coherency Radius (m)": 8,
+    "Melee Attack Speed %": 0,
+    "Melee Damage %": 0,
+    "Toughness DR %": 0,
+    "Corruption Resistance %": 0,
+    "Sprint Speed %": 0,
+    "Movement Speed %": 0
+  },
+  "exclusiveGroups": {
+    "blitz": {
+      "label": "Blitz (Max 1)",
+      "max": 1
+    },
+    "resist_death_1": {
+      "label": "Resist Death 1 (Max 1)",
+      "max": 1
+    },
+    "aura": {
+      "label": "Aura (Max 1)",
+      "max": 1
+    },
+    "combat": {
+      "label": "Combat (Max 1)",
+      "max": 1
+    },
+    "prayer_1": {
+      "label": "Prayer 1 (Max 1)",
+      "max": 1
+    },
+    "cdr_1": {
+      "label": "Cdr 1 (Max 1)",
+      "max": 1
+    },
+    "keystone": {
+      "label": "Keystone (Max 1)",
+      "max": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "name": "Zealot Start",
+      "type": "hub",
+      "x": 4.7,
+      "y": 0.0,
+      "img": "icons/zealot/start.png",
+      "cost": 0,
+      "isRoot": true,
+      "autoActive": true,
+      "description": "Starting node for Zealot."
+    },
+    {
+      "id": "zealot_improved_stun_grenade",
+      "name": "Stunstorm Grenade",
+      "type": "blitz",
+      "x": 2.49,
+      "y": 6.24,
+      "img": "icons/zealot/zealot_improved_stun_grenade.png",
+      "exclusiveGroup": "blitz",
+      "description": "Throw a grenade that stuns all Enemies within its blast radius.",
+      "notes": "Throws a shock grenade that explodes. The explosion itself does not deal damage or stagger but applies a staggering Electrocution effect to all enemies within its range.\n\nStarting version: (Stun Grenade)\n• Fuse time: 1.5s\n• Max velocity: 30 (aimed, quick throw), 8 (underhand)\n• Deals very low direct impact damage\n• Explosion radius: 8m\n• Suppression radius (explosion): 15m\n• Electrocution: lasts 8s; deals 8 base damage; deals damage and stagger in a tick interval between 0.3s and 0.8s (randomly chosen); staggers all enemies in range except Mutants, Poxburster, monstrosities and Captains/Twins; ignores Bulwark/Vanguards shields; can be refreshed during active duration; for details on Electrocution, see 'Damage over Time Effects' section\n\nAugmented version: (Stunstorm Grenade)\n\nstat buff: explosion_radius_modifier_shock\n\n• Same properties as the starting version\n• Explosion radius is incre"
+    },
+    {
+      "id": "zealot_flame_grenade",
+      "name": "Immolation Grenade",
+      "type": "blitz",
+      "x": 4.7,
+      "y": 6.24,
+      "img": "icons/zealot/zealot_flame_grenade.png",
+      "exclusiveGroup": "blitz",
+      "description": "Throw a grenade that leaves a layer of flaming liquid, Burning and Staggering enemies, and barring their path. Most effective against Unarmoured Enemies.",
+      "notes": "Throws a grenade that explodes leaving a fire area that deals randomly varying damage to all enemies within range in random intervals. The fire area spreads until it reaches its maximum expansion.\n\n• Fuse time: 1.7s\n• Max velocity: 30 (aimed, quick throw), 8 (underhand)\n• Deals very low direct impact damage\n• Initial explosion deals very low damage and does not stagger\n• Radius of initial explosion: 1m\n• Suppression radius (explosion): 10m\n• Fire area: covers 150 units (cell_size: 0.75) adjusting its spread depending on map geometry; lasts 15s; incentivizes enemies to path around it\n• Fire area damage (while in fire area): has a tick interval between 0.5s and 1.25s (randomly chosen); does not stagger; deals randomly varying damage: between 43.75 and 131.25 base damage per tick (Damnation/Auric); ignores Bulwark/Vanguards shields and Captains/Twins void shield\n• Armor damage modifiers (wh"
+    },
+    {
+      "id": "zealot_throwing_knives",
+      "name": "Blades of Faith",
+      "type": "blitz",
+      "x": 6.91,
+      "y": 6.24,
+      "img": "icons/zealot/zealot_throwing_knives.png",
+      "exclusiveGroup": "blitz",
+      "description": "Throw a consecrated knife to deal high Damage to a Single Enemy. Very effective against most Enemies; less effective against Carapace Armour.\n\n- Quick Throw\n- Killing Elite & Special Enemies in Melee replenishes 1 knife\n- Ammo boxes replenish knives",
+      "notes": "Throws a projectile (knife) with a curving trajectory.\n\n• Max travel time: 1.5s (the knife disappears after this time if it didn't hit a target)\n• Max velocity: 75\n• Suppression radius (on kill): 5m\n• Cleave (projectile): 2 hit mass\n• Damage: 585 base damage; no damage falloff\n• Armor damage modifiers (projectile):\n\n• Ammo: replenishes 1 knife per melee elite or special kill; 2 knives per small ammo pickup; 6 knives per big ammo pickup, all knives per ammo crate\n\n• Buff Interactions: Throwing Knives are affected by perks of currently wielded weapons, by Combat Stimm, and by the following buffs from:"
+    },
+    {
+      "id": "zealot_toughness_damage_reduction_coherency_improved",
+      "name": "Benediction",
+      "type": "aura",
+      "x": 2.21,
+      "y": 12.78,
+      "img": "icons/zealot/zealot_toughness_damage_reduction_coherency_improved.png",
+      "exclusiveGroup": "aura",
+      "description": "+X% Toughness Damage Reduction for you and Allies in Coherency.",
+      "notes": "stat buff: toughness_damage_taken_multiplier\n\nGrants toughness damage reduction to Zealot and to allies while they are in coherency with Zealot. Stacks multiplicatively with other damage reduction buffs. Does not stack with the same aura from another Zealot.\n\nStarting version: (The Emperor's Will) \nGrants 7.5% toughness damage reduction.\n\nAugmented version: (Benediction) \nGrants 15% toughness damage reduction."
+    },
+    {
+      "id": "zealot_corruption_healing_coherency_improved",
+      "name": "Beacon of Purity",
+      "type": "aura",
+      "x": 4.7,
+      "y": 12.78,
+      "img": "icons/zealot/zealot_corruption_healing_coherency_improved.png",
+      "exclusiveGroup": "aura",
+      "description": "Heal 1.5 Corruption from the current Wound for you and Allies in Coherency every 1s.",
+      "notes": "function: reduce_permanent_damage\n\nRemoves 1.5 corruption damage per second for Zealot and for allies while they are in coherency with Zealot; heals corruption damage up to the next health segment. This rate is high enough to counter a grimoire's corruption damage tick rate. However, the initial grimoire_chunk of 40 base corruption damage per book cannot be removed."
+    },
+    {
+      "id": "zealot_stamina_cost_multiplier_aura",
+      "name": "Zealous",
+      "type": "aura",
+      "x": 7.18,
+      "y": 12.78,
+      "img": "icons/zealot/zealot_stamina_cost_multiplier_aura.png",
+      "exclusiveGroup": "aura",
+      "description": "-15% Stamina Cost and 0.15s Stamina Regeneration Delay Reduction, for you and Allies in Coherency.",
+      "notes": "stat buffs: \nstamina_cost_multiplier\nstamina_regeneration_delay\n\nThis aura does two things:\n\n(1) Reduces any kind of stamina drain by 15% for Zealot and allies who are in coherency with Zealot. This includes stamina drain by blocking, pushing, sprinting, jumping while sprinting, dodge-cancelling sticky attacks, Ogryn's Concentrate, and Veteran's Deadshot. \n\nStacks multiplicatively with the same buff from Celerity Stimm and Veteran's Invigorated; also stacks multiplicatively with sprinting cost reduction buffs from Relentless Fervor, Sprint Efficiency on curios, ranged and melee weapon perks, and Celerity Stimm; also stacks multiplicatively with block cost reduction buffs from Block Efficiency on curios and melee weapons, Arbitrator's Retaliatory Force, Psyker's Kinetic Deflection, and weapon blessings like Deflector and Last Guard.\n\n(2) Reduces the base stamina regeneration delay by 0.15"
+    },
+    {
+      "id": "zealot_attack_speed_post_ability",
+      "name": "Fury of the Faithful",
+      "type": "ability",
+      "x": 1.38,
+      "y": 15.45,
+      "img": "icons/zealot/zealot_attack_speed_post_ability.png",
+      "exclusiveGroup": "combat",
+      "description": "Dash forward, Replenishing 50% Toughness & gaining +20% Attack Speed fo 10s. Your next Melee Hit gains +25% Damage, has +100% Rending, and is a guaranteed Critical Hit.\n\nBase Cooldown: 30s.",
+      "notes": "stat buffs: \nmelee_damage\nmelee_critical_strike_chance\nmelee_rending_multiplier\nattack_speed\n\nfunction: recover_percentage_toughness\n\nDash:\n• Range: 7m (base); up to 21m (aimed)\n• Can be aimed at enemies by holding the button; target is visually highlighted\n• Cannot be activated while jumping or falling\n• Aimed dash can be canceled either by blocking or backwards movement input; unaimed dash always moves Zealot 7m\n• Cannot change direction while dashing\n• Puts Zealot in is_dodging state and grants immunity to toughness damage while dashing\n• Stops at Captains/Twins void shield and at enemies with base armor types Carapace and Unyielding (this includes all enemy ogryns and monstrosities)\n• Applies a light stagger on impact in a 3m radius\n\nStarting version: (Chastise the Wicked)\n• Replenishes a fixed amount of 50% maximum toughness on activation\n• Increases melee damage by 25% for the next"
+    },
+    {
+      "id": "zealot_bolstering_prayer",
+      "name": "Chorus of Spiritual Fortitude",
+      "type": "ability",
+      "x": 4.7,
+      "y": 15.45,
+      "img": "icons/zealot/zealot_bolstering_prayer.png",
+      "exclusiveGroup": "combat",
+      "description": "Wield a holy relic that releases pulses of energy every 0.8s, staggering and suppressing nearby enemies. While channeling, Allies in Coherency have Stun Immunity and Unkillable.\n\nEach pulse Replenishes 45% Toughness to Allies in Coherency and grants them an additional +15 Max Toughness up to a total of +75, lasting 10s.\n\n60s Base Cooldown.",
+      "notes": "buff keywords:\nstun_immune\nunkillable\n\nstat buff: toughness_bonus_flat\n\nfunction: recover_percentage_toughness\n\nHoly Relic:\n• Channeling: starts upon activation, lasts 3.66s, and releases a pulse every 0.8s (5 pulses total); can be canceled by blocking, sprinting, weapon swapping, or by pressing the ability button again\n• Cooldown: 60s; while channeling, Holy Relic's cooldown is paused but its remaining cooldown can still be reduced by using a Concentration Stimm before activation; its maximum cooldown can be reduced by Psyker's aura Seer's Presence and the difficulty mutators that reduce ability cooldowns by 20%\n\nPulses – Zealot & Allies:\nEach pulse does four things for Zealot and allies who are in coherency with Zealot:\n\n(1) Grants immunity to stuns from both melee and ranged attacks for 1.5s; can be refreshed during active duration.\n\n(2) Makes a character unkillable for 1.5s; can be r"
+    },
+    {
+      "id": "zealot_stealth",
+      "name": "Shroudfield",
+      "type": "ability",
+      "x": 8.01,
+      "y": 15.45,
+      "img": "icons/zealot/zealot_stealth.png",
+      "exclusiveGroup": "combat",
+      "description": "Enter Stealth for 3s. While in Stealth gain +20% Movement Speed, +150% Backstab Damage, +150% Finesse Damage, +100% Critical Chance & +100% Melee Rending. Attacking makes you leave Stealth.\n\nBase Cooldown: 30s.",
+      "notes": "buff keywords: \ninvisible\nallow_backstabbing\nallow_flanking\n\nstat buffs: \nmovement_speed\ncritical_strike_chance\nbackstab_damage\nflanking_damage\nfinesse_modifier_bonus\nmelee_rending_multiplier\n\nStealth:\n• Become invisible for 3s dropping all enemy aggro: melee enemies reaggro immediately to another target if possible; firing ranged enemies stop shooting, then reaggro if possible; Daemonhosts and Pack Master keep aggro once they are locked on a player\n• Can still take damage during invisibility\n• Stealth breaks on: hitting enemies with a melee attack; any ranged attack; throwing a grenade (quickthrow, aimed or underhand); finishing a rescue/revive/pull up/free from net action\n• Stealth does not break on: pushing enemies; using stimms (on self or team mates); exploding grenades that have been thrown before going invisible; active DoT ticks; operating the Auspex device or minigame\n• Stealth"
+    },
+    {
+      "id": "zealot_fotf_refund_cooldown",
+      "name": "Unrelenting Fury",
+      "type": "subnode",
+      "x": 0.0,
+      "y": 15.45,
+      "img": "icons/zealot/zealot_fotf_refund_cooldown.png",
+      "requiresAll": [
+        "zealot_attack_speed_post_ability"
+      ],
+      "description": "Killing an Elite or Specialist within 5s of using Fury of the Faithful restores +20% Ability Cooldown. Maximum once per use.",
+      "notes": "function: restore_ability_charge_percentage\n\nAfter combat ability use, killing one elite or one special within 5s reduces the remaining ability cooldown of Fury of the Faithful by 20% (i.e. by 6s by default). Procs on kills with melee attacks, ranged attacks, and DoTs.\n\nProcs separately from the remaining cooldown reduction effects of Invocation of Death, Martyr's Purpose, Pious Cut-Throat, and Concentration Stimm. This talent's percentage-based cooldown reduction is not modified by curio stat Combat Ability Regeneration which only increases the base regen rate of a combat ability."
+    },
+    {
+      "id": "zealot_channel_grants_toughness_damage_reduction",
+      "name": "Holy Cause",
+      "type": "subnode",
+      "x": 3.32,
+      "y": 15.45,
+      "img": "icons/zealot/zealot_channel_grants_toughness_damage_reduction.png",
+      "exclusiveGroup": "prayer_1",
+      "requiresAll": [
+        "zealot_bolstering_prayer"
+      ],
+      "description": "Each pulse grants +8% Toughness Damage Reduction to you and Allies in Coherency. Stacking 5 times. Lasts 10s.",
+      "notes": "stat buff: toughness_damage_taken_multiplier\n\nEach pulse grants stacks (up to 5) to Zealot and allies who are in coherency with Zealot. Stacks last for 10s and can be refreshed during active duration. Per stack, grants 8% toughness damage reduction (up to 40%); stacks linearly with itself (i.e. 2 stacks = 16%, 3 = 24% toughness damage reduction, etc), and multiplicatively with other damage reduction buffs."
+    },
+    {
+      "id": "zealot_channel_grants_damage",
+      "name": "Ecclesiarch's Call",
+      "type": "subnode",
+      "x": 6.08,
+      "y": 15.45,
+      "img": "icons/zealot/zealot_channel_grants_damage.png",
+      "exclusiveGroup": "prayer_1",
+      "requiresAll": [
+        "zealot_bolstering_prayer"
+      ],
+      "description": "Each pulse grants +6% Damage to you and Allies in Coherency. Stacking 5 times. Lasts 10s.",
+      "notes": "stat buff: damage\n\nEach pulse grants stacks (up to 5) to Zealot and allies who are in coherency with Zealot. Stacks last for 10s and can be refreshed during active duration. Per stack, increases any damage by 6% (up to +30%); stacks additively with other damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "zealot_increased_duration",
+      "name": "Master-Crafted Shroudfield",
+      "type": "subnode",
+      "x": 9.67,
+      "y": 15.45,
+      "img": "icons/zealot/zealot_increased_duration.png",
+      "requiresAll": [
+        "zealot_stealth"
+      ],
+      "description": "Shroudfield duration increased by 2s. Upon leaving Stealth, gain -75% Threat and 50% Backstab Damage for 5s.",
+      "notes": "stat buffs: \nthreat_weight_multiplier\nbackstab_damage\n\nIncreases the duration of invisibility from 3s to 5s. Additionally, when invisibility ends, does two things for 5s: \n\n(1) Grants a threat weight reduction of 75%. Generally, there are multiple weight factors (e.g. distance, number of occupied slots, being disabled, being targeted by a monster, etc) that are used during combat to calculate the score which determines the enemy target selection of player units. This talent grants a weight multiplier which manipulates that overall score in the player's favor to make it less likely to be targeted by enemies.\n\n(2) Increases damage by 50% when backstabbing; stacks additively with the backstab damage buff from Backstabber, and multiplicatively during calculation with other damage buffs and power level buffs.\n\n'Backstabbing' refers to melee attacks executed from within a specific angle[i.imgu"
+    },
+    {
+      "id": "zealot_additional_charge_of_ability",
+      "name": "Redoubled Zeal",
+      "type": "subnode",
+      "x": 0.28,
+      "y": 16.34,
+      "img": "icons/zealot/zealot_additional_charge_of_ability.png",
+      "requiresAll": [
+        "zealot_attack_speed_post_ability"
+      ],
+      "description": "Fury of the Faithful now has 2 charges.",
+      "notes": "Adds a second charge to the combat ability. The cooldown of the second charge only starts after the first charge has finished its cooldown."
+    },
+    {
+      "id": "zealot_leaving_stealth_restores_toughness",
+      "name": "Invigorating Revelation",
+      "type": "subnode",
+      "x": 9.12,
+      "y": 16.64,
+      "img": "icons/zealot/zealot_leaving_stealth_restores_toughness.png",
+      "requiresAll": [
+        "zealot_stealth"
+      ],
+      "description": "Shroudfield Replenishes 50% Toughness. Gain +30% Damage Resistance for 8s upon exiting Stealth.",
+      "notes": "stat buff: damage_taken_multiplier\n\nfunction: recover_percentage_toughness\n\nThis talent does two things:\n\n(1) When invisibility starts, replenishes 50% of maximum toughness. The effectiveness of this toughness replenishment is affected by Restorative Verses and certain player debuffs like toxic gas.\n\n(2) When invisibility ends, reduces both toughness and health damage taken by 30% for 8s; stacks multiplicatively with other damage reduction buffs."
+    },
+    {
+      "id": "zealot_stealth_cooldown_regeneration",
+      "name": "Perfectionist",
+      "type": "subnode",
+      "x": 10.5,
+      "y": 16.64,
+      "img": "icons/zealot/zealot_stealth_cooldown_regeneration.png",
+      "requiresAll": [
+        "zealot_stealth"
+      ],
+      "description": "Restore Ability Cooldown on Stealth Kill. Monstrosities restore 50%, Ogryns restore 30%, and others restore 15%.",
+      "notes": "function: restore_ability_charge_percentage\n\nWhile invisible, killing enemies reduces the remaining ability cooldown of Shroudfield by a specific amount varying per target type (1s internal cooldown):\n\nProcs separately from the remaining cooldown reduction effects of Invocation of Death, Martyr's Purpose, Pious Cut-Throat, and Concentration Stimm. This talent's percentage-based cooldown reduction is not modified by curio stat Combat Ability Regeneration which only increases the base regen rate of a combat ability."
+    },
+    {
+      "id": "zealot_crits_grant_cd",
+      "name": "Invocation of Death",
+      "type": "subnode",
+      "x": 1.38,
+      "y": 17.83,
+      "img": "icons/zealot/zealot_crits_grant_cd.png",
+      "exclusiveGroup": "cdr_1",
+      "description": "+100% Ability Cooldown Regeneration for 3s on Melee Critical Hits.",
+      "notes": "function: restore_ability_resource\n\nHitting an enemy with a critical melee attack reduces the remaining ability cooldown by 1s per second for 3.25 seconds in addition to Zealot's base combat ability cooldown rate of 1s per second. This results in a total cooldown reduction of 6.25s per proc by default (3.25s from base rate + 3×1s from talent). Can be refreshed during active duration.\n\nProcs separately from the base regen rate increase of curio stat Combat Ability Regeneration and the remaining cooldown reduction effects of Unrelenting Fury, Perfectionist, and Concentration Stimm."
+    },
+    {
+      "id": "zealot_restore_stealth_cd_on_damage",
+      "name": "Martyr's Purpose",
+      "type": "subnode",
+      "x": 4.7,
+      "y": 17.83,
+      "img": "icons/zealot/zealot_restore_stealth_cd_on_damage.png",
+      "exclusiveGroup": "cdr_1",
+      "description": "Up to +50% Ability Cooldown Regeneration based on Missing Health. Max reached at 25% Current Health.",
+      "notes": "function: restore_ability_resource\n\nBased on current health percentage, reduces Zealot's remaining ability cooldown by up to 0.5s per second in addition to Zealot's base combat ability cooldown rate of 1s per second. This effect scales linearly and caps out when at or below 25% of maximum health:\n\nProcs separately from the base regen rate increase of curio stat Combat Ability Regeneration and the remaining cooldown reduction effects of Unrelenting Fury, Perfectionist, and Concentration Stimm."
+    },
+    {
+      "id": "zealot_backstab_kills_restore_cd",
+      "name": "Pious Cut-Throat",
+      "type": "subnode",
+      "x": 8.01,
+      "y": 17.83,
+      "img": "icons/zealot/zealot_backstab_kills_restore_cd.png",
+      "exclusiveGroup": "cdr_1",
+      "description": "+75% Ability Cooldown Regeneration for 2s after a Melee Backstab or Melee Weakspot hit.",
+      "notes": "function: restore_ability_resource\n\nHitting an enemy with a melee attack when backstabbing or hitting an enemy's weakspot with a melee attack reduces the remaining ability cooldown by 0.75s per second for 2 seconds in addition to Zealot's base combat ability cooldown rate of 1s per second. This results in a total cooldown reduction of 3.5s per proc by default (2s from base rate + 2×0.75=1.5s from talent). Can be refreshed during active duration.\n\nProcs separately from the base regen rate increase of curio stat Combat Ability Regeneration and the remaining cooldown reduction effects of Unrelenting Fury, Perfectionist, and Concentration Stimm."
+    },
+    {
+      "id": "zealot_increase_ranged_close_damage",
+      "name": "Anoint in Blood",
+      "type": "talent",
+      "x": 2.49,
+      "y": 1.49,
+      "img": "icons/zealot/zealot_increase_ranged_close_damage.png",
+      "description": "Up to +25% Base Ranged Damage, reduced the further you are from the target.",
+      "notes": "stat buff: damage_near\n\nWhile the ranged weapon is wielded, increases any damage by 25% against enemies within a 12.5m radius; stacks additively with other damage buffs, and multiplicatively with power level buffs. Beyond 12.5m, the damage buff falls off convexly[i.imgur.com](dropping off sharply at first, then leveling out) until it loses its effect entirely at 30m:\n\nThis also increases the damage of Blades of Faith, explosions, and DoTs (including Immolation Grenade's fire area damage and Stunstorm Grenade / Stun Grenade's Electrocution) as long as Zealot stays within 30m to the enemy and wields the ranged weapon.\n\nNote that ranged weapons interact differently with this talent depending on their individual effective damage ranges: For example, Infantry Lasguns have inverted falloff; they deal their lowest damage within 7m, then ramp up to their highest damage at 15m and beyond. With th"
+    },
+    {
+      "id": "zealot_multi_hits_increase_damage",
+      "name": "Disdain",
+      "type": "talent",
+      "x": 4.7,
+      "y": 1.49,
+      "img": "icons/zealot/zealot_multi_hits_increase_damage.png",
+      "description": "+5% Damage on your next Melee Attack for each Enemy Hit. Stacks 5 times.",
+      "notes": "stat buff: melee_damage\n\nHitting enemies with melee attacks grants stacks (up to 5); can generate multiple stacks per swing when cleaving. Stacks last until consumed, hitting air consumes all current stacks. Melee special actions of ranged weapons (bashes, etc) can generate and consume stacks.\n\nPer stack, increases the damage of the next melee attack by 5% (up to +25%); stacks additively with other damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "zealot_backstab_damage",
+      "name": "Backstabber",
+      "type": "talent",
+      "x": 6.91,
+      "y": 1.49,
+      "img": "icons/zealot/zealot_backstab_damage.png",
+      "description": "+25% Damage on Backstab and Flanking Hits.",
+      "notes": "buff keywords: \nallow_backstabbing\nallow_flanking\n\nstat buffs: \nbackstab_damage\nflanking_damage\n\nThis talent does two things:\n\n(1) Enables backstabbing. Increases damage by 25% when backstabbing; stacks additively with backstab damage buffs from Shroudfield and Master-Crafted Shroudfield), and multiplicatively during calculation with other damage buffs and power level buffs.\n\n'Backstabbing' refers to melee attacks executed from within a specific angle[i.imgur.com] behind an enemy's back. \n\n(2) Enables flanking. Increases damage by 25% when flanking; stacks additively with the flanking damage buff from Shroudfield and Raking Fire weapon blessing, and multiplicatively during calculation with other damage buffs and power level buffs. \n\n'Flanking' refers to ranged attacks executed from within a specific angle[i.imgur.com]behind an enemy's back."
+    },
+    {
+      "id": "zealot_toughness_while_shooting",
+      "name": "The Voice of Terra",
+      "type": "talent",
+      "x": 2.49,
+      "y": 2.67,
+      "img": "icons/zealot/zealot_toughness_while_shooting.png",
+      "description": "Replenish 10% Toughness per second while Shooting.",
+      "notes": "function: recover_percentage_toughness\n\nReplenishes 10% of maximum toughness per second while actively shooting and for 0.5s after active shooting state has ended. Procs in addition to weapon blessings like Inspiring Barrage, Reassuringly Accurate, Gloryhunter.\n\nThe effectiveness of this talent's toughness replenishment is affected by Restorative Verses and certain player debuffs like toxic gas."
+    },
+    {
+      "id": "zealot_toughness_in_melee",
+      "name": "Enemies Within, Enemies Without",
+      "type": "talent",
+      "x": 3.87,
+      "y": 2.67,
+      "img": "icons/zealot/zealot_toughness_in_melee.png",
+      "description": "Replenish +2.5% Toughness per Second while within 5m Range of an Enemy, increased by +1% per Enemy. Monstrosities count as 5. Max +7.5%.",
+      "notes": "function: recover_percentage_toughness\n\nBased on the number of enemies within 5m of Zealot, replenishes a specific amount of maximum toughness per second:\n\nAlternatively, as long as one monstrosity (Beast of Nurgle, Daemonhosts, Chaos Spawn, Pack Master, Plague Ogryn, Prophet of Decay) or one Captain/Twin is within range, the maximum replenishment amount of 7.5% of max toughness per second is granted.\n\nThe toughness replenishment is inactive while Zealot is disabled; this includes hanging from a ledge, netted by Trapper, pounced by Pox Hound, grabbed by Mutant, Daemonhost, or Chaos Spawn, and consumed by Beast of Nurgle. Does not interact with coherency toughness regeneration. \n\nThe effectiveness of this talent's toughness replenishment is affected by Restorative Verses and certain player debuffs like toxic gas."
+    },
+    {
+      "id": "zealot_toughness_on_dodge",
+      "name": "Second Wind",
+      "type": "talent",
+      "x": 5.53,
+      "y": 2.67,
+      "img": "icons/zealot/zealot_toughness_on_dodge.png",
+      "description": "Replenish 15% Toughness on a Successful Dodge.",
+      "notes": "function: recover_percentage_toughness\n\nPer successful dodge, replenishes 15% of maximum toughness; has an internal cooldown of 0.5s. The effectiveness of this toughness replenishments is affected by Restorative Verses and certain player debuffs like toxic gas.\n\nProcs on successfully dodging enemy melee or ranged attacks (except Gunners, Reaper, Sniper), and disabler attacks (Pox Hound jump, Trapper net, Mutant grab). 'Successful dodge' means dodging an enemy attack that is locked on the player with an appropriately timed dodge or sliding action.\n\nThe Ghost, Hit & Run, and Stripped Down weapon blessings can proc this talent (only against ranged attacks)."
+    },
+    {
+      "id": "zealot_toughness_on_heavy_kills",
+      "name": "Vicious Offering",
+      "type": "talent",
+      "x": 6.91,
+      "y": 2.67,
+      "img": "icons/zealot/zealot_toughness_on_heavy_kills.png",
+      "description": "Replenish 10% Toughness on Heavy Attack Kill.",
+      "notes": "function: recover_percentage_toughness\n\nWhen killing an enemy with a heavy melee attack, replenishes 10% of maximum toughness in addition to Zealot's base 5% of maximum toughness gained on melee kill. \n\nFor example, with 120 max toughness, Zealot would replenish 120×(0.05+0.1)=18 toughness per heavy melee kill. The effectiveness of this toughness replenishment is affected by Restorative Verses and certain player debuffs like toxic gas."
+    },
+    {
+      "id": "zealot_reduced_damage_from_ranged",
+      "name": "Wait in Line",
+      "type": "talent",
+      "x": 3.32,
+      "y": 3.86,
+      "img": "icons/zealot/zealot_reduced_damage_from_ranged.png",
+      "description": "+20% Damage Resistance vs Ranged Enemies.",
+      "stats": {
+        "Damage Resistance %": 20
+      },
+      "notes": "stat buff: ranged_damage_taken_multiplier\n\nReduces both toughness and health damage taken by ranged attacks by 20%; stacks multiplicatively with other damage reduction buffs."
+    },
+    {
+      "id": "zealot_increased_damage_vs_resilient",
+      "name": "Purge the Unclean",
+      "type": "talent",
+      "x": 4.7,
+      "y": 3.86,
+      "img": "icons/zealot/zealot_increased_damage_vs_resilient.png",
+      "description": "+20% Increased Damage against Infested & Unyielding Enemies.",
+      "notes": "stat buffs:\ndisgustingly_resilient_damage\nresistant_damage\n\nIncreases any damage by 20% for attacks against enemy hit zones with armor types Infested and Unyielding; stacks additively with the same damage buffs from weapon perks, and during calculation multiplicatively with other damage buffs and power level buffs."
+    },
+    {
+      "id": "zealot_increased_crit_and_weakspot_damage_after_dodge",
+      "name": "Duellist",
+      "type": "talent",
+      "x": 6.08,
+      "y": 3.86,
+      "img": "icons/zealot/zealot_increased_crit_and_weakspot_damage_after_dodge.png",
+      "description": "+50% Finesse Damage for 3s on successful Dodge.",
+      "notes": "stat buff: finesse_modifier_bonus\n\nGrants a finesse damage bonus of 50% to melee and ranged attacks for 3s boosting crit and weakspot damage; stacks additively with other finesse damage buffs, and multiplicatively with non-finesse damage buffs and power level buffs.\n\nProcs on successfully dodging enemy melee or ranged attacks (except Gunners, Reaper, Sniper), and disabler attacks (Pox Hound jump, Trapper net, Mutant grab). 'Successful dodge' means dodging an enemy attack that is locked on the player with an appropriately timed dodge or sliding action.\n\nThe Ghost, Hit & Run, and Stripped Down weapon blessings can proc this talent (only against ranged attacks)."
+    },
+    {
+      "id": "zealot_damage_vs_elites",
+      "name": "Abolish Blasphemers",
+      "type": "talent",
+      "x": 4.7,
+      "y": 5.05,
+      "img": "icons/zealot/zealot_damage_vs_elites.png",
+      "description": "+15% Damage vs Elites.",
+      "stats": {
+        "Damage vs Elites %": 15
+      },
+      "notes": "stat buff: damage_vs_elites\n\nIncreases any damage against enemies with the elite tag by 15%; stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\nBreeds with elite tag: Bulwark, Crusher, Gunners, Mauler, Plasma Gunner, Radio Operator, Ragers, Reaper, Shotgunners"
+    },
+    {
+      "id": "zealot_hits_grant_stacking_damage",
+      "name": "Sustained Assault",
+      "type": "talent",
+      "x": 2.21,
+      "y": 8.92,
+      "img": "icons/zealot/zealot_hits_grant_stacking_damage.png",
+      "description": "+4% Melee Damage for 5s on Hitting an Enemy with a Melee Attack. Stacks 5 times.",
+      "notes": "stat buff: melee_damage\n\nHitting enemies with melee attacks (including melee special actions of ranged weapons) grants stacks (up to 5); stacks last for 5s and can be refreshed during active duration. Per stack, increases melee damage by 4%; stacks additively with other damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "zealot_ally_damage_taken_reduced",
+      "name": "Shield of Contempt",
+      "type": "talent",
+      "x": 4.7,
+      "y": 8.92,
+      "img": "icons/zealot/zealot_ally_damage_taken_reduced.png",
+      "description": "When you or an Ally in Coherency takes damage, they gain +60% Damage Reduction for 4s. Triggers every 8s.",
+      "notes": "stat buff: damage_taken_multiplier\n\nReduces both toughness and health damage taken by 60% for 4s; stacks multiplicatively with other damage reduction buffs. Procs only on taking health damage (also while in downed state); has no range limit when procced by allies or bots (coherency is not required). The talent can grant its damage reduction buff only once per proc. It has one global cooldown that is shared between all players (and bots). So if the talent has been procced either by Zealot or by an ally, it grants its damage reduction buff only to the player who triggered it before it goes on cooldown for 8s. The cooldown starts immediately during the buff's 4s duration.\n\nIf there are multiple Zealots who all run Shield of Contempt, the talent works as follows: The first Zealot to take health damage 'claims' the damage reduction buff. It lasts for 4s, during which it stacks multiplicativel"
+    },
+    {
+      "id": "zealot_damage_boosts_movement",
+      "name": "Thy Wrath be Swift",
+      "type": "talent",
+      "x": 7.18,
+      "y": 8.92,
+      "img": "icons/zealot/zealot_damage_boosts_movement.png",
+      "description": "Enemy Melee Attacks cannot Stun you. On taking Damage, gain +15% Movement Speed for 2s.",
+      "notes": "buff keywords: \nstun_immune\nslowdown_immune\n\nstat buff:\nmovement_speed\n\nThis talent does two things:\n\n(1) Always grants immunity to stuns and slowdowns from both melee and ranged attacks.\n\n(2) For 2s after taking damage to toughness or health by any attack, increases movement speed by 15%; stacks additively with movement speed buffs from Faithful Frenzy, Shroudfield, and weapon blessings like Rev It Up, and multiplicatively with the sprint speed buff from Relentless Fervor."
+    },
+    {
+      "id": "zealot_push_attacks_attack_speed",
+      "name": "Punish Impiety",
+      "type": "talent",
+      "x": 1.38,
+      "y": 9.81,
+      "img": "icons/zealot/zealot_push_attacks_attack_speed.png",
+      "description": "Push followup attacks grant +10% Melee Attack Speed for 5s.",
+      "notes": "stat buff: melee_attack_speed\n\nHitting an enemy with the push-attack of a melee weapon increases melee weapon attack animation speed by 10% for 5s; can be refreshed during active duration. Stacks additively with other related attack speed buffs."
+    },
+    {
+      "id": "zealot_weapon_special_damage",
+      "name": "Holy Tools",
+      "type": "talent",
+      "x": 3.04,
+      "y": 9.81,
+      "img": "icons/zealot/zealot_weapon_special_damage.png",
+      "description": "+20% Damage on your next Melee Attack within 5s after activating your Weapon Special.",
+      "notes": "stat buff: melee_damage\n\nActivating the weapon special of a melee weapon increases the damage of the next melee attack within 5s by 20%; can be refreshed during active duration. Stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\nThe only weapons that can proc this talent are: Chainaxes, Chainswords, Crushers, Eviscerators, Relic Blades, and Thunder Hammers."
+    },
+    {
+      "id": "zealot_defensive_knockback",
+      "name": "The Master's Retribution",
+      "type": "talent",
+      "x": 3.87,
+      "y": 9.81,
+      "img": "icons/zealot/zealot_defensive_knockback.png",
+      "description": "Knock back the Attacker on taking a Melee Hit. 8s Cooldown.",
+      "notes": "If not on cooldown, releases a push that staggers the attacker (if possible) when taking a melee hit. The push has a range of 2.75m and a rather narrow effective push angle (~22°). Always pushes the direct attacker (if possible); pushes additional targets (if possible) if they are inside the effective push angle. The push cannot stagger Crusher, Mutants, Ragers, monstrosities, and Captains/Twins. Bulwark's shield bash, despite not dealing any damage, procs the talent. Can push back a pouncing Pox Hound. Does not proc while Zealot is already disabled or downed."
+    },
+    {
+      "id": "zealot_melee_kills_restore_toughness_to_target",
+      "name": "Got Your Back",
+      "type": "talent",
+      "x": 5.53,
+      "y": 9.81,
+      "img": "icons/zealot/zealot_melee_kills_restore_toughness_to_target.png",
+      "description": "Melee Kills vs Enemies targeting an ally replenish 7.5% Toughness to the ally, and an additional 5% Toughness to you.",
+      "notes": "function: recover_percentage_toughness\n\nKilling an enemy with a melee attack who is actively targeting an ally, does two things:\n\n(1) Replenishes 5% of maximum toughness for Zealot in addition to Zealot's base 5% of maximum toughness gained on melee kill.\n\n(2) Replenishes 7.5% of maximum toughness for the ally who was targeted by the killed enemy.\n\nNote that there is no distance requirement. The enemy killed by Zealot can be at any distance to the ally. The toughness replenishment will proc for both players as long as the enemy is actively targeting the ally (either in melee or in ranged combat).\n\nThe effectiveness of this talent's toughness replenishment is affected by Restorative Verses (for Zealot) and certain player debuffs like toxic gas."
+    },
+    {
+      "id": "zealot_damage_vs_nonthreat",
+      "name": "Unseen Blade",
+      "type": "talent",
+      "x": 6.36,
+      "y": 9.81,
+      "img": "icons/zealot/zealot_damage_vs_nonthreat.png",
+      "description": "+20% Damage vs Enemies not targeting you.",
+      "notes": "stat buff: damage_vs_nonthreat\n\nIncreases any damage against enemies who are actively targeting other players by 20%; stacks additively with other damage buffs, and multiplicatively with power level buffs. Against enemies who are still unaggroed and do not have a player target yet (e.g. roamers standing around), this talent does nothing; note that the talent always grants its damage buff in the Psykhanium while enemy perception is disabled."
+    },
+    {
+      "id": "zealot_reload_from_melee",
+      "name": "Out of Pocket",
+      "type": "talent",
+      "x": 8.01,
+      "y": 9.81,
+      "img": "icons/zealot/zealot_reload_from_melee.png",
+      "description": "Melee Kills replenish 10% of your Missing Ammo from your Reserve.",
+      "notes": "function: Ammo.transfer_from_reserve_to_clip\n\nKilling an enemy with a melee attack transfers 10% of a weapon's missing ammo in clip from the current ammo in reserve to the clip; rounds down. Can proc multiple times per swing when cleaving.\n\nFor example, Zealot with a weapon missing 4 bullets in its clip would transfer 4×0.1=0.4 bullets which is rounded down to 0; the leftover amount of 0.4 is carried over to the next proc. On the second proc, Zealot would transfer 4×0.1+0.4=0.8 bullets which is still rounded down to 0; the leftover amount of 0.8 is once again carried over to the next proc. On the third proc, Zealot transfers 4×0.1+0.8=1.2 bullets which is rounded down to 1 and the leftover amount of 0.2 is carried over, and so on. This means, in this case, Zealot gets 0 bullets on the first two procs and 1 bullet on the third proc, and so on."
+    },
+    {
+      "id": "zealot_elite_kills_empowers",
+      "name": "Prime Target",
+      "type": "talent",
+      "x": 2.21,
+      "y": 10.7,
+      "img": "icons/zealot/zealot_elite_kills_empowers.png",
+      "description": "+10% Damage and replenish 15% Toughness over 5s, after Elite Kill.",
+      "notes": "function: recover_percentage_toughness\n\nstat buff: damage\n\nKilling an elite does two things for 5s (can be refreshed during active duration):\n\n(1) Increases any damage by 10%; stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\n(2) Replenishes 3% of maximum toughness per second for 5 seconds; can be refreshed during active duration. The effectiveness of this toughness replenishment is affected by Restorative Verses and certain player debuffs like toxic gas."
+    },
+    {
+      "id": "zealot_revive_speed",
+      "name": "Providence",
+      "type": "talent",
+      "x": 4.7,
+      "y": 10.7,
+      "img": "icons/zealot/zealot_revive_speed.png",
+      "description": "+25% Revive Speed. In addition, Allies you Assist / Revive, get +10% Movement Speed and +15% Toughness Damage Reduction for 5s.",
+      "stats": {
+        "Revive Speed %": 25
+      },
+      "notes": "stat buffs: \nrevive_speed_modifier\nmovement_speed\ntoughness_damage_taken_multiplier\n\nThis talent does two things: \n\n(1) Increases Zealot's interaction speed by 25% when reviving knocked down allies, rescuing respawned allies, pulling allies up from ledges, or freeing allies from nets; stacks additively with Revive Speed (Ally) from curios.\n\n(2) Allies assisted by Zealot have their movement speed increased by 10% for 5s; stacks additively with other movement speed buffs. Allies also gain 15% toughness damage reduction for 5s; stacks multiplicatively with other damage reduction buffs."
+    },
+    {
+      "id": "zealot_reduced_damage_after_dodge",
+      "name": "Good Balance",
+      "type": "talent",
+      "x": 7.18,
+      "y": 10.7,
+      "img": "icons/zealot/zealot_reduced_damage_after_dodge.png",
+      "description": "A successful Dodge grants +25% Damage Reduction for 2.5s.",
+      "notes": "stat buff: damage_taken_multiplier\n\nReduces both toughness and health damage taken by 25% for 2.5s; can be refreshed during active druation. Stacks multiplicatively with other damage reduction buffs. \n\nProcs on successfully dodging enemy melee or ranged attacks (except Gunners, Reaper, Sniper), and disabler attacks (Pox Hound jump, Trapper net, Mutant grab). 'Successful dodge' means dodging an enemy attack that is locked on the player with an appropriately timed dodge or sliding action.\n\nThe Ghost, Hit & Run, and Stripped Down weapon blessings can proc this talent (only against ranged attacks)."
+    },
+    {
+      "id": "zealot_dmg_vs_burning_electrocuted",
+      "name": "Purifying Hatred",
+      "type": "talent",
+      "x": 1.38,
+      "y": 11.59,
+      "img": "icons/zealot/zealot_dmg_vs_burning_electrocuted.png",
+      "description": "+15% Increased damage against Burning and Electrocuted Enemies.",
+      "notes": "stat buffs: \ndamage_vs_burning\ndamage_vs_electrocuted\n\nThis talent does two things:\n\n(1) Against enemies who are burning (Burn, Phosphor, Sanctification, Soulblaze) or who are in a ground fire area, increases any damage by 15%; stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\n(2) Against enemies who are under the effect of Electrocution, increases any damage by 15%; stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\nIf an enemy is burning and electrocuted at the same time, both damage buffs apply increasing any damage by 30% against that enemy. For a list of burning and Electrocution sources, see 'Damage over Time Effects' section."
+    },
+    {
+      "id": "zealot_uninterruptible_no_slow_heavies",
+      "name": "Unfaltering",
+      "type": "talent",
+      "x": 3.04,
+      "y": 11.59,
+      "img": "icons/zealot/zealot_uninterruptible_no_slow_heavies.png",
+      "description": "Become Uninterruptible while charging Melee Attacks. Remove +100% of Heavy Melee Attack Movement Speed penalties.",
+      "notes": "buff keywords: \nuninterruptible\nstun_immune\n\nstat buff: weapon_action_movespeed_reduction_multiplier\n\nDuring the windup phases of light and heavy melee attacks, does three things:\n\n(1) Removes any action movement speed penalty (if applicable). \n\n(2) Makes the windup actions of weapons uninterruptible so that they cannot be canceled as a result of hit reactions. \n\n(3) Grants immunity to stuns and slowdowns from both melee and ranged attacks.\n\n'Windup' refers to a specific action kind in weapon profiles, it is the 'ready up movement' animation before an actual swing is executed. Action movement speed penalties that are part of the executed swing itself are unaffected."
+    },
+    {
+      "id": "zealot_offensive_vs_many",
+      "name": "Against the Odds",
+      "type": "talent",
+      "x": 3.87,
+      "y": 11.59,
+      "img": "icons/zealot/zealot_offensive_vs_many.png",
+      "description": "For every 2 enemies within 5m, gain +2% Damage and +10% Cleave. Stacks 5 times.",
+      "notes": "stat buffs: \ndamage\nmax_hit_mass_attack_modifier\n\nEvery 2 enemies within 5m of Zealot grant stacks (up to 5 stacks with at least 10 enemies in range). Per stack, does two things:\n\n(1) Increases any damage by 2% (up to +10%); stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\n(2) Increases the maximum hit mass limit of melee and ranged attacks by 10% (up to +50%), thereby allowing attacks to cleave more enemies. Stacks additively with related buffs from weapon blessings Devastating Strike, Savage Sweep, and Wrath, and multiplicatively with power level buffs.\n\nNote that this talent is inactive while Zealot is disabled; this includes hanging from a ledge, netted by Trapper, pounced by Pox Hound, grabbed by Mutant, Daemonhost, or Chaos Spawn, and consumed by Beast of Nurgle."
+    },
+    {
+      "id": "zealot_improved_weapon_handling_after_dodge",
+      "name": "Dance of Death",
+      "type": "talent",
+      "x": 5.53,
+      "y": 11.59,
+      "img": "icons/zealot/zealot_improved_weapon_handling_after_dodge.png",
+      "description": "-75% Spread and -50% Recoil for 3s on successful Dodge.",
+      "notes": "stat buffs:\nspread_modifier\nrecoil_modifier\n\nReduces the spread of ranged weapons by 75% and the recoil of ranged weapons by 50% for 3s; stacks additively with related buffs from Run 'n' Gun and Powderburn weapon blessings. \n\nProcs on successfully dodging enemy melee or ranged attacks (except Gunners, Reaper, Sniper), and disabler attacks (Pox Hound jump, Trapper net, Mutant grab). 'Successful dodge' means dodging an enemy attack that is locked on the player with an appropriately timed dodge or sliding action.\n\nThe Ghost, Hit & Run, and Stripped Down weapon blessings can proc this talent (only against ranged attacks)."
+    },
+    {
+      "id": "zealot_weakspot_damage_reduction",
+      "name": "Hubris",
+      "type": "talent",
+      "x": 6.36,
+      "y": 11.59,
+      "img": "icons/zealot/zealot_weakspot_damage_reduction.png",
+      "description": "+15% Damage Resistance after Weakspot Kill. Lasts 4s.",
+      "notes": "stat buff: damage_taken_multiplier\n\nKilling an enemy with a melee or ranged weakspot hit reduces both toughness and health damage taken by 15% for 4s; can be refreshed during active duration. Stacks multiplicatively with other damage reduction buffs."
+    },
+    {
+      "id": "zealot_stamina_on_block_break",
+      "name": "Retaliatory Defence",
+      "type": "talent",
+      "x": 8.01,
+      "y": 11.59,
+      "img": "icons/zealot/zealot_stamina_on_block_break.png",
+      "description": "On Block Break, you are no longer Stunned and instead restore 50% Stamina. 12s Cooldown.",
+      "notes": "function: add_stamina_percent\n\nbuff keyword: stun_immune_block_broken\n\nIf not on cooldown, this talent does two things when stamina reaches 0 as a result of blocking an enemy attack with insufficient stamina:\n\n(1) Replenishes 50% of maximum stamina.\n\n(2) Usually, when an enemy attack breaks a player's block, the player is put into a state ('block broken') that entails two relevant parts: a movement speed debuff whose intensity declines over time (over 0.4s by default, over 2s after Crusher/Mauler overhead) as well as an action delay that ignores regular stun immunity (i.e. stun_immune) and disables certain actions (combat ability use, dodging, attacking, blocking, weapon swapping, jumping, etc) for a certain duration (0.75s by default, 1s after block break by Crusher/Mauler overhead). This talent always allows to bypass the forced action delay after being block broken. It does not allow"
+    },
+    {
+      "id": "zealot_attack_speed",
+      "name": "Faithful Frenzy",
+      "type": "talent",
+      "x": 4.7,
+      "y": 13.97,
+      "img": "icons/zealot/zealot_attack_speed.png",
+      "description": "+10% Melee Attack Speed. +5% Movement Speed.",
+      "stats": {
+        "Melee Attack Speed %": 10,
+        "Movement Speed %": 5
+      },
+      "notes": "stat buffs: \nmelee_attack_speed\nmovement_speed\n\nThis talent does two things:\n\n(1) Increases melee weapon attack animation speed by 10%; stacks additively with other related attack speed buffs.\n\n(2) Increases movement speed by 5%; stacks additively with movement speed buffs from Shroudfield, Thy Wrath be Swift, and weapon blessings like Rev It Up, and multiplicatively with the sprinting speed buff from Relentless Fervor."
+    },
+    {
+      "id": "base_melee_damage_node_buff_medium_1",
+      "name": "Melee Damage Boost",
+      "type": "stat",
+      "x": 1.38,
+      "y": 16.64,
+      "img": "icons/zealot/base_melee_damage_node_buff_medium_1.png",
+      "description": "+10% Melee Damage.",
+      "stats": {
+        "Melee Damage %": 10
+      },
+      "notes": "stat buff: melee_damage\n\nIncreases the damage of melee attacks by 10%. This also applies to melee special actions of ranged weapons. Stacks additively with the other small melee damage node and other related damage buffs, and multiplicatively with power level buffs.\n\nAvailability on tree: 2"
+    },
+    {
+      "id": "base_toughness_damage_reduction_node_buff_medium_1",
+      "name": "Toughness Damage Reduction",
+      "type": "stat",
+      "x": 4.7,
+      "y": 16.64,
+      "img": "icons/zealot/base_toughness_damage_reduction_node_buff_medium_1.png",
+      "description": "+10% Toughness Damage Reduction.",
+      "stats": {
+        "Toughness DR %": 10
+      },
+      "notes": "stat buff: toughness_damage_taken_modifier\n\nGrants 10% toughness damage reduction. Stacks additively with I Shall Not Fall; the sum stacks multiplicatively with other damage reduction buffs.\n\nAvailability on tree: 1"
+    },
+    {
+      "id": "base_melee_damage_node_buff_medium_4",
+      "name": "Melee Damage Boost",
+      "type": "stat",
+      "x": 8.01,
+      "y": 16.64,
+      "img": "icons/zealot/base_melee_damage_node_buff_medium_4.png",
+      "description": "+10% Melee Damage.",
+      "stats": {
+        "Melee Damage %": 10
+      },
+      "notes": "stat buff: melee_damage\n\nIncreases the damage of melee attacks by 10%. This also applies to melee special actions of ranged weapons. Stacks additively with the other small melee damage node and other related damage buffs, and multiplicatively with power level buffs.\n\nAvailability on tree: 2"
+    },
+    {
+      "id": "zealot_crits_apply_bleed",
+      "name": "Scourge",
+      "type": "talent",
+      "x": 0.28,
+      "y": 17.83,
+      "img": "icons/zealot/zealot_crits_apply_bleed.png",
+      "description": "Melee Critical Hits apply Bleed, causing Damage over time.\n\nMelee Hits on Bleeding Enemies grant +10% Critical Chance for 3s. Stacks 3 times.",
+      "notes": "stat buff: melee_critical_strike_chance\n\nHitting an enemy with a critical melee attack (including melee special actions of ranged weapons) applies 2 stacks of Bleed to the enemy; up to 16 max Bleed stacks on a target. Does not proc on non-damaging hits (e.g. against Bulwark shield).\n\nFor details on Bleed, see 'Damage over Time Effects' section.\n\nHitting bleeding enemies with melee attacks grants stacks (up to 3); also grants stacks when the bleeding target dies to the melee hit. Stacks last for 3s and can be refreshed during active duration. Per stack, grants 10% additional crit chance to melee attacks."
+    },
+    {
+      "id": "zealot_crits_reduce_toughness_damage",
+      "name": "Enduring Faith",
+      "type": "talent",
+      "x": 2.49,
+      "y": 17.83,
+      "img": "icons/zealot/zealot_crits_reduce_toughness_damage.png",
+      "description": "+40% Toughness Damage Reduction on Critical Hit for 4s.",
+      "notes": "stat buff: toughness_damage_taken_multiplier\n\nCritical hits with melee or ranged attacks (including attacks with weapon special actions) grant 40% toughness damage reduction for 4s; can be refreshed during active duration. Stacks multiplicatively with other damage reduction buffs."
+    },
+    {
+      "id": "zealot_heal_part_of_damage_taken",
+      "name": "Restoring Faith",
+      "type": "talent",
+      "x": 3.59,
+      "y": 17.83,
+      "img": "icons/zealot/zealot_heal_part_of_damage_taken.png",
+      "description": "On taking Damage, heal 20% of that Damage. Occurs over 4s.",
+      "notes": "Procs only when taking health damage (also while in downed state). Heals 20% of health damage taken over the next 4s. Can track up to 10 instances of damage taken and restores the correct amount of health when taking damage while already healing. This healing effect cannot heal corruption damage."
+    },
+    {
+      "id": "zealot_additional_wounds",
+      "name": "Faith's Fortitude",
+      "type": "talent",
+      "x": 5.8,
+      "y": 17.83,
+      "img": "icons/zealot/zealot_additional_wounds.png",
+      "description": "+2 Wounds.",
+      "stats": {
+        "Wounds": 2
+      },
+      "notes": "stat buff: extra_max_amount_of_wounds\n\nAdds two additional health segments; stacks additively with extra wounds from curios and Sister Novitiate's aura Stirring Rhetoric."
+    },
+    {
+      "id": "zealot_backstab_periodic_damage",
+      "name": "Time to Kill",
+      "type": "talent",
+      "x": 6.91,
+      "y": 17.83,
+      "img": "icons/zealot/zealot_backstab_periodic_damage.png",
+      "description": "+50% Melee Backstab Damage. 8s Cooldown.",
+      "notes": "buff keyword: allow_backstabbing\n\nstat buff: backstab_damage\n\nEnables backstabbing. Every 8s, increases damage by 50% when backstabbing for one attack. Stacks additively with backstab damage buffs from Backstabber and Shroudfield (including Master-Crafted Shroudfield), and multiplicatively during calculation with other damage buffs and power level buffs.\n\n'Backstabbing' refers to melee attacks executed from within a specific angle[i.imgur.com] behind an enemy's back.\n\nNote that revved up attacks from chain weapons benefit only on the initial hit from this talent's buff, the sawing damage ticks and the final rip damage do not."
+    },
+    {
+      "id": "zealot_stacking_melee_damage_after_dodge",
+      "name": "Riposte",
+      "type": "talent",
+      "x": 9.12,
+      "y": 17.83,
+      "img": "icons/zealot/zealot_stacking_melee_damage_after_dodge.png",
+      "description": "+5% Melee Damage after Successful Dodge. Stacking 3 times. Lasts 8s.",
+      "notes": "stat buff: melee_damage\n\nIncreases melee damage by 5% per stack (up to +15%); stacks last for 8s and can be refreshed during active duration. Stacks additively with other related damage buffs, and multiplicatively with power level buffs.\n\nProcs on successfully dodging enemy melee or ranged attacks (except Gunners, Reaper, Sniper), and disabler attacks (Pox Hound jump, Trapper net, Mutant grab). 'Successful dodge' means dodging an enemy attack that is locked on the player with an appropriately timed dodge or sliding action.\n\nThe Ghost, Hit & Run, and Stripped Down weapon blessings can proc this talent (only against ranged attacks)."
+    },
+    {
+      "id": "zealot_bled_enemies_take_more_damage",
+      "name": "Blinded by Blood",
+      "type": "talent",
+      "x": 0.28,
+      "y": 19.32,
+      "img": "icons/zealot/zealot_bled_enemies_take_more_damage.png",
+      "description": "Bleeding enemies increase their damage taken by +15% for 5s.",
+      "notes": "stat buff: damage_taken_multiplier\n\nAny of Zealot's attacks that apply a stack of Bleed to enemies also apply a debuff to enemies that increases all their damage taken by 15% for 5s; can be refreshed during active duration. Does not stack with the same debuff from another Zealot. Stacks multiplicatively with other damage taken debuffs, with damage buffs, and with power level buffs."
+    },
+    {
+      "id": "zealot_melee_crits_restore_stamina",
+      "name": "No Respite",
+      "type": "talent",
+      "x": 2.49,
+      "y": 19.32,
+      "img": "icons/zealot/zealot_melee_crits_restore_stamina.png",
+      "description": "Replenish 10% Stamina on Melee Critical Hit. 1s Cooldown.",
+      "notes": "function: add_stamina_percent\n\nHitting an enemy with a critical melee attack (including melee special actions of ranged weapons) replenishes 10% of maximum stamina; has an internal cooldown of 1s."
+    },
+    {
+      "id": "zealot_more_damage_when_low_on_stamina",
+      "name": "Desperation",
+      "type": "talent",
+      "x": 3.59,
+      "y": 19.32,
+      "img": "icons/zealot/zealot_more_damage_when_low_on_stamina.png",
+      "description": "Up to +20% Melee Damage based on missing Stamina.",
+      "notes": "stat buff: melee_damage\n\nBased on the missing stamina percentage, linearly increases melee damage by up to 20%; stacks additively with other related damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "zealot_reduced_damage_on_wound",
+      "name": "Bleed for the Emperor",
+      "type": "talent",
+      "x": 5.8,
+      "y": 19.32,
+      "img": "icons/zealot/zealot_reduced_damage_on_wound.png",
+      "description": "Damage that would take your Health to the next Wound is reduced by 40%.",
+      "notes": "stat buff: health_segment_damage_taken_multiplier\n\nProcs only when taking health damage. If the amount of health damage taken from an attack is high enough to deplete one health segment, the talent then reduces this health damage amount by 40%; stacks multiplicatively with other damage reduction buffs. Does not reduce toughness damage taken."
+    },
+    {
+      "id": "zealot_suppress_on_backstab_kill",
+      "name": "Behind the Lines",
+      "type": "talent",
+      "x": 6.91,
+      "y": 19.32,
+      "img": "icons/zealot/zealot_suppress_on_backstab_kill.png",
+      "description": "Heavy Melee Backstab Kills suppress enemies within 8m. 5s Cooldown.",
+      "notes": "function: Suppression.apply_area_minion_suppression\n\nIf not on cooldown, killing an enemy with a heavy melee attack when backstabbing deals very high suppression to all suppressible enemies within 8m of Zealot.\n\n'Backstabbing' refers to melee attacks executed from within a specific angle[i.imgur.com] behind an enemy's back.\n\nBreeds that can be suppressed: Armored Groaner, Groaner, Dreg Gunner, Dreg Stalker, Radio Operator, Reaper, Scab Gunner, Scab Shooter, Scab Stalker"
+    },
+    {
+      "id": "zealot_sprint_improvements",
+      "name": "Relentless Fervor",
+      "type": "talent",
+      "x": 9.12,
+      "y": 19.32,
+      "img": "icons/zealot/zealot_sprint_improvements.png",
+      "description": "+10% Sprint Speed and -10% Sprint Cost. Sprinting for 1s grants Slowdown Immunity.",
+      "stats": {
+        "Sprint Speed %": 10
+      },
+      "notes": "buff keyword: slowdown_immune\n\nstat buffs: \nsprint_movement_speed\nsprinting_cost_multiplier\n\nThis talent does three things:\n\n(1) Increases sprinting speed by 10%; stacks multiplicatively with movement speed buffs from Faithful Frenzy, Shroudfield, Thy Wrath be Swift, and weapon blessings like Rev It Up.\n\n(2) Reduces stamina drain while sprinting by 10%; stacks multiplicatively with sprinting cost reduction buffs from Sprint Efficiency on curios, ranged and melee weapon perks, and from Celerity Stimm. Also stacks multiplicatively with stamina cost reduction buffs from Zealous and Celerity Stimm.\n\n(3) After 1s of sprinting, grants immunity from slowdowns from both melee and ranged attacks while sprinting."
+    },
+    {
+      "id": "zealot_resist_death",
+      "name": "Until Death",
+      "type": "keystone",
+      "x": 4.7,
+      "y": 7.43,
+      "img": "icons/zealot/zealot_resist_death.png",
+      "description": "Fatal damage instead grants you Unkillable for 8s. 120s Cooldown.",
+      "notes": "buff keyword: unkillable\n\nIf not on cooldown, prevents Zealot from being knocked down or being killed by sufficient incoming damage and makes Zealot unkillable for 8s instead. 'Unkillable' means that Zealot's current health cannot be reduced below 1 HP. However, Zealot can still lose any amount of health above 1 HP while unkillable. Can also proc while Zealot is disabled or knocked down. Does not prevent death from instakills (e.g. when thrown out of bounds into a map killbox)."
+    },
+    {
+      "id": "zealot_fanatic_rage",
+      "name": "Blazing Piety",
+      "type": "keystone",
+      "x": 1.38,
+      "y": 19.32,
+      "img": "icons/zealot/zealot_fanatic_rage.png",
+      "exclusiveGroup": "keystone",
+      "description": "+15% Critical HIt Chance for 8s when in Fury. Fury is triggered when 25 Enemies have died within 25m. Critical Hits also count up towards triggering Fury.",
+      "notes": "stat buff: critical_strike_chance\n\nGenerates one stack of Fury whenever an enemy dies to anything within a 25m radius of Zealot. Also generates stacks of Fury on critical melee or ranged hits against enemies; can generate multiple stacks per critical hit when cleaving. \n\nWhen reaching 25 stacks of Fury, grants 15% additional crit chance to all attacks that can crit for 8s; stacks additively with other sources of crit chance. Fury's active duration can be refreshed by critical melee or ranged hits against enemies or by killing enemies.\n\nWhile below 25 stacks of Fury and after 8s without an enemy dying within radius, Zealot is considered as being out of combat. When out of combat, starts dropping current stacks of Fury one by one at a decelerating rate."
+    },
+    {
+      "id": "zealot_martyrdom",
+      "name": "Martyrdom",
+      "type": "keystone",
+      "x": 4.7,
+      "y": 19.32,
+      "img": "icons/zealot/zealot_martyrdom.png",
+      "exclusiveGroup": "keystone",
+      "description": "+10% Melee Damage for each missing Wound, up to a maximum of 5 missing Wounds.",
+      "notes": "stat buff: melee_damage\n\nMissing health segments grant stacks of Martyrdom (up to 5). A segment counts as missing if it is fully depleted or fully converted by corruption. On Heresy/Damnation/Auric, without any additional wounds from curios or Faith's Fortitude, Zealot can have only 1 missing health segment by default.\n\nPer stack of Martyrdom, increases the damage of melee attacks by 10% (up to +50%); stacks additively with other damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "zealot_quickness_passive",
+      "name": "Inexorable Judgement",
+      "type": "keystone",
+      "x": 8.01,
+      "y": 19.32,
+      "img": "icons/zealot/zealot_quickness_passive.png",
+      "exclusiveGroup": "keystone",
+      "description": "Moving grants you Momentum (Stacks 20 times).\n\nWhen you Hit an Enemy, spend all Momentum, gaining +1% Melee Attack Speed, +1% Ranged Attack Speed, and +1% Damage per Stack. Lasts 6s.",
+      "notes": "stat buffs: \nmelee_attack_speed\nranged_attack_speed\ndamage\ndodge_speed_multiplier\ndodge_distance_modifier\ndodge_cooldown_reset_modifier\n\nMoving generates stacks of Momentum (up to 20); sprinting generates stacks twice as fast. Can generate new Momentum stacks during active duration already. Hitting an enemy with a melee or ranged attack drops all current Momentum stacks. \n\nPer dropped stack of Momentum, does five things for 6s:\n\n(1) Increases melee and ranged weapon attack animation speed by 1% (up to +20%); stacks additively with itself and with other attack speed buffs.\n\n(2) Increases any damage by 1% (up to +20%); stacks additively with itself and with other damage buffs, and multiplicatively with power level buffs.\n\n(3) Increases dodge speed by 0.5% (up to ~10.5%); stacks multiplicatively with itself. This modifies the velocity during dodge.\n\n(4) Increases dodge distance by 0.5% (up"
+    },
+    {
+      "id": "zealot_resist_death_ability",
+      "name": "Zealous Pilgrim",
+      "type": "keystone_mod",
+      "x": 3.32,
+      "y": 7.43,
+      "img": "icons/zealot/zealot_resist_death_ability.png",
+      "exclusiveGroup": "resist_death_1",
+      "requiresAll": [
+        "zealot_resist_death"
+      ],
+      "description": "Using your Ability grants Unkillable for 4s. When using Shroudfield, this begins when exiting Stealth. When using Chorus of Spiritual Fortitude, this begins upon unwielding the relic.\n\nIn addition, while Unkillable, you have +10% Attack Speed and +10% Damage.",
+      "notes": "buff keyword: unkillable\n\nstat buffs: \nattack_speed\ndamage\n\nThis talent does three things:\n\n(1) Upon combat ability use, makes Zealot unkillable for 4s. 'Unkillable' means that Zealot's current health cannot be reduced below 1 HP. However, Zealot can still lose any amount of health above 1 HP while unkillable. This effect procs immediately upon activating Fury of the Faithful / Chastise the Wicked; for Shroudfield, the effect procs when invisibility ends, and for Chorus of Spiritual Fortitude, it ends when the relic is unwielded.\n\n(2) While unkillable, increases attack animation speed of both ranged and melee weapons by 10%; stacks additively with other attack speed buffs.\n\n(3) While unkillable, increases any damage by 10%; stacks additively with other damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "zealot_resist_death_heal",
+      "name": "Until Death",
+      "type": "keystone_mod",
+      "x": 6.08,
+      "y": 7.43,
+      "img": "icons/zealot/zealot_resist_death_heal.png",
+      "exclusiveGroup": "resist_death_1",
+      "requiresAll": [
+        "zealot_resist_death"
+      ],
+      "description": "Fatal damage instead grants you Unkillable for 8s. 120s Cooldown.",
+      "notes": "buff keyword: unkillable\n\nIf not on cooldown, prevents Zealot from being knocked down or being killed by sufficient incoming damage and makes Zealot unkillable for 8s instead. 'Unkillable' means that Zealot's current health cannot be reduced below 1 HP. However, Zealot can still lose any amount of health above 1 HP while unkillable. Can also proc while Zealot is disabled or knocked down. Does not prevent death from instakills (e.g. when thrown out of bounds into a map killbox)."
+    },
+    {
+      "id": "zealot_resist_death_golden_toughness",
+      "name": "Risen",
+      "type": "keystone_mod",
+      "x": 3.87,
+      "y": 8.62,
+      "img": "icons/zealot/zealot_resist_death_golden_toughness.png",
+      "requiresAll": [
+        "zealot_resist_death"
+      ],
+      "description": "While Unkillable, each second gain +5 Max Toughness up to a total of +40, lasting 5s.",
+      "notes": "stat buff: toughness_bonus_flat\n\nWhile unkillable, each second grants stacks (up to 8). Stacks last for 5s and can be refreshed during active duration. Per stack, adds 5 bonus toughness (yellow) which caps at 40; stacks additively with bonus toughness from Chorus of Spiritual Fortitude and Veteran's Duty and Honour. Bonus toughness temporarily increases a character's maximum amount of toughness and can be replenished by melee kills, respective talents, and weapon blessings during its active duration."
+    },
+    {
+      "id": "zealot_resist_death_fire",
+      "name": "Until Death",
+      "type": "keystone_mod",
+      "x": 5.53,
+      "y": 8.62,
+      "img": "icons/zealot/zealot_resist_death_fire.png",
+      "requiresAll": [
+        "zealot_resist_death"
+      ],
+      "description": "Fatal damage instead grants you Unkillable for 8s. 120s Cooldown.",
+      "notes": "buff keyword: unkillable\n\nIf not on cooldown, prevents Zealot from being knocked down or being killed by sufficient incoming damage and makes Zealot unkillable for 8s instead. 'Unkillable' means that Zealot's current health cannot be reduced below 1 HP. However, Zealot can still lose any amount of health above 1 HP while unkillable. Can also proc while Zealot is disabled or knocked down. Does not prevent death from instakills (e.g. when thrown out of bounds into a map killbox)."
+    },
+    {
+      "id": "zealot_shared_fanatic_rage",
+      "name": "Infectious Zeal",
+      "type": "keystone_mod",
+      "x": 0.55,
+      "y": 20.5,
+      "img": "icons/zealot/zealot_shared_fanatic_rage.png",
+      "requiresAll": [
+        "zealot_fanatic_rage"
+      ],
+      "description": "Allies in Coherency have +10% Critical Hit Chance while Blazing Piety is active.",
+      "notes": "stat buff: critical_strike_chance\n\nWhile maintaining 25 stacks of Fury, spreads 10% additional crit chance for all attacks that can crit to allies who are in coherency with Zealot. Does not affect Zealot. Does not stack with the same talent from another Zealot."
+    },
+    {
+      "id": "zealot_fanatic_rage_improved",
+      "name": "Righteous Warrior",
+      "type": "keystone_mod",
+      "x": 2.21,
+      "y": 20.5,
+      "img": "icons/zealot/zealot_fanatic_rage_improved.png",
+      "requiresAll": [
+        "zealot_fanatic_rage"
+      ],
+      "description": "+10% Critical Hit Chance from Blazing Piety.",
+      "notes": "stat buff: critical_strike_chance\n\nGrants 10% additional crit chance to all attacks that can crit, in addition to Blazing Piety's base 15% crit chance (+25% total)."
+    },
+    {
+      "id": "zealot_martyrdom_grants_toughness",
+      "name": "I Shall Not Fall",
+      "type": "keystone_mod",
+      "x": 3.87,
+      "y": 20.5,
+      "img": "icons/zealot/zealot_martyrdom_grants_toughness.png",
+      "requiresAll": [
+        "zealot_martyrdom"
+      ],
+      "description": "Martyrdom grants +7.5% Toughness Damage Reduction per stack.",
+      "notes": "stat buff: toughness_damage_taken_modifier\n\nPer stack of Martyrdom, grants 7.5% toughness damage reduction (up to 37.5%); stacks additively with the small toughness damage reduction node, the sum stacks multiplicatively with other damage reduction buffs."
+    },
+    {
+      "id": "zealot_corruption_resistance_stacking",
+      "name": "On the Brink",
+      "type": "keystone_mod",
+      "x": 4.7,
+      "y": 20.5,
+      "img": "icons/zealot/zealot_corruption_resistance_stacking.png",
+      "requiresAll": [
+        "zealot_martyrdom"
+      ],
+      "description": "Martyrdom grants +10% Corruption Resistance per stack.",
+      "notes": "stat buff: corruption_taken_multiplier\n\nPer stack of Martyrdom, reduces corruption damage taken from any enemy source that is dealing corruption damage by 10% (up to 50%). This includes Poxburster explosion, toxic gas, Poxwalker melee attacks, Pox Hound pounce, Beast of Nurgle vomit/slime/consumed, Daemonhosts, grimoires, radiation (Expeditions mode), etc. Stacks linearly with itself (i.e. 2 stacks = 20%, 3 = 30% corruption damage reduction), and multiplicatively with Corruption Resistance from curios and other damage reduction buffs."
+    },
+    {
+      "id": "zealot_martyrdom_grants_attack_speed",
+      "name": "Maniac",
+      "type": "keystone_mod",
+      "x": 5.53,
+      "y": 20.5,
+      "img": "icons/zealot/zealot_martyrdom_grants_attack_speed.png",
+      "requiresAll": [
+        "zealot_martyrdom"
+      ],
+      "description": "Martyrdom grants +6% Attack Speed per stack.",
+      "notes": "stat buff: melee_attack_speed\n\nPer stack of Martyrdom, increases melee weapon attack animation speed by 6% (up to +30%); stacks additively with other attack speed buffs."
+    },
+    {
+      "id": "zealot_momentum_toughness_replenish",
+      "name": "Retributor's Stance",
+      "type": "keystone_mod",
+      "x": 7.18,
+      "y": 20.5,
+      "img": "icons/zealot/zealot_momentum_toughness_replenish.png",
+      "requiresAll": [
+        "zealot_quickness_passive"
+      ],
+      "description": "Replenish 0.5% Toughness per second per spent Stack of Momentum during its Duration.",
+      "notes": "When dropping current Momentum stacks, replenishes 0.5% of maximum toughness per second (up to 10% of max toughness per second) per dropped Momentum stack for 6s (or for 10s, if Eternal is selected). The effectiveness of this toughness replenishment is affected by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "zealot_quickness_passive_dodge_stacks",
+      "name": "Inebriate's Poise",
+      "type": "keystone_mod",
+      "x": 8.84,
+      "y": 20.5,
+      "img": "icons/zealot/zealot_quickness_passive_dodge_stacks.png",
+      "requiresAll": [
+        "zealot_quickness_passive"
+      ],
+      "description": "Gain 3 Stacks of Momentum on a successful Dodge.",
+      "notes": "Additionally generates 3 Momentum stacks on successfully dodging enemy melee or ranged attacks (except Gunners, Reaper, Sniper), and disabler attacks (Pox Hound jump, Trapper net, Mutant grab). 'Successful dodge' means dodging an enemy attack that is locked on the player with an appropriately timed dodge or sliding action.\n\nThe Ghost, Hit & Run, and Stripped Down weapon blessings can proc this talent (only against ranged attacks)."
+    },
+    {
+      "id": "zealot_fanatic_rage_toughness_on_max",
+      "name": "Stalwart",
+      "type": "keystone_mod",
+      "x": 1.38,
+      "y": 21.1,
+      "img": "icons/zealot/zealot_fanatic_rage_toughness_on_max.png",
+      "requiresAll": [
+        "zealot_fanatic_rage"
+      ],
+      "description": "Triggering Fury Replenishes 50% Toughness. In addition, while Fury is Active, you have +25% Toughness Damage Reduction and replenish 2% Toughness each second.",
+      "notes": "function: recover_percentage_toughness\n\nstat buff: toughness_damage_taken_multiplier\n\nThis talent does two things:\n\n(1) When reaching 25 stacks of Fury, immediately replenishes 50% of maximum toughness. \n\n(2) While maintaining 25 stacks of Fury, replenishes 2% of maximum toughness per second and grants 25% toughness damage reduction; stacks multiplicatively with other damage reduction buffs.\n\nThe effectiveness of this talent's toughness replenishments is affected by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "zealot_quickness_increased_duration",
+      "name": "Eternal",
+      "type": "keystone_mod",
+      "x": 8.01,
+      "y": 21.1,
+      "img": "icons/zealot/zealot_quickness_increased_duration.png",
+      "requiresAll": [
+        "zealot_quickness_passive"
+      ],
+      "description": "Increase the duration of Inexorable Judgement to 10s.",
+      "notes": "Increases the duration of Momentum stacks from 6s to 10s."
+    },
+    {
+      "id": "zealot_martyrdom_toughness_modifier",
+      "name": "Restorative Verses",
+      "type": "keystone_mod",
+      "x": 4.7,
+      "y": 21.69,
+      "img": "icons/zealot/zealot_martyrdom_toughness_modifier.png",
+      "requiresAll": [
+        "zealot_martyrdom"
+      ],
+      "description": "Martyrdom grants 5% Toughness Replenishment per stack.",
+      "notes": "stat buff: toughness_replenish_modifier\n\nPer stack of Martyrdom, increases the amount of any toughness replenished by melee kills, talents, and select weapon blessings (only Momentum) by 5% (up to +25%); stacks additively with the related buff from Blood Redemption (on melee kills), Ogryn's aura Stay Close!, Sister Novitiate's Inspiring Aura, and with toughness replenishment debuffs like being in toxic gas. Does not apply to coherency toughness regeneration.\n\nFor example, with 140 max toughness and Vicious Offering, Zealot replenishes 140×(0.05+0.1)=21 toughness on a kill with a heavy melee attack. Then, with five stacks of Martyrdom and this talent, the same Zealot would replenish 140×(0.05+0.1+0.15×0.25)=26.25 toughness on kill with a heavy melee attack (HUD rounds up: 27)."
+    }
+  ],
+  "edges": [
+    [
+      "base_melee_damage_node_buff_medium_1",
+      "base_toughness_damage_reduction_node_buff_medium_1"
+    ],
+    [
+      "base_melee_damage_node_buff_medium_1",
+      "zealot_attack_speed_post_ability"
+    ],
+    [
+      "base_melee_damage_node_buff_medium_1",
+      "zealot_crits_apply_bleed"
+    ],
+    [
+      "base_melee_damage_node_buff_medium_1",
+      "zealot_crits_grant_cd"
+    ],
+    [
+      "base_melee_damage_node_buff_medium_1",
+      "zealot_crits_reduce_toughness_damage"
+    ],
+    [
+      "base_melee_damage_node_buff_medium_4",
+      "base_toughness_damage_reduction_node_buff_medium_1"
+    ],
+    [
+      "base_melee_damage_node_buff_medium_4",
+      "zealot_backstab_kills_restore_cd"
+    ],
+    [
+      "base_melee_damage_node_buff_medium_4",
+      "zealot_backstab_periodic_damage"
+    ],
+    [
+      "base_melee_damage_node_buff_medium_4",
+      "zealot_stacking_melee_damage_after_dodge"
+    ],
+    [
+      "base_melee_damage_node_buff_medium_4",
+      "zealot_stealth"
+    ],
+    [
+      "base_toughness_damage_reduction_node_buff_medium_1",
+      "zealot_additional_wounds"
+    ],
+    [
+      "base_toughness_damage_reduction_node_buff_medium_1",
+      "zealot_attack_speed_post_ability"
+    ],
+    [
+      "base_toughness_damage_reduction_node_buff_medium_1",
+      "zealot_bolstering_prayer"
+    ],
+    [
+      "base_toughness_damage_reduction_node_buff_medium_1",
+      "zealot_heal_part_of_damage_taken"
+    ],
+    [
+      "base_toughness_damage_reduction_node_buff_medium_1",
+      "zealot_restore_stealth_cd_on_damage"
+    ],
+    [
+      "base_toughness_damage_reduction_node_buff_medium_1",
+      "zealot_stealth"
+    ],
+    [
+      "start",
+      "zealot_backstab_damage"
+    ],
+    [
+      "start",
+      "zealot_increase_ranged_close_damage"
+    ],
+    [
+      "start",
+      "zealot_multi_hits_increase_damage"
+    ],
+    [
+      "zealot_additional_charge_of_ability",
+      "zealot_attack_speed_post_ability"
+    ],
+    [
+      "zealot_additional_wounds",
+      "zealot_martyrdom"
+    ],
+    [
+      "zealot_additional_wounds",
+      "zealot_reduced_damage_on_wound"
+    ],
+    [
+      "zealot_ally_damage_taken_reduced",
+      "zealot_defensive_knockback"
+    ],
+    [
+      "zealot_ally_damage_taken_reduced",
+      "zealot_melee_kills_restore_toughness_to_target"
+    ],
+    [
+      "zealot_ally_damage_taken_reduced",
+      "zealot_resist_death"
+    ],
+    [
+      "zealot_ally_damage_taken_reduced",
+      "zealot_revive_speed"
+    ],
+    [
+      "zealot_attack_speed",
+      "zealot_attack_speed_post_ability"
+    ],
+    [
+      "zealot_attack_speed",
+      "zealot_bolstering_prayer"
+    ],
+    [
+      "zealot_attack_speed",
+      "zealot_corruption_healing_coherency_improved"
+    ],
+    [
+      "zealot_attack_speed",
+      "zealot_stamina_cost_multiplier_aura"
+    ],
+    [
+      "zealot_attack_speed",
+      "zealot_stealth"
+    ],
+    [
+      "zealot_attack_speed",
+      "zealot_toughness_damage_reduction_coherency_improved"
+    ],
+    [
+      "zealot_attack_speed_post_ability",
+      "zealot_fotf_refund_cooldown"
+    ],
+    [
+      "zealot_backstab_damage",
+      "zealot_toughness_on_dodge"
+    ],
+    [
+      "zealot_backstab_damage",
+      "zealot_toughness_on_heavy_kills"
+    ],
+    [
+      "zealot_backstab_kills_restore_cd",
+      "zealot_quickness_passive"
+    ],
+    [
+      "zealot_backstab_periodic_damage",
+      "zealot_quickness_passive"
+    ],
+    [
+      "zealot_backstab_periodic_damage",
+      "zealot_suppress_on_backstab_kill"
+    ],
+    [
+      "zealot_bled_enemies_take_more_damage",
+      "zealot_crits_apply_bleed"
+    ],
+    [
+      "zealot_bled_enemies_take_more_damage",
+      "zealot_fanatic_rage"
+    ],
+    [
+      "zealot_bolstering_prayer",
+      "zealot_channel_grants_damage"
+    ],
+    [
+      "zealot_bolstering_prayer",
+      "zealot_channel_grants_toughness_damage_reduction"
+    ],
+    [
+      "zealot_corruption_healing_coherency_improved",
+      "zealot_revive_speed"
+    ],
+    [
+      "zealot_corruption_resistance_stacking",
+      "zealot_martyrdom"
+    ],
+    [
+      "zealot_corruption_resistance_stacking",
+      "zealot_martyrdom_toughness_modifier"
+    ],
+    [
+      "zealot_crits_apply_bleed",
+      "zealot_fanatic_rage"
+    ],
+    [
+      "zealot_crits_grant_cd",
+      "zealot_fanatic_rage"
+    ],
+    [
+      "zealot_crits_reduce_toughness_damage",
+      "zealot_fanatic_rage"
+    ],
+    [
+      "zealot_crits_reduce_toughness_damage",
+      "zealot_melee_crits_restore_stamina"
+    ],
+    [
+      "zealot_damage_boosts_movement",
+      "zealot_damage_vs_nonthreat"
+    ],
+    [
+      "zealot_damage_boosts_movement",
+      "zealot_reduced_damage_after_dodge"
+    ],
+    [
+      "zealot_damage_boosts_movement",
+      "zealot_reload_from_melee"
+    ],
+    [
+      "zealot_damage_boosts_movement",
+      "zealot_resist_death"
+    ],
+    [
+      "zealot_damage_vs_elites",
+      "zealot_flame_grenade"
+    ],
+    [
+      "zealot_damage_vs_elites",
+      "zealot_improved_stun_grenade"
+    ],
+    [
+      "zealot_damage_vs_elites",
+      "zealot_increased_crit_and_weakspot_damage_after_dodge"
+    ],
+    [
+      "zealot_damage_vs_elites",
+      "zealot_increased_damage_vs_resilient"
+    ],
+    [
+      "zealot_damage_vs_elites",
+      "zealot_reduced_damage_from_ranged"
+    ],
+    [
+      "zealot_damage_vs_elites",
+      "zealot_throwing_knives"
+    ],
+    [
+      "zealot_dmg_vs_burning_electrocuted",
+      "zealot_elite_kills_empowers"
+    ],
+    [
+      "zealot_elite_kills_empowers",
+      "zealot_hits_grant_stacking_damage"
+    ],
+    [
+      "zealot_elite_kills_empowers",
+      "zealot_revive_speed"
+    ],
+    [
+      "zealot_elite_kills_empowers",
+      "zealot_toughness_damage_reduction_coherency_improved"
+    ],
+    [
+      "zealot_elite_kills_empowers",
+      "zealot_uninterruptible_no_slow_heavies"
+    ],
+    [
+      "zealot_fanatic_rage",
+      "zealot_fanatic_rage_improved"
+    ],
+    [
+      "zealot_fanatic_rage",
+      "zealot_fanatic_rage_toughness_on_max"
+    ],
+    [
+      "zealot_fanatic_rage",
+      "zealot_melee_crits_restore_stamina"
+    ],
+    [
+      "zealot_fanatic_rage",
+      "zealot_shared_fanatic_rage"
+    ],
+    [
+      "zealot_flame_grenade",
+      "zealot_resist_death"
+    ],
+    [
+      "zealot_heal_part_of_damage_taken",
+      "zealot_martyrdom"
+    ],
+    [
+      "zealot_heal_part_of_damage_taken",
+      "zealot_more_damage_when_low_on_stamina"
+    ],
+    [
+      "zealot_hits_grant_stacking_damage",
+      "zealot_push_attacks_attack_speed"
+    ],
+    [
+      "zealot_hits_grant_stacking_damage",
+      "zealot_resist_death"
+    ],
+    [
+      "zealot_hits_grant_stacking_damage",
+      "zealot_weapon_special_damage"
+    ],
+    [
+      "zealot_improved_stun_grenade",
+      "zealot_resist_death"
+    ],
+    [
+      "zealot_improved_weapon_handling_after_dodge",
+      "zealot_revive_speed"
+    ],
+    [
+      "zealot_increase_ranged_close_damage",
+      "zealot_toughness_in_melee"
+    ],
+    [
+      "zealot_increase_ranged_close_damage",
+      "zealot_toughness_while_shooting"
+    ],
+    [
+      "zealot_increased_crit_and_weakspot_damage_after_dodge",
+      "zealot_increased_damage_vs_resilient"
+    ],
+    [
+      "zealot_increased_crit_and_weakspot_damage_after_dodge",
+      "zealot_toughness_on_dodge"
+    ],
+    [
+      "zealot_increased_crit_and_weakspot_damage_after_dodge",
+      "zealot_toughness_on_heavy_kills"
+    ],
+    [
+      "zealot_increased_damage_vs_resilient",
+      "zealot_reduced_damage_from_ranged"
+    ],
+    [
+      "zealot_increased_damage_vs_resilient",
+      "zealot_toughness_in_melee"
+    ],
+    [
+      "zealot_increased_damage_vs_resilient",
+      "zealot_toughness_on_dodge"
+    ],
+    [
+      "zealot_increased_duration",
+      "zealot_stealth"
+    ],
+    [
+      "zealot_increased_duration",
+      "zealot_stealth_cooldown_regeneration"
+    ],
+    [
+      "zealot_leaving_stealth_restores_toughness",
+      "zealot_stealth"
+    ],
+    [
+      "zealot_leaving_stealth_restores_toughness",
+      "zealot_stealth_cooldown_regeneration"
+    ],
+    [
+      "zealot_martyrdom",
+      "zealot_martyrdom_grants_attack_speed"
+    ],
+    [
+      "zealot_martyrdom",
+      "zealot_martyrdom_grants_toughness"
+    ],
+    [
+      "zealot_martyrdom",
+      "zealot_more_damage_when_low_on_stamina"
+    ],
+    [
+      "zealot_martyrdom",
+      "zealot_reduced_damage_on_wound"
+    ],
+    [
+      "zealot_martyrdom",
+      "zealot_restore_stealth_cd_on_damage"
+    ],
+    [
+      "zealot_martyrdom_grants_attack_speed",
+      "zealot_martyrdom_toughness_modifier"
+    ],
+    [
+      "zealot_martyrdom_grants_toughness",
+      "zealot_martyrdom_toughness_modifier"
+    ],
+    [
+      "zealot_momentum_toughness_replenish",
+      "zealot_quickness_passive"
+    ],
+    [
+      "zealot_multi_hits_increase_damage",
+      "zealot_toughness_in_melee"
+    ],
+    [
+      "zealot_multi_hits_increase_damage",
+      "zealot_toughness_on_dodge"
+    ],
+    [
+      "zealot_offensive_vs_many",
+      "zealot_revive_speed"
+    ],
+    [
+      "zealot_quickness_increased_duration",
+      "zealot_quickness_passive"
+    ],
+    [
+      "zealot_quickness_passive",
+      "zealot_quickness_passive_dodge_stacks"
+    ],
+    [
+      "zealot_quickness_passive",
+      "zealot_sprint_improvements"
+    ],
+    [
+      "zealot_quickness_passive",
+      "zealot_stacking_melee_damage_after_dodge"
+    ],
+    [
+      "zealot_quickness_passive",
+      "zealot_suppress_on_backstab_kill"
+    ],
+    [
+      "zealot_reduced_damage_after_dodge",
+      "zealot_revive_speed"
+    ],
+    [
+      "zealot_reduced_damage_after_dodge",
+      "zealot_stamina_cost_multiplier_aura"
+    ],
+    [
+      "zealot_reduced_damage_after_dodge",
+      "zealot_stamina_on_block_break"
+    ],
+    [
+      "zealot_reduced_damage_after_dodge",
+      "zealot_weakspot_damage_reduction"
+    ],
+    [
+      "zealot_reduced_damage_from_ranged",
+      "zealot_toughness_in_melee"
+    ],
+    [
+      "zealot_reduced_damage_from_ranged",
+      "zealot_toughness_while_shooting"
+    ],
+    [
+      "zealot_resist_death",
+      "zealot_resist_death_ability"
+    ],
+    [
+      "zealot_resist_death",
+      "zealot_resist_death_fire"
+    ],
+    [
+      "zealot_resist_death",
+      "zealot_resist_death_golden_toughness"
+    ],
+    [
+      "zealot_resist_death",
+      "zealot_resist_death_heal"
+    ],
+    [
+      "zealot_resist_death",
+      "zealot_throwing_knives"
+    ],
+    [
+      "zealot_sprint_improvements",
+      "zealot_stacking_melee_damage_after_dodge"
+    ],
+    [
+      "zealot_toughness_in_melee",
+      "zealot_toughness_on_dodge"
+    ],
+    [
+      "zealot_toughness_in_melee",
+      "zealot_toughness_while_shooting"
+    ],
+    [
+      "zealot_toughness_on_dodge",
+      "zealot_toughness_on_heavy_kills"
+    ]
+  ]
+}

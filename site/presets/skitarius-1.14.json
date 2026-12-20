@@ -1,0 +1,1785 @@
+{
+  "title": "Darktide — Skitarius",
+  "subtitle": "Synced from cryptic_tree.lua (layout v18)",
+  "maxPoints": 30,
+  "baseStats": {
+    "Health": 150,
+    "Toughness": 100,
+    "Wounds": 2,
+    "Stamina": 3,
+    "Crit Chance %": 7.5,
+    "Coherency Radius (m)": 8
+  },
+  "exclusiveGroups": {
+    "ability": {
+      "label": "Ability (Max 1)",
+      "max": 1
+    },
+    "aura": {
+      "label": "Aura (Max 1)",
+      "max": 1
+    },
+    "tactical": {
+      "label": "Tactical (Max 1)",
+      "max": 1
+    },
+    "keystone": {
+      "label": "Keystone (Max 1)",
+      "max": 1
+    },
+    "chordclaw_2": {
+      "label": "Chordclaw 2 (Max 1)",
+      "max": 1
+    },
+    "chordclaw_attack": {
+      "label": "Chordclaw Attack (Max 1)",
+      "max": 1
+    },
+    "force_field_1": {
+      "label": "Force Field 1 (Max 1)",
+      "max": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "name": "Cryptic Start",
+      "type": "hub",
+      "x": 6.91,
+      "y": 7.73,
+      "img": "icons/cryptic/start.png",
+      "cost": 0,
+      "isRoot": true,
+      "autoActive": true,
+      "description": "Starting node for Cryptic."
+    },
+    {
+      "id": "cryptic_discharge",
+      "name": "Voltaic Emitter",
+      "type": "ability",
+      "x": 6.91,
+      "y": 1.19,
+      "img": "icons/cryptic/cryptic_discharge.png",
+      "exclusiveGroup": "ability",
+      "description": "Unleash an Electric Discharge around you. Enemies within 12m are Electrocuted for 2s, Stunning them and dealing damage.\n\nWhen using Voltaic Emitter at 2 charges or above, Ranged Enemies, within 30m, have their weapons Malfunction for 12s.\n\nWhen using Voltaic Emitter at 3 charges or above, for the next 15s your Attacks Electrocute enemies hit for 2s, dealing damage.",
+      "notes": "Starting version: (Voltaic Expander)\n• On activation, creates an explosion at Skitarius' location that ignores cover and deals neither damage nor stagger; the explosion applies a specific Electrocution effect to all enemies hit by it and its radius varies depending on the amount of combat ability charges spent upon activation: 6m (1 ability charge), 9m (2 ability charges), or 12m (3 ability charges)\n• Electrocution: lasts for 2s, has a tick interval between 0.3s and 0.8s (randomly chosen), and deals 25 base damage; staggers all enemies except Mutants, Poxburster, monstrosities and Captains/Twins; for further details on Electrocution, see 'Damage over Time Effects' section\n\nAugmented version: (Voltaic Emitter)\n• On activation, creates the same explosion as the starting version with the same Electrocution effect but the explosion radius is always 12m regardless of how many combat ability c"
+    },
+    {
+      "id": "cryptic_coherency_regen_aura_improved",
+      "name": "Resurgence",
+      "type": "aura",
+      "x": 4.7,
+      "y": 2.97,
+      "img": "icons/cryptic/cryptic_coherency_regen_aura_improved.png",
+      "exclusiveGroup": "aura",
+      "description": "Gain +25 Toughness.\n\nYou and Allies in Coherency regenerate +50% Coherency Toughness regardless of enemy proximity.",
+      "stats": {
+        "Toughness": 25
+      },
+      "notes": "Starting version:\n\nstat buff: in_combat_toughness_coherency_regen_rate_multiplier\n\nAllows Skitarius and allies who are in coherency with Skitarius to always replenish 25% of the base amount of toughness regenerated from coherency; does not stack with the same aura from another Skitarius.\n\nUsually, coherency toughness regeneration is disabled when at least one enemy is occupying a slot around the player unit (see 'Base Stats' section for details on coherency). This aura's buff allows coherency toughness regeneration to continue 'during combat' at a quarter of its base amount. The base amount of toughness regenerated from coherency can be increased by Toughness Regeneration Speed (TRS) from curios.\n\nAugmented version:\n\nstat buffs: \ntoughness\nin_combat_toughness_coherency_regen_rate_multiplier\n\nThe augmented version of the aura does two things:\n\n(1) Only for Skitarius personally, adds 25 to"
+    },
+    {
+      "id": "cryptic_grenade_ability_arc_grenade",
+      "name": "Arc Grenades",
+      "type": "blitz",
+      "x": 9.12,
+      "y": 2.97,
+      "img": "icons/cryptic/cryptic_grenade_ability_arc_grenade.png",
+      "exclusiveGroup": "tactical",
+      "description": "Throw an Arc Grenade, creating an electrical explosion that Arcs 4 times, prioritising Armoured and Specialist Enemies, dealing massive damage and Impact. For each Elite or Specialist enemy killed by the Arc Grenade, generate 4% Capacitance.",
+      "notes": "Throws a grenade that explodes creating up to 4 arc lightning chains on targets hit by the explosion.\n\nfunction: restore_ability_charge_percentage\n\n• Fuse time: 2s\n• Max velocity: 30 (aimed, quick throw), 8 (underhand)\n• Deals very low direct impact damage\n• Suppression radius (explosion): 15m\n• Explosion radius: 10m\n• Explosion damage: the explosion deals no damage and applies the electrocuted buff keyword for 10s to all enemies hit by it\n• Arc lightning: creates up to 4 arc lightning chains; enemies have to be hit by the explosion in order to be acquired as a root target; the arc lightning itself deals no damage on hit, instead it applies an Electrocution DoT to all hit targets; the arc lightning also applies the electrocuted buff keyword for 10s to all enemies hit by it; for further details, see appendix below\n• Arc lightning target prioritization: while acquiring targets for arc ligh"
+    },
+    {
+      "id": "cryptic_servo_skull_improved",
+      "name": "Artificer Servo-Skull",
+      "type": "blitz",
+      "x": 1.93,
+      "y": 7.73,
+      "img": "icons/cryptic/cryptic_servo_skull_improved.png",
+      "exclusiveGroup": "tactical",
+      "description": "You are accompanied by a Servo-Skull that you can order by Double Tapping your Tag input. You can order it to Shoot at nearby Enemies. You can also order it to complete a data interrogation.\n\nThe Activated bonuses from the Servo-Skull Blitz base ability are now permanent.",
+      "notes": "Enables a Servo-Skull as permanent companion that hovers close to Skitarius unless ordered to do certain actions. The Servo-Skull does not have health or a hit box and is not attacked by enemies.\n\nstat buff: damage_taken_modifier\n\nAttack Behavior:\nThe Servo-Skull initiates attacks against enemies in three main ways: \n\n(1) By default, it automatically tries to attack the closest attacking enemy within 8m to the player. Alternatively, it can select attacking targets within up to 20m to the player; should prioritize close melee elites over other elites and specials as well as enemies with the melee tag over all other enemies. Generally, the Servo-Skull tries to attack appropriate targets within range that are attacking the player and are preferably inside an 120° angle in front of the player. Does not automatically attack Poxburster, Prophet of Decay, and Spewer.\n\n(2) Using the command-tag"
+    },
+    {
+      "id": "cryptic_ammo_aura",
+      "name": "Ammunition Deposit",
+      "type": "aura",
+      "x": 11.88,
+      "y": 7.73,
+      "img": "icons/cryptic/cryptic_ammo_aura.png",
+      "exclusiveGroup": "aura",
+      "description": "Gain +25 Toughness.\n\nYou and allies in Coherency have +15% Ammo Reserve.",
+      "stats": {
+        "Toughness": 25,
+        "Ammo Reserve %": 15
+      },
+      "notes": "stat buffs: \ntoughness\nammo_reserve_capacity\n\nThis aura does two things:\n\n(1) Only for Skitarius personally, adds 25 toughness to Skitarius' base maximum toughness of 100 thereby increasing Skitarius' max toughness to 125. A character's max toughness is the base value that is used in toughness replenished calculations of most talents and blessings. It can be further increased by the toughness percentage buffs from curios.\n\n(2) Increases the maximum ammo in reserve by 15% for Skitarius and any other player on the server; once the aura buff has been granted to a player, coherency is not required to keep it. The ammo calculation rounds down. For Skitarius, stacks additively with Ammo-Cell Augury. Does not stack with the same aura from another Skitarius."
+    },
+    {
+      "id": "cryptic_chordclaw",
+      "name": "Chordclaw Strike",
+      "type": "ability",
+      "x": 1.38,
+      "y": 11.0,
+      "img": "icons/cryptic/cryptic_chordclaw.png",
+      "exclusiveGroup": "ability",
+      "description": "Perform a Powerful Heavy Melee Attack using a Chordclaw. The Attack is a Guaranteed Critical Strike and has +50% Rending.",
+      "notes": "Wields a Chordclaw. Can hold the ability button (also while sprinting) to keep the Chordclaw wielded; can be block-canceled. The attack is always critical and consists of two parts: an initial hit and a sticky hit; the sticky hit can be dodge-canceled. Technically, the Chordclaw is a proper melee weapon with weapon stats and its own stamina, dodge, and sprint templates.\n\nstat buffs: \nmelee_rending_multiplier\nmelee_damage\n\n• Attack type: heavy melee attack\n• Cleave (initial hit): 6.5 hit mass\n• Sticky behavior: sticks to elites, specials, Captains/Twins, monstrosities; cannot stick to Bulwark/Vanguards shields; dodge-canceling the sticky hit drains 0.8 flat stamina\n• Armor damage modifiers:\n* All values account for Chordclaw's weapon stats and the innate 50% rending buff.\n\n• Damage (non-weakspot):\n* All values account for ADMs, finesse scaling, and an innate 30% melee_damage buff.\n\n• Dama"
+    },
+    {
+      "id": "cryptic_precision_stance",
+      "name": "Advanced Combat Doctrines",
+      "type": "ability",
+      "x": 12.43,
+      "y": 11.0,
+      "img": "icons/cryptic/cryptic_precision_stance.png",
+      "exclusiveGroup": "ability",
+      "description": "Spend 25% Capacitance and Swap to your Secondary Weapon. Your weapon locks onto enemies close to your targeting reticule, granting you inhuman accuracy. You gain -90% Spread and -60% Recoil, and +25% Reload Speed for the duration. The reload speed lingers for 5s after the ability ends.\n\nWhile active, you drain 10% Capacitance per second, and an additional 1% per shot. The drain is paused while reloading.\n\nThe Ability is disabled if you switch from your Secondary Weapon, if you reach 0% Capacitance and 0 Charges, or if you reactivate it. Only usable if you have at least 1 Charge available.\n\nNo Cooldown.",
+      "notes": "buff keywords: enable_auto_aim\n\nstat buffs: \nspread_modifier\nrecoil_modifier\nreload_speed\n\nfunction: consume_ability_charge_percentage\n\n• Requires Skitarius to have at least 1 combat ability charge available for activation\n• On activation, forces a swap to ranged weapon and immediately increases the remaining cooldown of a combat ability charge by 25% (i.e. by 12.5s by default)\n• While active, constantly increases the remaining cooldown of a combat ability charge by 10% per second (i.e. by 5s per second by default); while reloading, this constant cooldown increase is paused\n• While active, increases the remaining cooldown of a combat ability charge by 1% per shot fired (i.e. by 0.5s per shot by default)\n• While active, reduces ranged weapon spread by 90% and recoil by 60%; stacks additively with other spread and recoil reduction buffs\n• While active (and for 5s after auto aim has ended),"
+    },
+    {
+      "id": "cryptic_aura_weapon_improved",
+      "name": "Foe-Render Creed",
+      "type": "aura",
+      "x": 4.7,
+      "y": 12.48,
+      "img": "icons/cryptic/cryptic_aura_weapon_improved.png",
+      "exclusiveGroup": "aura",
+      "description": "Gain +25 Toughness.\n\nYou and allies in Coherency gain +15% Cleave and +7.5% Rending.",
+      "stats": {
+        "Toughness": 25,
+        "Rending %": 7.5,
+        "Cleave %": 15
+      },
+      "notes": "stat buffs: \ntoughness\nmax_hit_mass_attack_modifier\nrending_multiplier\n\nThis aura does three things:\n\n(1) Only for Skitarius personally, adds 25 toughness to Skitarius' base maximum toughness of 100 thereby increasing Skitarius' max toughness to 125. A character's max toughness is the base value that is used in toughness replenished calculations of most talents and blessings. It can be further increased by the toughness percentage buffs from curios.\n\n(2) Increases the maximum hit mass limit of melee and ranged attacks by 15% for Skitarius and allies who are in coherency with Skitarius; stacks additively with related buffs from Adaptive Combat Calibration, Piercing Sight, Shockline Breach Protocol, weapon blessings Devastating Strike, Savage Sweep, and Wrath, and multiplicatively with power level buffs. Does not stack with the same aura from another Skitarius.\n\n(3) Grants 7.5% rending to"
+    },
+    {
+      "id": "cryptic_grenade_ability_force_field",
+      "name": "Integrated Refraction Emitter",
+      "type": "blitz",
+      "x": 9.12,
+      "y": 12.48,
+      "img": "icons/cryptic/cryptic_grenade_ability_force_field.png",
+      "exclusiveGroup": "tactical",
+      "description": "Surround yourself in a shield that absorbs all incoming Ranged Damage. Lasts 8s. Upon activation, and again when it ends, cause an electric explosion around you, applying Electrocution to enemies within 5m.\n\n3 Charges. 75s Cooldown.",
+      "notes": "Activates a personal force field that absorbs enemy ranged attacks.\n\nbuff keywords: \ncount_as_dodge_vs_ranged\nsuppression_immune\n\n• Blitz charges: 3; replenishes 1 charge every 75s; Skitarius cannot pick up grenade ammo\n• Duration: 8s\n• On activation, creates an explosion at Skitarius' location that deals neither damage nor stagger; applies a specific Electrocution effect to all enemies hit by the explosion\n• Explosion radius: 5m\n• Electrocution: lasts for 2s, has a tick interval between 0.3s and 0.8s (randomly chosen), and deals 25 base damage; staggers all enemies except Mutants, Poxburster, monstrosities and Captains/Twins; for further details on Electrocution, see 'Damage over Time Effects' section\n• On activation, puts Skitarius into is_dodging state against enemy ranged attacks which allows for automatically dodging enemy ranged attacks; if the activation is timed accordingly, this"
+    },
+    {
+      "id": "cryptic_discharge_attack_speed_increase",
+      "name": "Voltaic Motivator",
+      "type": "subnode",
+      "x": 6.91,
+      "y": 0.0,
+      "img": "icons/cryptic/cryptic_discharge_attack_speed_increase.png",
+      "requiresAll": [
+        "cryptic_discharge"
+      ],
+      "description": "When using Voltaic Emitter gain +5% Attack Speed plus an additional +5% per Charge spent for 15s.",
+      "notes": "stat buff: attack_speed\n\nUpon combat ability use, always increases attack animation speed of both ranged and melee weapons by 5% for 15s. Additionally, increases attack animation speed of both ranged and melee weapons by an additional 5% per combat ability charge spent (up to +15%); stacks additively with other attack speed buffs."
+    },
+    {
+      "id": "cryptic_discharge_toughness",
+      "name": "Auto-Repair Doctrines",
+      "type": "subnode",
+      "x": 5.8,
+      "y": 0.59,
+      "img": "icons/cryptic/cryptic_discharge_toughness.png",
+      "requiresAll": [
+        "cryptic_discharge"
+      ],
+      "description": "Replenish +3% Toughness per second. Increased by +0.5% per Current Charge.",
+      "notes": "function: recover_percentage_toughness\n\nAlways replenishes 3% of maximum toughness per second. Replenishes an additional 0.5% of maximum toughness per second for each currently held combat ability charge. The effectiveness of this toughness replenishment is affected by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "cryptic_discharge_generates_arcs",
+      "name": "Voltaic Arcs",
+      "type": "subnode",
+      "x": 8.01,
+      "y": 0.59,
+      "img": "icons/cryptic/cryptic_discharge_generates_arcs.png",
+      "requiresAll": [
+        "cryptic_discharge"
+      ],
+      "description": "When using Voltaic Emitter, you release 1 forward-facing Arcs per Charge spent. Each deals high damage and Impact.",
+      "notes": "Upon combat ability use, creates up to 3 arc lightning chains, based on the amount of combat ability charges spent. In order to be acquired as a root target for the arc lightning chain, an enemy has to be within 12m inside a 120° angle in front of Skitarius. Applies the electrocuted buff keyword for 5s to all enemies hit by the arc lightning. For details on arc lightning, see appendix below."
+    },
+    {
+      "id": "cryptic_arc_grenades_brittleness",
+      "name": "Overcharged Arc Grenades",
+      "type": "subnode",
+      "x": 9.42,
+      "y": 1.81,
+      "img": "icons/cryptic/cryptic_arc_grenades_brittleness.png",
+      "requiresAll": [
+        "cryptic_grenade_ability_arc_grenade"
+      ],
+      "description": "Increase the number of Arcs created by your Arc Grenades by 2. Enemies hit by the Arcs have 8 Stacks of 2.5% Brittleness applied to them.",
+      "notes": "stat buff: rending_multiplier\n\nThis talent does two things:\n\n(1) Increases the maximum amount of arc lightning chains that can be created by Arc Grenades from 4 to 6.\n\n(2) Each arc lightning chain applies 8 rending debuff stacks ('brittleness') to enemies boosting damage against armor types Carapace, Flak, Maniac, Unyielding (including damage of arc lightning, explosions and DoTs). Each stack applies 2.5% rending (up to 40% max at 16 stacks) and lasts for 5s. Stacks additively with other rending debuffs ('brittleness'), and with rending buffs that only boost a character's own damage ('rending')."
+    },
+    {
+      "id": "cryptic_arc_grenades_weapon_malfunction",
+      "name": "Enhanced Arc Grenades",
+      "type": "subnode",
+      "x": 10.25,
+      "y": 2.7,
+      "img": "icons/cryptic/cryptic_arc_grenades_weapon_malfunction.png",
+      "requiresAll": [
+        "cryptic_grenade_ability_arc_grenade"
+      ],
+      "description": "Your Arc Grenades also cause Ranged Enemies affected to have their Ranged weapons Malfunction, making them unable to use them for 12s.",
+      "notes": "Applies Weapon Malfunction to all valid targets hit by the explosion or by the arc lightning created by Arc Grenades; for details on Weapon Malfunction, see appendix below."
+    },
+    {
+      "id": "cryptic_multi_hits_grant_power",
+      "name": "Capacitor Reclamation Loop",
+      "type": "subnode",
+      "x": 4.97,
+      "y": 5.65,
+      "img": "icons/cryptic/cryptic_multi_hits_grant_power.png",
+      "description": "Hitting 3 or more enemies with an Attack restores 1% Capacitance.",
+      "notes": "function: restore_ability_charge_percentage\n\nHitting at least 3 enemies with melee and ranged attacks, pushes, arc lightning (Arc Maul and Arc Rifle only), and explosions reduces the remaining cooldown of a combat ability charge by 1% (i.e. by 0.5s by default); has an internal cooldown of 0.25s. Procs in addition to the remaining cooldown reduction effects from Skitarius' base cooldown reduction on kill, Arc Grenades, Higher Purpose, Kinetic Repulsion, Reactor Coil Recharge, Satiated Steel, and Concentration Stimm.\n\nProcs separately in regard to the cooldown regen rate increases from Augmented Power-Cycle, Flux Conduit Build-Up, Redline Capacitors, Static Capacitor Drain, and curio stat Combat Ability Regeneration.\n\nThe effectiveness of this talent's cooldown reduction is increased by Redline Capacitors and Static Capacitor Drain."
+    },
+    {
+      "id": "cryptic_increased_passive_cooldown_regen",
+      "name": "Augmented Power-Cycle",
+      "type": "subnode",
+      "x": 8.84,
+      "y": 5.65,
+      "img": "icons/cryptic/cryptic_increased_passive_cooldown_regen.png",
+      "description": "Generate 1% Capacitance each second.",
+      "notes": "stat buff: combat_ability_resource_regen_modifier\n\nIncreases Skitarius' base combat ability charge cooldown regen rate of 1s per second to 1.5s per second; 50×(0.02+0.01)=1.5. Stacks additively with the related cooldown regen effects from Flux Conduit Build-Up, Redline Capacitors, Static Capacitor Drain, and curio stat Combat Ability Regeneration.\n\nProcs separately in regard to the remaining cooldown reduction effects from Skitarius' base cooldown reduction on kill, Arc Grenades, Capacitor Reclamation Loop, Higher Purpose, Kinetic Repulsion, Reactor Coil Recharge, Satiated Steel, and Concentration Stimm."
+    },
+    {
+      "id": "cryptic_servo_skull_inject_ally",
+      "name": "Medicae Servo-Skull",
+      "type": "subnode",
+      "x": 0.85,
+      "y": 6.86,
+      "img": "icons/cryptic/cryptic_servo_skull_inject_ally.png",
+      "requiresAll": [
+        "cryptic_servo_skull_improved"
+      ],
+      "description": "You have an additional Servo-Skull equipped with Adapted Medicae Syringes. Target a Knocked Down, Hogtied, or Netted Ally to inject them.\n\nThe injection Revives them, as well as granting them +75% Toughness Damage Reduction and 20% Toughness per second. Lasts for 5s.\n\nIf Purgator Servo-Skull and Medicae Servo-Skull are both selected, you gain +2 Charges.",
+      "notes": "Enables another Servo-Skull to accompany Skitarius that can be ordered to assist allies.\n\nstat buff: toughness_damage_taken_multiplier\n\nfunction: recover_percentage_toughness\n\nAllows Skitarius to order a Servo-Skull to revive knocked down allies, to remove nets from allies, or to rescue allies after they have respawned. Grants 3 Blitz charges (+2 if Purgator Servo-Skull is also selected) and replenishes all charges per grenade pickup. The range within which allies can be targeted is 25m. After the Servo-Skull has reached the targeted ally, there is a 1s delay before the assist action starts (1.5s duration). During this 2.5s duration, the targeted ally does not take any damage.\n\nAllies who have been assisted by Skitarius' Servo-Skull receive two buff effects for 5s:\n\n(1) Grants 75% toughness damage reduction; stacks multiplicatively with other damage reduction buffs. Note that this toughn"
+    },
+    {
+      "id": "cryptic_flamethrower",
+      "name": "Purgator Servo-Skull",
+      "type": "subnode",
+      "x": 0.58,
+      "y": 7.75,
+      "img": "icons/cryptic/cryptic_flamethrower.png",
+      "requiresAll": [
+        "cryptic_servo_skull_improved"
+      ],
+      "description": "You have an additional Servo-Skull equipped with a Flamer. Target an Area to deploy it. Use your Primary Action to switch between a Dispersed or Focused Fire Mode.\n\nIf Purgator Servo-Skull and Medicae Servo-Skull are both selected, you gain +2 Charges.",
+      "notes": "Enables another Servo-Skull to accompany Skitarius that can be ordered to shoot a flamethrower.\n\n• Blitz charges: 3 (+2 if Medicae Servo-Skull is also selected); replenishes all charges per grenade pickup\n• Placement: can hold the ability button to preview the deployment location; preview can be block-canceled\n• Fire modes: while holding the ability button, the player can choose between a unidirectional cone and a rotating cone\n• Deployment duration: 15s\n• Flamethrower range: 10m (for either fire mode)\n• Burn application: applies 2 stacks of Burn every 0.375s to targets (up to 12 max on a target); for details on Burn, see 'Damage over Time Effects' section\n• Direct flame hit: 20 base damage per hit; after 2.025s have elapsed, hit interval is 0.45s; direct flame hit damage falloff starts at 5m (lowest damage would be reached at 15m and beyond but flame range ends at 10m)\n• Suppression: de"
+    },
+    {
+      "id": "cryptic_servo_skull_improved_tagging",
+      "name": "Noospheric Command",
+      "type": "subnode",
+      "x": 0.85,
+      "y": 8.64,
+      "img": "icons/cryptic/cryptic_servo_skull_improved_tagging.png",
+      "requiresAll": [
+        "cryptic_servo_skull_improved"
+      ],
+      "description": "Ordering your Servo-Skull to attack an Enemy will greatly increase its Fire Rate for 2s. Costs 25% Capacitance.",
+      "notes": "function: consume_ability_charge_percentage\n\nUsing the command-tag (double tap) to order the Servo-Skull to shoot a taggable target (requires Skitarius to have at least 25% of a combat ability charge cooldown available) does two things:\n\n(1) Reduces the Servo-Skull's shoot interval by another 85%, now down to between 0.225s and ~0.244s (randomly chosen), for 2s.\n\n(2) Increases the remaining cooldown of a combat ability charge by 25% (i.e. by 12.5s by default). Note that this 'capacitance cost', only for subsequent uses of the command-tag while the 2s buff duration is already active, scales with the elapsed buff time: For example, if this talent's buff is already active and if the command-tag is used to refresh it after 0.4s of its 2s duration have elapsed, the cooldown of a combat ability charge will be increased by only 5% instead (i.e. by 2.5s by default); 0.25×(0.4/2)=0.05. Alternativ"
+    },
+    {
+      "id": "cryptic_crits_grant_power",
+      "name": "Flux Conduit Build-Up",
+      "type": "subnode",
+      "x": 4.97,
+      "y": 9.81,
+      "img": "icons/cryptic/cryptic_crits_grant_power.png",
+      "description": "Critical hits generate 5% Capacitance over 4s.",
+      "notes": "stat buff: combat_ability_resource_regen_modifier\n\nHitting an enemy with a critical attack increases Skitarius' base combat ability charge cooldown regen rate of 1s per second to 1.625s per second for 4 seconds; 1+(50×0.05)/4=1.625. Can be refreshed during active duration. Stacks additively with the related cooldown regen effects from Augmented Power-Cycle, Redline Capacitors, Static Capacitor Drain, and curio stat Combat Ability Regeneration. \n\nProcs separately in regard to the remaining cooldown reduction effects from Skitarius' base cooldown reduction on kill, Arc Grenades, Capacitor Reclamation Loop, Higher Purpose, Kinetic Repulsion, Reactor Coil Recharge, Satiated Steel, and Concentration Stimm."
+    },
+    {
+      "id": "cryptic_weakspot_kills_grant_power",
+      "name": "Reactor Coil Recharge",
+      "type": "subnode",
+      "x": 8.84,
+      "y": 9.81,
+      "img": "icons/cryptic/cryptic_weakspot_kills_grant_power.png",
+      "description": "Weakspot Kills generate 2% Capacitance.",
+      "notes": "function: restore_ability_charge_percentage\n\nKilling an enemy with a melee or ranged weakspot hit reduces the remaining cooldown of a combat ability charge by 2% (i.e. by 1s by default); can proc multiple times per attack when cleaving. Procs in addition to the remaining cooldown reduction effects from Skitarius' base cooldown reduction on kill, Arc Grenades, Capacitor Reclamation Loop, Higher Purpose, Kinetic Repulsion, Satiated Steel, and Concentration Stimm.\n\nProcs separately in regard to the cooldown regen rate increases from Augmented Power-Cycle, Flux Conduit Build-Up, Redline Capacitors, Static Capacitor Drain, and curio stat Combat Ability Regeneration.\n\nThe effectiveness of this talent's cooldown reduction is increased by Redline Capacitors and Static Capacitor Drain."
+    },
+    {
+      "id": "cryptic_chordclaw_capacitance_restoration",
+      "name": "Satiated Steel",
+      "type": "subnode",
+      "x": 0.28,
+      "y": 10.4,
+      "img": "icons/cryptic/cryptic_chordclaw_capacitance_restoration.png",
+      "exclusiveGroup": "chordclaw_2",
+      "requiresAll": [
+        "cryptic_chordclaw"
+      ],
+      "description": "Chordclaw Kills restore 25% Capacitance over 5s.",
+      "notes": "function: restore_ability_charge_percentage\n\nKilling an enemy with Chordclaw reduces the remaining cooldown of a combat ability charge by 5% per second (i.e. by 2.5s per second by default) for 5s in addition to Skitarius' base combat ability charge cooldown regen rate of 1s per second. Can be refreshed during active duration.\n\nProcs separately in regard to the cooldown regen rate increases from Augmented Power-Cycle, Flux Conduit Build-Up, Redline Capacitors, Static Capacitor Drain, and curio stat Combat Ability Regeneration. Procs in addition to the remaining cooldown reduction effects from Skitarius' base cooldown reduction on kill, Capacitor Reclamation Loop, Higher Purpose, Kinetic Repulsion, Reactor Coil Recharge, and Concentration Stimm.\n\nThe effectiveness of this talent's cooldown reduction is increased by Redline Capacitors and Static Capacitor Drain."
+    },
+    {
+      "id": "cryptic_precision_stance_toughness_suppression",
+      "name": "Restoration Protocol",
+      "type": "subnode",
+      "x": 13.54,
+      "y": 10.4,
+      "img": "icons/cryptic/cryptic_precision_stance_toughness_suppression.png",
+      "requiresAll": [
+        "cryptic_precision_stance"
+      ],
+      "description": "Advanced Combat Doctrines restores 10% Toughness per second for the duration and instantly clears all Suppression on activation.",
+      "notes": "functions: \nrecover_percentage_toughness\nSuppression.clear_suppression\n\nThis talent does two things:\n\n(1) When auto aim starts, removes current suppression effects from the player unit (spread and sway). This happens only once upon activation, this is not suppression immunity.\n\n(2) While auto aim is active, replenishes 10% of maximum toughness per second. The effectiveness of this toughness replenishment is affected by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "cryptic_chordclaw_horizontal_swipe",
+      "name": "Axial Slash",
+      "type": "subnode",
+      "x": 0.0,
+      "y": 11.59,
+      "img": "icons/cryptic/cryptic_chordclaw_horizontal_swipe.png",
+      "exclusiveGroup": "chordclaw_attack",
+      "requiresAll": [
+        "cryptic_chordclaw"
+      ],
+      "description": "Your Chordclaw now executes a Horizontal Sweep attack.",
+      "notes": "Enables Skitarius to execute a horizontal attack with the Chordclaw. The sweep is automatically executed when the ability button is pressed. Holding the button for at least 0.2s executes the regular Chordclaw attack.\n\n• Attack type: heavy melee attack\n• Cleave: 19 hit mass; has ignore_armor_aborts_attack which allows to cleave Carapace by default; note that Bulwarks do not take damage from hits that cleave their shields\n• Armor damage modifiers (sweep):\n* All values account for Chordclaw's weapon stats and the innate 50% rending buff.\n\n• Damage:\n* All values account for ADMs, finesse scaling, and an innate 30% melee_damage buff.\n\n• Stagger: can stagger all enemies except Mutants, monstrosities, Captains/Twins\n• Buff Interactions: same as Chordclaw Strike"
+    },
+    {
+      "id": "cryptic_precision_stance_fire_rate_increased",
+      "name": "Writ of Ammunition Enumeration",
+      "type": "subnode",
+      "x": 13.82,
+      "y": 11.59,
+      "img": "icons/cryptic/cryptic_precision_stance_fire_rate_increased.png",
+      "requiresAll": [
+        "cryptic_precision_stance"
+      ],
+      "description": "While Advanced Combat Doctrines is active, gain +15% Fire Rate, increased to +30% Fire Rate after 4s.",
+      "notes": "stat buff: ranged_attack_speed\n\nWhile auto aim is active, always increases ranged weapon attack animation speed by 15%. Once auto aim has been active for at least 4s, increases ranged weapon attack animation speed by an additional 15%; stacks additively with other related attack speed buffs."
+    },
+    {
+      "id": "cryptic_chordclaw_consecutive_bonus",
+      "name": "Slice and Dice",
+      "type": "subnode",
+      "x": 1.93,
+      "y": 12.18,
+      "img": "icons/cryptic/cryptic_chordclaw_consecutive_bonus.png",
+      "exclusiveGroup": "chordclaw_2",
+      "requiresAll": [
+        "cryptic_chordclaw"
+      ],
+      "description": "Using the Chordclaw Ability increases damage dealt by the Chordclaw by 20% for 5s. Stacking 3 times.",
+      "notes": "stat buff: cryptic_chordclaw_damage\n\nUpon combat ability use, grants stacks (up to 3). Stacks last for 5s and can be refreshed during active duration. Per stack, increases the damage of Chordclaw by 20% (up to +60%); stacks additively with other damage buffs, and multiplicatively with power level buffs. Note that Chordclaw attacks benefit from this damage buff immediately on stack generation."
+    },
+    {
+      "id": "cryptic_precision_stance_damage_on_elite_kill",
+      "name": "Calculated Priority",
+      "type": "subnode",
+      "x": 11.88,
+      "y": 12.18,
+      "img": "icons/cryptic/cryptic_precision_stance_damage_on_elite_kill.png",
+      "requiresAll": [
+        "cryptic_precision_stance"
+      ],
+      "description": "While Advanced Combat Doctrines is active, Elite Kills grant you +5% Damage for 10s. Stacking 5 times.",
+      "notes": "stat buff: damage\n\nWhile auto aim is active, killing an elite grants stacks (up to 5); can proc multiple times per shot when cleaving. Stacks last for 10s and can be refreshed during active duration. Per stack, increases any damage by 5% (up to +25%); stacks additively with other damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "cryptic_chordclaw_quick_stab_combo",
+      "name": "Probing Strikes",
+      "type": "subnode",
+      "x": 0.83,
+      "y": 12.48,
+      "img": "icons/cryptic/cryptic_chordclaw_quick_stab_combo.png",
+      "exclusiveGroup": "chordclaw_attack",
+      "requiresAll": [
+        "cryptic_chordclaw"
+      ],
+      "description": "Your Chordclaw now executes 3 Quick Stab attacks, that apply 6 stack(s) of Bleed.",
+      "notes": "Enables Skitarius to execute 3 stab attacks with the Chordclaw that apply a DoT (Chordclaw Bleed). The three stabs are automatically executed when the ability button is pressed. Holding the button for at least 0.2s executes the regular Chordclaw attack.\n\n• Attack type: heavy melee attack\n• Cleave: 6.5 hit mass\n• Armor damage modifiers (stab):\n* All values account for Chordclaw's weapon stats and the innate 50% rending buff.\n\n• Damage:\n* All values account for ADMs, finesse scaling, and an innate 30% melee_damage buff.\n\n• Stagger: can stagger all enemies except Mutants, monstrosities, Captains/Twins\n• On hit Bleed: each stab applies 6 stacks of Chordclaw Bleed (up to 18 on a target); for details on Chordclaw Bleed, see appendix below\n• Buff Interactions: same as Chordclaw Strike"
+    },
+    {
+      "id": "cryptic_precision_stance_crit_cleave",
+      "name": "Piercing Sight",
+      "type": "subnode",
+      "x": 12.99,
+      "y": 12.48,
+      "img": "icons/cryptic/cryptic_precision_stance_crit_cleave.png",
+      "requiresAll": [
+        "cryptic_precision_stance"
+      ],
+      "description": "While Advanced Combat Doctrines is active, gain 30% Ranged Cleave and 15% Ranged Critical Strike Chance, increased to 60% Ranged Cleave and 30% Ranged Critical Strike Chance after 4s.",
+      "notes": "stat buffs: \nranged_max_hit_mass_attack_modifier\nranged_critical_strike_chance\n\nWhile auto aim is active, does two things:\n\n(1) Always increases the maximum hit mass limit of ranged attacks by 30%. Once auto aim has been active for at least 4s, increases the maximum hit mass limit of ranged attacks by an additional 30%; stacks additively with related buff from Foe-Render Creed, and multiplicatively with power level buffs.\n\n(2) Always grants 15% additional crit chance to ranged attacks. Once auto aim has been active for at least 4s, grants another 15% additional crit chance to ranged attacks. Stacks additively with other sources of crit chance."
+    },
+    {
+      "id": "cryptic_force_field_duration_increase",
+      "name": "Overcharged Refraction Emitter",
+      "type": "subnode",
+      "x": 10.25,
+      "y": 12.51,
+      "img": "icons/cryptic/cryptic_force_field_duration_increase.png",
+      "requiresAll": [
+        "cryptic_grenade_ability_force_field"
+      ],
+      "description": "Increase the field duration to 12s. In addition, you electrocute nearby enemies an additional time at the midpoint of its duration.",
+      "notes": "This talent does two things:\n\n(1) Increases the force field's active duration from 8s to 12s.\n\n(2) Creates a third explosion after 6s have elapsed, in addition to the ones at the start and at the end of the active duration, with the same properties and the same Electrocution effect."
+    },
+    {
+      "id": "cryptic_force_field_arcs",
+      "name": "Voltaic Resistance",
+      "type": "subnode",
+      "x": 9.97,
+      "y": 13.4,
+      "img": "icons/cryptic/cryptic_force_field_arcs.png",
+      "exclusiveGroup": "force_field_1",
+      "requiresAll": [
+        "cryptic_grenade_ability_force_field"
+      ],
+      "description": "When your Refraction Emitter ends, shoot up to 4 Arcs towards enemies in front of you, based on the number of attacks absorbed.",
+      "notes": "For every 6 ranged hits absorbed by the force field, creates 1 arc lightning chain when the duration ends. Up to 4 arc lightning chains can be created. The calculation rounds down, so the first arc lightning chain can happen if at least 6 ranged hits have been absorbed, the second if at least 12 have been absorbed, etc. In order to be acquired as the root target for an arc lightning chain, an enemy has to be within 12m inside a 120° angle in front of Skitarius when the force field ends. Applies the electrocuted buff keyword for 5s to all enemies hit by the arc lightning. For details on arc lightning, see appendix below."
+    },
+    {
+      "id": "cryptic_force_field_capacitance_restore",
+      "name": "Kinetic Repulsion",
+      "type": "subnode",
+      "x": 9.14,
+      "y": 13.69,
+      "img": "icons/cryptic/cryptic_force_field_capacitance_restore.png",
+      "exclusiveGroup": "force_field_1",
+      "requiresAll": [
+        "cryptic_grenade_ability_force_field"
+      ],
+      "description": "While Integrated Refraction Emitter is active, absorbed attacks generate 2.5% Capacitance, up to a maximum of 75%.",
+      "notes": "function: restore_ability_charge_percentage\n\nWhile active, every ranged hit absorbed by the force field reduces the remaining cooldown of a combat ability charge by 2.5%, (i.e. by 1.25s by default); this cooldown reduction effect is capped at 75% of a combat ability charge (i.e. at 37.5s by default) per force field use. Procs in addition to the remaining cooldown reduction effects from Skitarius' base cooldown reduction on kill, Capacitor Reclamation Loop, Higher Purpose, Reactor Coil Recharge, Satiated Steel, and Concentration Stimm.\n\nProcs separately in regard to the cooldown regen rate increases from Augmented Power-Cycle, Flux Conduit Build-Up, Redline Capacitors, Static Capacitor Drain, and curio stat Combat Ability Regeneration.\n\nThe effectiveness of this talent's cooldown reduction is increased by Redline Capacitors and Static Capacitor Drain."
+    },
+    {
+      "id": "cryptic_electrocution_defense",
+      "name": "Overcharge Transfer Lattice",
+      "type": "talent",
+      "x": 5.8,
+      "y": 2.38,
+      "img": "icons/cryptic/cryptic_electrocution_defense.png",
+      "description": "If an Enemy hits you with a Melee Attack, they and enemies within 2.5m of them are Electrocuted. 15s Cooldown.",
+      "notes": "If not on cooldown, taking a damaging melee hit applies a specific Electrocution effect for 3s to enemies who are within 2.5m of Skitarius. Staggers all enemies except Mutants, Poxburster, monstrosities and Captains/Twins; ignores Bulwark/Vanguards shields.\n\nFor details on Electrocution, see 'Damage over Time Effects' section."
+    },
+    {
+      "id": "cryptic_damage_vs_electrocuted_scaling_on_charge",
+      "name": "Retribution Conduit",
+      "type": "talent",
+      "x": 6.91,
+      "y": 2.38,
+      "img": "icons/cryptic/cryptic_damage_vs_electrocuted_scaling_on_charge.png",
+      "description": "Gain +10% Damage vs Electrocuted, increased by +5% per current charge.",
+      "notes": "stat buff: damage_vs_electrocuted\n\nAlways increases any damage against enemies who are under the effect of Electrocution by 10%. Increases any damage against electrocuted enemies by an additional 5% for each currently held combat ability charge. Stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\nFor a list of Electrocution sources, see 'Damage over Time Effects' section."
+    },
+    {
+      "id": "cryptic_toughness_on_damage_taken",
+      "name": "Kinetic Energy Distributors",
+      "type": "talent",
+      "x": 8.01,
+      "y": 2.38,
+      "description": "Taking damage restores 25% Toughness over 5s. 10s Cooldown.",
+      "img": "icons/cryptic/cryptic_toughness_on_damage_taken.png",
+      "notes": "function: recover_percentage_toughness\n\nIf not on cooldown, replenishes 5% of maximum toughness per second for 5s when Skitarius takes damage to health. The effectiveness of this toughness replenishment is affected by certain player debuffs like toxic gas.\n\nThere is currently a bug: The cooldown does not work, the talent can be procced at any time."
+    },
+    {
+      "id": "cryptic_electrocution_applies_brittleness",
+      "name": "System Shock",
+      "type": "talent",
+      "x": 5.8,
+      "y": 3.57,
+      "img": "icons/cryptic/cryptic_electrocution_applies_brittleness.png",
+      "description": "Electrocuting an enemy applies 3 Stacks of 2.5% Brittleness to them.",
+      "notes": "stat buff: rending_multiplier\n\nApplies 3 rending debuff stacks ('brittleness') to enemies boosting damage against armor types Carapace, Flak, Maniac, Unyielding (including damage of explosions and DoTs). Any of Skitarius' attacks that apply an Electrocution effect to an enemy can proc this talent except for the following sources: Shock Mauls' weapon blessings Lightning Reflexes and Overwhelming Force.\n\nEach stack applies 2.5% rending (up to 40% max at 16 stacks) and lasts for 5s. Stacks additively with other rending debuffs ('brittleness'), and with rending buffs that only boost a character's own damage ('rending').\n\nThe following table lists all rending debuffs that are currently in the game. They stack separately with each other in regard to the maximum amount of rending on a target (100%):"
+    },
+    {
+      "id": "cryptic_electrocution_toughness",
+      "name": "Entropic Transfer",
+      "type": "talent",
+      "x": 6.91,
+      "y": 3.57,
+      "img": "icons/cryptic/cryptic_electrocution_toughness.png",
+      "description": "Replenish 12% Toughness over 4s on Electrocuting an enemy.",
+      "notes": "function: recover_percentage_toughness\n\nReplenishes 3% of maximum toughness per second for 4s; can be refreshed during active duration. Any of Skitarius' attacks that apply an Electrocution effect to an enemy can proc this talent except for the following sources: Shock Mauls' weapon blessings Lightning Reflexes and Overwhelming Force.\n\nThe effectiveness of this talent's toughness replenishment is affected by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "cryptic_afflicted_increased_damage",
+      "name": "Weakness Analysis Doctrine",
+      "type": "talent",
+      "x": 8.01,
+      "y": 3.57,
+      "img": "icons/cryptic/cryptic_afflicted_increased_damage.png",
+      "description": "+10% Damage for 8s when hitting an Electrocuted, Soulblazed, Burning, Bleeding, or Toxin afflicted enemy with a Melee or Ranged attack.",
+      "notes": "stat buff: damage\n\nHits with melee and ranged attacks against an enemy who is affected by Bleed (including Chordclaw Bleed), Burn, Chem Toxin (including Bone Saw's weapon special coating), Electrocution, Phosphor, or Soulblaze increase any damage by 10% for 8s; stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\nFor details on those DoTs and their sources, see 'Damage over Time Effects' section."
+    },
+    {
+      "id": "cryptic_electrocution_push",
+      "name": "Voltaic Burst",
+      "type": "talent",
+      "x": 4.7,
+      "y": 4.16,
+      "img": "icons/cryptic/cryptic_electrocution_push.png",
+      "description": "Staggering enemies with a Push applies Electrocution, dealing damage and stunning enemies. 12s Cooldown.",
+      "notes": "If not on cooldown, applies a specific Electrocution effect for 3s to all enemies who have been successfully staggered by a push action. Note that wieldable items and all weapons in Skitarius' arsenal have a push radius of 2.5m. The effective angle of a strong push in front of the player (and thereby also the angle of a weak push behind the player) varies depending on the currently wielded weapon or item.\n\nFor details on Electrocution, see 'Damage over Time Effects' section."
+    },
+    {
+      "id": "cryptic_corruption_resistance_doom",
+      "name": "Ablative Wards",
+      "type": "talent",
+      "x": 9.12,
+      "y": 4.16,
+      "img": "icons/cryptic/cryptic_corruption_resistance_doom.png",
+      "description": "Gain +90% Corruption Resistance. Every 20s, take 1 Corruption Damage.",
+      "stats": {
+        "Corruption Resistance %": 90
+      },
+      "notes": "stat buff: corruption_taken_multiplier\n\nThis talent does two things:\n\n(1) Reduces corruption damage taken from any enemy source that is dealing corruption damage by 90%; this includes Poxburster explosion, toxic gas, Poxwalker melee attacks, Pox Hound pounce, Beast of Nurgle vomit/slime/consumed, Daemonhost, grimoires, radiation (Expeditions mode), etc. Stacks multiplicatively with Corruption Resistance and Grimoire Corruption Resistance from curios, and other damage reduction buffs.\n\n(2) Every 20s, deals 1 corruption damage to Skitarius. This will eventually convert all health to corruption but not kill the player. Does not proc while Skitarius is knocked down or disabled. Note that the talent's own corruption damage reduction is already factored in to calculate the base tick damage of 1. The corruption damage taken from this talent is reduced by Corruption Resistance and Grimoire Corru"
+    },
+    {
+      "id": "cryptic_pushing_grants_cleave",
+      "name": "Shockline Breach Protocol",
+      "type": "talent",
+      "x": 5.8,
+      "y": 4.75,
+      "img": "icons/cryptic/cryptic_pushing_grants_cleave.png",
+      "description": "Pushing an enemy grants +50% increased Melee Cleave for 8s.",
+      "notes": "stat buff: max_melee_hit_mass_attack_modifier\n\nPushing enemies increases the maximum hit mass limit of melee attacks by 50% for 8s, thereby allowing melee attacks to cleave more enemies; can be refreshed during active duration. The push action does not need to stagger the enemy (procs against monstrosities, Bulwark shield, Captains/Twins void shield). Stacks additively with related buff from Adaptive Combat Calibration, Foe-Render Creed, weapon blessings Devastating Strike, Savage Sweep, and Wrath, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "cryptic_stun_dr_power",
+      "name": "Galvanized Coating",
+      "type": "talent",
+      "x": 6.91,
+      "y": 4.75,
+      "img": "icons/cryptic/cryptic_stun_dr_power.png",
+      "description": "You are Stun Immune and have +15% Damage Resistance. Taking Melee Damage spends 7.5% Capacitance.",
+      "stats": {
+        "Damage Resistance %": 15
+      },
+      "notes": "buff keyword: stun_immune\n\nstat buff: damage_taken_multiplier\n\nfunction: consume_ability_charge_percentage\n\nThis talent does three things:\n\n(1) Grants immunity to stuns from both melee and ranged attacks.\n\n(2) Reduces both toughness and health damage taken by 15%; stacks multiplicatively with other damage reduction buffs.\n\n(3) Taking a damaging melee hit increases the remaining cooldown of a combat ability charge by 7.5% (i.e. by 3.75s by default); has no internal cooldown. Does not proc while Skitarius is knocked down or disabled."
+    },
+    {
+      "id": "cryptic_melee_crits_electrocute_first",
+      "name": "Electro-Strike Conduit",
+      "type": "talent",
+      "x": 8.01,
+      "y": 4.75,
+      "img": "icons/cryptic/cryptic_melee_crits_electrocute_first.png",
+      "description": "Melee Critical hits Electrocute the first target hit.",
+      "notes": "To the first target hit by a critical melee attack, applies a specific Electrocution effect for 3s; can be refreshed during active duration. Staggers all enemies except Mutants, Poxburster, monstrosities and Captains/Twins; ignores Bulwark/Vanguards shields.\n\nFor details on Electrocution, see 'Damage over Time Effects' section."
+    },
+    {
+      "id": "cryptic_ally_coherency_defenses",
+      "name": "Data Sensor Protocol",
+      "type": "talent",
+      "x": 2.49,
+      "y": 5.35,
+      "img": "icons/cryptic/cryptic_ally_coherency_defenses.png",
+      "description": "When you or an Ally in Coherency take toughness damage, they restore 25% Stamina. 15s Cooldown.\n\nWhen you or an Ally in Coherency take health damage, they restore 25% Toughness. 15s Cooldown.",
+      "notes": "functions: \nadd_stamina_percent\nrecover_percentage_toughness\n\nThis talent does two things for Skitarius and allies who are in coherency with Skitarius:\n\n(1) If not on cooldown, replenishes 25% of maximum stamina when Skitarius or an ally who is in coherency with Skitarius takes damage to toughness.\n\n(2) If not on cooldown, replenishes 25% of maximum toughness when Skitarius or an ally who is in coherency with Skitarius takes damage to health. The effectiveness of this toughness replenishment is affected by certain player debuffs like toxic gas.\n\nNote that the cooldowns of each effect are tracked separately and are shared between all players."
+    },
+    {
+      "id": "cryptic_revive_speed_and_dr",
+      "name": "Salvation Doctrine",
+      "type": "talent",
+      "x": 3.59,
+      "y": 5.35,
+      "img": "icons/cryptic/cryptic_revive_speed_and_dr.png",
+      "description": "Gain +25% Damage Resistance while Reviving an Ally. Gain +25% Revive Speed.",
+      "stats": {
+        "Revive Speed %": 25
+      },
+      "notes": "stat buffs: \ndamage_taken_multiplier\nrevive_speed_modifier\n\nThis talent does two things:\n\n(1) Only while reviving knocked down allies, rescuing respawned allies, pulling allies up from ledges, or freeing allies from nets, reduces both toughness and health damage taken by 25%; stacks multiplicatively with other damage reduction buffs.\n\n(2) Increases Skitarius' interaction speed by 25% when reviving knocked down allies, rescuing respawned allies, pulling allies up from ledges, or freeing allies from nets; stacks additively with Revive Speed (Ally) from curios."
+    },
+    {
+      "id": "cryptic_next_hit_all_damage_on_dodge",
+      "name": "Precision Combat Augurs",
+      "type": "talent",
+      "x": 10.22,
+      "y": 5.35,
+      "img": "icons/cryptic/cryptic_next_hit_all_damage_on_dodge.png",
+      "description": "+15% Damage for your Next Attack on Successful Dodge.",
+      "notes": "stat buffs: \nmelee_damage\nranged_damage\n\nIncreases the damage of melee and ranged attacks by 15%; stacks additively with other damage buffs, and multiplicatively with power level buffs. This buff effect has no duration and is consumed upon executing a melee or ranged attack. Note that, for melee attacks, the respective damage buff can increase damage against multiple targets only if successive hits during one swing occur fast enough after the first.\n\nProcs on successfully dodging enemy melee or ranged attacks (except Gunners, Reaper, Sniper), and disabler attacks (Pox Hound jump, Trapper net, Mutant grab). 'Successful dodge' means dodging an enemy attack that is locked on the player with an appropriately timed dodge or sliding action. \n\nThe dodge effects from Integrated Refraction Emitter as well as from weapon blessings Ghost, Hit & Run, and Stripped Down can also proc this talent."
+    },
+    {
+      "id": "cryptic_hybrid_damage",
+      "name": "Hybrid Combat Covenant",
+      "type": "talent",
+      "x": 11.33,
+      "y": 5.35,
+      "img": "icons/cryptic/cryptic_hybrid_damage.png",
+      "description": "Melee Kills increase Ranged Damage by +3% for 8s. Stacks 5 times. Ranged Kills increase Melee Damage by +3% for 8s. Stacks 5 times.\n\nStacks decay one at a time.",
+      "notes": "stat buffs: \nranged_damage\nmelee_damage\n\nThis talent does two things:\n\n(1) Killing enemies with melee attacks grants stacks (up to 5). Per stack, increases the damage of ranged attacks by 3% (up to +15%); stacks additively with other related damage buffs, and multiplicatively with power level buffs.\n\n(2) Killing enemies with ranged attacks grants stacks (up to 5). Per stack, increases the damage of melee attacks by 3% (up to +15%); stacks additively with other related damage buffs, and multiplicatively with power level buffs.\n\nEither buff effect can proc multiple times per attack when cleaving. Stacks last for 8s, are dropped ony by one, and can be refreshed during active duration."
+    },
+    {
+      "id": "cryptic_toughness_per_charge",
+      "name": "Auto-Repair Doctrines",
+      "type": "talent",
+      "x": 6.91,
+      "y": 5.94,
+      "img": "icons/cryptic/cryptic_toughness_per_charge.png",
+      "description": "Replenish +3% Toughness per second. Increased by +0.5% per Current Charge.",
+      "notes": "function: recover_percentage_toughness\n\nAlways replenishes 3% of maximum toughness per second. Replenishes an additional 0.5% of maximum toughness per second for each currently held combat ability charge. The effectiveness of this toughness replenishment is affected by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "cryptic_shared_toughness",
+      "name": "Power Overflow",
+      "type": "talent",
+      "x": 1.93,
+      "y": 6.54,
+      "img": "icons/cryptic/cryptic_shared_toughness.png",
+      "description": "When at full Toughness, 25% of excess Toughness Replenished is distributed to each Ally in Coherency.",
+      "notes": "function: recover_flat_toughness\n\nSpreads 25% of the amount of toughness actively generated by Skitarius to allies who are in coherency with Skitarius. This effect is only active while Skitarius is at 100% of maximum toughness and considers all toughness replenished by melee kills, talents, and weapon blessings. Toughness replenished by coherency regeneration cannot be spread because coherency regeneration is disabled while at 100% toughness. Does not stack with the same talent from another Skitarius, each Skitarius spreads their amounts separately.\n\nNote that if Skitarius has bonus toughness (yellow) from Veteran's Duty and Honour or Zealot's Chorus of Spiritual Fortitude, the talent considers the temporary new maximum for its 100% activation threshold.\n\nThe effectiveness of this talent's toughness replenishment is affected by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "cryptic_strength_on_charge_gain",
+      "name": "Sequenced Charge",
+      "type": "talent",
+      "x": 3.04,
+      "y": 6.54,
+      "img": "icons/cryptic/cryptic_strength_on_charge_gain.png",
+      "description": "Gain +12.5% Strength on gaining a charge. Lasts 10s.",
+      "notes": "stat buff: power_level_modifier\n\nWhenever Skitarius' combat ability charge count increases by 1, increases the power level of melee and ranged attacks, arc lightning, explosions, and DoTs by 12.5%; stacks additively with other power level buffs, and multiplicatively with damage buffs.\n\n'Power level buffs' increase the base power of attacks which benefits damage, stagger, and cleave (where applicable)."
+    },
+    {
+      "id": "cryptic_specials_marking",
+      "name": "Target Prioritization Psalms",
+      "type": "talent",
+      "x": 4.14,
+      "y": 6.54,
+      "img": "icons/cryptic/cryptic_specials_marking.png",
+      "description": "Specialists that get within 12.5m of you are Marked.",
+      "notes": "Adds light blue outlines to all enemies who are within 12.5m to Skitarius and who have the special tag. Scans for valid enemies to mark every 0.25s and marks them regardless of map geometry."
+    },
+    {
+      "id": "cryptic_damage_on_ability",
+      "name": "Moebian Conductor",
+      "type": "talent",
+      "x": 9.67,
+      "y": 6.54,
+      "img": "icons/cryptic/cryptic_damage_on_ability.png",
+      "description": "Gain +15% Damage for 10s on Ability Use.",
+      "notes": "stat buff: damage\n\nUpon combat ability use (regardless of how many combat ability charges were spent), increases any damage by 15% for 10s; stacks additively with other damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "cryptic_ranged_stacking_toughness",
+      "name": "Superior Defence Engrams",
+      "type": "talent",
+      "x": 10.78,
+      "y": 6.54,
+      "img": "icons/cryptic/cryptic_ranged_stacking_toughness.png",
+      "description": "Ranged kills grant stacks. Each stack replenishes +1% Toughness per second. Max 5 stacks. Lasts 8s.",
+      "notes": "function: recover_percentage_toughness\n\nKilling enemies with ranged attacks grant stacks (up to 5); can proc multiple times per shot when cleaving. Stacks last for 8s and can be refreshed during active duration. Per stack, replenishes 1% of maximum toughness per second (up to +5% of maximum toughness per second). The effectiveness of this toughness replenishment is affected by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "cryptic_no_braced_movement_penalty",
+      "name": "Superior Tracking Litanies",
+      "type": "talent",
+      "x": 11.88,
+      "y": 6.54,
+      "img": "icons/cryptic/cryptic_no_braced_movement_penalty.png",
+      "description": "-50% movement speed penalty while bracing or aiming down sights. Additionally, you gain -45% Spread.",
+      "notes": "stat buffs: \nalternate_fire_movement_speed_reduction_modifier\nspread_modifier\n\nThis talent does two things:\n\n(1) Reduces applicable movement speed penalties from ranged weapons by 50% while in alt fire mode; stacks multiplicatively with related buff from Roaring Advance weapon blessing; stacks multiplicatively with movement speed buffs.\n\n(2) Reduces the spread of ranged weapons by 45%; stacks additively with other spread reduction buffs."
+    },
+    {
+      "id": "cryptic_multi_hits_restore_toughness",
+      "name": "Omnissian Recharge Litany",
+      "type": "talent",
+      "x": 3.04,
+      "y": 7.73,
+      "img": "icons/cryptic/cryptic_multi_hits_restore_toughness.png",
+      "description": "Hitting 3 or more enemies with an Attack restores 10% Toughness over 3s.",
+      "notes": "function: recover_percentage_toughness\n\nHitting at least 3 enemies with melee and ranged attacks, pushes, arc lightning (Arc Maul and Arc Rifle only), and explosions replenishes 3.33% of maximum toughness per second for 3s; has an internal cooldown of 0.25s. Can be refreshed during active duration. The effectiveness of this toughness replenishment is affected by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "cryptic_tdr_based_on_charge",
+      "name": "Residual Current Buffer",
+      "type": "talent",
+      "x": 4.14,
+      "y": 7.73,
+      "img": "icons/cryptic/cryptic_tdr_based_on_charge.png",
+      "description": "Gain +10% Toughness Damage Reduction, increased by +2.5% per Current Charge.",
+      "stats": {
+        "Toughness DR %": 10
+      },
+      "notes": "stat buff: toughness_damage_taken_multiplier\n\nAlways grants 10% toughness damage reduction. Grants an additional 2.5% toughness damage reduction for each currently held combat ability charge; stacks linearly with itself (i.e. 1 charge = 12.5%, 2 = 15% toughness damage reduction, etc), and multiplicatively with other damage reduction buffs."
+    },
+    {
+      "id": "cryptic_crits_grant_tdr",
+      "name": "Power Redistribution Uplink",
+      "type": "talent",
+      "x": 5.25,
+      "y": 7.73,
+      "img": "icons/cryptic/cryptic_crits_grant_tdr.png",
+      "description": "Critical hits restore 7.5% Toughness and grant +15% Toughness Damage Reduction over 3s.",
+      "notes": "function: recover_percentage_toughness\n\nstat buff: toughness_damage_taken_multiplier\n\nHitting an enemy with a critical attack does two things for 3s (can be refreshed during active duration):\n\n(1) Replenishes 2.5% of maximum toughness per second. The effectiveness of this toughness replenishment is affected by certain player debuffs like toxic gas.\n\n(2) Grants 15% toughness damage reduction; stacks multiplicatively with other damage reduction buffs."
+    },
+    {
+      "id": "cryptic_elite_kills_toughness",
+      "name": "Binary Ballistics Protocol",
+      "type": "talent",
+      "x": 8.57,
+      "y": 7.73,
+      "img": "icons/cryptic/cryptic_elite_kills_toughness.png",
+      "description": "Elite Kills restore 15% Toughness over 3s.",
+      "notes": "function: recover_percentage_toughness\n\nKilling an elite replenishes 5% of maximum toughness per second for 3 seconds; can be refreshed during active duration. The effectiveness of this toughness replenishment is affected by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "cryptic_ranged_kills_tdr",
+      "name": "Threat Detection Imperative",
+      "type": "talent",
+      "x": 9.67,
+      "y": 7.73,
+      "img": "icons/cryptic/cryptic_ranged_kills_tdr.png",
+      "description": "Ranged Kills reduce Toughness Damage Taken by +4% for 8s. Stacks 5 times. Stacks decay one at a time.",
+      "notes": "stat buff: toughness_damage_taken_multiplier\n\nKilling enemies with ranged attacks grants stacks (up to 5); stacks last for 8s, can be refreshed during active duration, and are dropped one by one. Per stack, grants 4% toughness damage reduction; stacks linearly with itself (i.e. 2 stacks = 8%, 3 = 12% toughness damage reduction, etc), and multiplicatively with other damage reduction buffs."
+    },
+    {
+      "id": "cryptic_ranged_vs_bfg",
+      "name": "Assassination Protocols",
+      "type": "talent",
+      "x": 10.78,
+      "y": 7.73,
+      "img": "icons/cryptic/cryptic_ranged_vs_bfg.png",
+      "description": "Increases Ranged Damage vs Ogryns, Monstrosities and Captains by +25%.",
+      "notes": "stat buffs: \nranged_damage_vs_captains\nranged_damage_vs_monsters\nranged_damage_vs_ogryn\n\nIncreases the damage of ranged attacks against enemies with the ogryn, monster, or captain / cultist_captain tag by 25%; stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\nBreeds with ogryn, monster, or captain / cultist_captain tag: Beast of Nurgle, Bulwark, Chaos Spawn, Crusher, Daemonhosts, Dreg Captain, Pack Master, Plague Ogryn, Prophet of Decay, Reaper, Scab Captain, Twins\n\nNote that since Pack Master has both the ogryn and the monster tag, two of this talent's three buffs apply to him, increasing ranged damage against him specifically by 50%."
+    },
+    {
+      "id": "cryptic_successful_dodge_stamina",
+      "name": "Evasive Servo Recovery",
+      "type": "talent",
+      "x": 1.93,
+      "y": 8.92,
+      "img": "icons/cryptic/cryptic_successful_dodge_stamina.png",
+      "description": "Successful dodges restore 10% Stamina.",
+      "notes": "function: add_stamina_percent\n\nReplenishes 10% of maximum stamina per successful dodge; has no internal cooldown. Procs on successfully dodging enemy melee or ranged attacks (except Gunners, Reaper, Sniper), and disabler attacks (Pox Hound jump, Trapper net, Mutant grab). 'Successful dodge' means dodging an enemy attack that is locked on the player with an appropriately timed dodge or sliding action.\n\nThe dodge effects from Integrated Refraction Emitter as well as from weapon blessings Ghost, Hit & Run, and Stripped Down can also proc this talent."
+    },
+    {
+      "id": "cryptic_stamina_increases_damage",
+      "name": "Channelled Motive Force",
+      "type": "talent",
+      "x": 3.04,
+      "y": 8.92,
+      "img": "icons/cryptic/cryptic_stamina_increases_damage.png",
+      "description": "Spending 1 Stamina grants +15% Damage for 4s.",
+      "notes": "stat buff: damage\n\nAfter spending at least 1 stamina by sprinting, pushing, blocking, jumping while sprinting, or dodge-canceling revved up attacks (1 spent stamina is equal to one fully depleted segment of the stamina bar, only if the 'Show Stamina with 25% dividers' setting is set to off in the game's 'Interface' options), increases any damage by 15% for 4s; can be refreshed during active duration. Stacks additively with other damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "cryptic_crit_chance_based_on_charge",
+      "name": "Last Stand Relay",
+      "type": "talent",
+      "x": 4.14,
+      "y": 8.92,
+      "img": "icons/cryptic/cryptic_crit_chance_based_on_charge.png",
+      "description": "Gain +6% Crit Chance, increased to +10% when at 0 charges.",
+      "notes": "stat buff: critical_strike_chance\n\nAlways grants 6% additional crit chance to all attacks that can crit. Only when Skitarius has 0 combat ability charges remaining, grants another 4% additional crit chance. Stacks additively with other sources of crit chance."
+    },
+    {
+      "id": "cryptic_ammo_reserve",
+      "name": "Ammo-Cell Augury",
+      "type": "talent",
+      "x": 9.67,
+      "y": 8.92,
+      "img": "icons/cryptic/cryptic_ammo_reserve.png",
+      "description": "+25% Ammo Reserve.",
+      "stats": {
+        "Ammo Reserve %": 25
+      },
+      "notes": "stat buff: ammo_reserve_capacity\n\nIncreases Skitarius' maximum ammo in reserve by 25%, rounds down. Stacks additively with aura Ammunition Deposit."
+    },
+    {
+      "id": "cryptic_elite_kills_damage",
+      "name": "Galvanic Marking Array",
+      "type": "talent",
+      "x": 10.78,
+      "y": 8.92,
+      "img": "icons/cryptic/cryptic_elite_kills_damage.png",
+      "description": "Ranged Elite Kills increase Damage by +5% for 15s. Stacks 4 times. Stacks decay one at a time.",
+      "notes": "stat buff: damage\n\nKilling an elite with a ranged attack grants stacks (up to 4); can proc multiple times per shot when cleaving. Stacks last for 15s, can be refreshed during active duration, and are dropped one by one. Per stack, increases any damage by 5% (up to +20%); stacks additively with other damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "cryptic_stacking_ranged_damage",
+      "name": "Rad-Sink",
+      "type": "talent",
+      "x": 11.88,
+      "y": 8.92,
+      "img": "icons/cryptic/cryptic_stacking_ranged_damage.png",
+      "description": "After not Shooting for 1s, each subsequent second spent not Shooting increases Ranged Damage by +10% on your next Shot. Stacks 2 times.",
+      "notes": "stat buff: ranged_damage\n\nStarting 1s after having executed a shooting action, grants stacks every second (up to 2); stacks last until consumed upon shooting. Per stack, increases the damage of ranged attacks by 10% (up to +20%); stacks additively with other damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "cryptic_weakspot_kills_restore_toughness",
+      "name": "Servo-Core Recharge Engine",
+      "type": "talent",
+      "x": 6.91,
+      "y": 9.51,
+      "img": "icons/cryptic/cryptic_weakspot_kills_restore_toughness.png",
+      "description": "Weakspot Kills restore 5% Toughness.",
+      "notes": "function: recover_percentage_toughness\n\nKilling an enemy with a melee or ranged weakspot hit replenishes 5% of maximum toughness. If it is a melee kill, this talent procs in addition to Skitarius' base 5% of maximum toughness gained on melee kill. The effectiveness of this toughness replenishment is affected by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "cryptic_coherency_toughness_on_ability",
+      "name": "Voltaic Restoration",
+      "type": "talent",
+      "x": 2.49,
+      "y": 10.1,
+      "img": "icons/cryptic/cryptic_coherency_toughness_on_ability.png",
+      "description": "Restore 20% Toughness to you and Allies in Coherency on Ability Use.",
+      "notes": "function: recover_percentage_toughness\n\nUpon combat ability use (regardless of how many combat ability charges were spent), replenishes 20% of maximum toughness to Skitarius and allies who are in coherency with Skitarius. The effectiveness of this toughness replenishment is affected by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "cryptic_disabled_allies_defense",
+      "name": "Protectorate Protocol",
+      "type": "talent",
+      "x": 3.59,
+      "y": 10.1,
+      "img": "icons/cryptic/cryptic_disabled_allies_defense.png",
+      "description": "When an Ally in Coherency is Incapacitated, they have +25% Damage Resistance until freed. If you free them, they gain Stun Immunity and +25% Damage Resistance for 6s.",
+      "notes": "stat buff: damage_taken_multiplier\n\nbuff keyword: stun_immune\n\nWhile being knocked down or incapacitated, reduces both toughness and health damage taken by 25% for Skitarius and allies who are in coherency with Skitarius; stacks multiplicatively with other damage reduction buffs. Note that this effect always applies to Skitarius themselves and that it can stack with the same talent of another Skitarius (up to 4 times).\n\n'Incapacitated', in this talent's case, includes: netted (by Trapper), pounced (by Pox Hounds), grabbed (by Chaos Spawn, Daemonhost, Mutants), consumed (by Beast of Nurgle), and hanging from ledge.\n\nAdditionally, does two things for 6s for allies who have been assisted by Skitarius (does not apply when assisted by Medicae Servo-Skull); assisting includes reviving knocked down allies, rescuing respawned allies, pulling allies up from ledges, or freeing allies from nets:\n\n("
+    },
+    {
+      "id": "cryptic_auto_reload",
+      "name": "Gunsmith",
+      "type": "talent",
+      "x": 10.22,
+      "y": 10.1,
+      "img": "icons/cryptic/cryptic_auto_reload.png",
+      "description": "Gain 15% Reload Speed. Additionally, after not shooting for 5s, each second spent not shooting reloads 7.5% of your Clip from your Ammo Reserve.",
+      "stats": {
+        "Reload Speed %": 15
+      },
+      "notes": "stat buff: reload_speed\n\nfunction: Ammo.transfer_from_reserve_to_clip\n\nThis talent does two things:\n\n(1) Increases reload animation speed by 15%; stacks additively with other reload speed buffs.\n\n(2) Starting 5s after having executed a shooting action, transfers 7.5% of a weapon's max ammo in clip from the current ammo in reserve to the clip; rounds up. This ammo transfer occurs every second and cannot happen if the current ammo in reserve is 0.\n\nFor example, Skitarius with a weapon that has a max clip size of 16 bullets will transfer 16×0.075=1.2 bullets which is rounded up to 2."
+    },
+    {
+      "id": "cryptic_passive_ammo_replenishment",
+      "name": "Ammunition-Restoration Pod",
+      "type": "talent",
+      "x": 11.33,
+      "y": 10.1,
+      "img": "icons/cryptic/cryptic_passive_ammo_replenishment.png",
+      "description": "Every 15s, replenish 1% of your Max Ammo Reserve.",
+      "notes": "Every 15s, replenishes 1% of max ammo in reserve; rounds down. Note that the 15s check interval starts when the talent is equipped and not when a change is made to the weapon loadout (e.g. in the Psykhanium).\n\nFor example, with a weapon that has 72 bullets max ammo in reserve: On the first check, Skitarius regains 72×0.01=0.72 bullets which is rounded down to 0; the leftover amount of 0.72-0=0.72 is carried over to the next check. On the second check, Skitarius regains 72×0.01+0.72=1.44 bullets which is rounded down to 1; the leftover amount of 1.44-1=0.44 is once again carried over to the next check, and so on. This means, in this case, Skitarius would get 0 bullets on the first check, 1 bullet on the next two checks, 0 bullets on the fourth check, 1 bullet again on the next three checks, 0 bullets on the eighth check, and so on."
+    },
+    {
+      "id": "cryptic_cleave_and_impact",
+      "name": "Adaptive Combat Calibration",
+      "type": "talent",
+      "x": 5.8,
+      "y": 10.7,
+      "img": "icons/cryptic/cryptic_cleave_and_impact.png",
+      "description": "Gain +30% Melee Cleave while above 50% Toughness and +30% Melee Impact while below.",
+      "notes": "stat buffs: \nmax_melee_hit_mass_attack_modifier\nmelee_impact_modifier\n\nThis talent does two things:\n\n(1) While above 50% of maximum toughness, increases the maximum hit mass limit of melee attacks by 30%, thereby allowing attacks to cleave more enemies. Stacks additively with related buff from Shockline Breach Protocol, Foe-Render Creed, weapon blessings Devastating Strike, Savage Sweep, and Wrath, and multiplicatively with power level buffs.\n\n(2) While at or below 50% of maximum toughness, increases the stagger strength of melee attacks by 30%; stacks additively with other stagger buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "cryptic_stacking_tdr",
+      "name": "Progressive Plating Matrix",
+      "type": "talent",
+      "x": 6.91,
+      "y": 10.7,
+      "img": "icons/cryptic/cryptic_stacking_tdr.png",
+      "description": "Hits grant +2.5% Toughness Damage Reduction for 5s. Stacks 6 times. Max one per attack.",
+      "notes": "stat buff: toughness_damage_taken_multiplier\n\nHitting enemies with melee and ranged attacks, arc lightning (Arc Maul and Arc Rifle only), and explosions grants stacks (up to 6); generates one stack per attack regardless of how many enemies have been hit. Stacks last for 5s and can be refreshed during active duration. Per stack, grants 2.5% toughness damage reduction; stacks linearly with itself (i.e. 2 stacks = 5%, 3 = 7.5% toughness damage reduction, etc), and multiplicatively with other damage reduction buffs."
+    },
+    {
+      "id": "cryptic_weakspot_damage",
+      "name": "Sureshot Cogitator Sync",
+      "type": "talent",
+      "x": 8.01,
+      "y": 10.7,
+      "img": "icons/cryptic/cryptic_weakspot_damage.png",
+      "description": "+25% Weakspot Damage.",
+      "stats": {
+        "Weakspot Damage %": 25
+      },
+      "notes": "stat buff: weakspot_damage\n\nIncreases the weakspot damage of melee and ranged attacks by 25%; stacks additively with other finesse damage buffs, and multiplicatively with non-finesse damage buffs and power level buffs."
+    },
+    {
+      "id": "cryptic_mobile_defense",
+      "name": "Ablative Motion Routines",
+      "type": "talent",
+      "x": 4.7,
+      "y": 11.29,
+      "img": "icons/cryptic/cryptic_mobile_defense.png",
+      "description": "25% Damage Resistance while Sprinting or Sliding.",
+      "notes": "stat buff: damage_taken_multiplier\n\nWhile sliding and while sprinting with stamina, reduces both toughness and health damage taken by 25%; stacks multiplicatively with other damage reduction buffs. When stamina reaches 0 while sprinting, the damage reduction does not apply."
+    },
+    {
+      "id": "cryptic_stun_suppression_immune",
+      "name": "Target-Neutralization Feedback",
+      "type": "talent",
+      "x": 9.12,
+      "y": 11.29,
+      "img": "icons/cryptic/cryptic_stun_suppression_immune.png",
+      "description": "Weakspot kills grant Stun and Suppression Immunity for 5s.",
+      "notes": "buff keywords: \nstun_immune\nsuppression_immune\n\nKilling an enemy with a melee or ranged weakspot hit grants immunity to stuns from both melee and ranged attacks as well as immunity to suppression for 5s."
+    },
+    {
+      "id": "cryptic_melee_attacks_give_melee_attack_speed",
+      "name": "Uncapped Arrestor",
+      "type": "talent",
+      "x": 5.8,
+      "y": 11.89,
+      "img": "icons/cryptic/cryptic_melee_attacks_give_melee_attack_speed.png",
+      "description": "Successful Melee Attacks grants +2.5% Melee Attack Speed for 3s. Stacking 5 times.",
+      "notes": "stat buff: melee_attack_speed\n\nHitting enemies with melee attacks grants stacks (up to 5); stacks last for 3s and can be refreshed during active duration. Per stack, increases melee weapon attack animation speed by 2.5% (up to +12.5%); stacks additively with other related attack speed buffs."
+    },
+    {
+      "id": "cryptic_push_stagger_stamina",
+      "name": "Force Distribution Actuators",
+      "type": "talent",
+      "x": 6.91,
+      "y": 11.89,
+      "img": "icons/cryptic/cryptic_push_stagger_stamina.png",
+      "description": "Your Pushes have +75% Impact when at or above 50% Stamina.",
+      "notes": "stat buff: push_impact_modifier\n\nWhile at or above 50% of max stamina, increases the stagger strength of pushes by 75%; stacks additively with the stagger debuff from Thunderstrike weapon blessing, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "cryptic_stacking_melee_damage",
+      "name": "Sustained Assault Doctrine",
+      "type": "talent",
+      "x": 8.01,
+      "y": 11.89,
+      "img": "icons/cryptic/cryptic_stacking_melee_damage.png",
+      "description": "+3% Damage on successful Melee Attack for 8s. Stacks 5 times.",
+      "notes": "stat buff: damage\n\nHitting enemies with melee attacks grants stacks (up to 5); stacks last for 8s and can be refreshed during active duration. Per stack, increases any damage by 3% (up to +15%); stacks additively with other damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "cryptic_toughness_replenishment_on_kill_bonus",
+      "name": "Slaughter Protocol",
+      "type": "talent",
+      "x": 5.8,
+      "y": 13.08,
+      "img": "icons/cryptic/cryptic_toughness_replenishment_on_kill_bonus.png",
+      "description": "+25% Toughness Replenishment on Melee Kill. Increased to +50% when at 0 Charges.",
+      "notes": "stat buff: toughness_melee_replenish\n\nAlways increases Skitarius' base 5% of maximum toughness gained on melee kill by 25% (i.e. to 6.25%). Only when Skitarius has 0 combat ability charges remaining, increases Skitarius' base 5% of maximum toughness gained on melee kill by 50% (i.e. to 7.5%). The effectiveness of this toughness replenishment is affected by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "cryptic_dr_on_toughness_break",
+      "name": "Adaptive Combat Engram",
+      "type": "talent",
+      "x": 6.91,
+      "y": 13.08,
+      "img": "icons/cryptic/cryptic_dr_on_toughness_break.png",
+      "description": "On Toughness break gain +30% Damage Resistance for 5s. Can only occur once every 15s.",
+      "notes": "stat buff: damage_taken_multiplier\n\nIf not on cooldown, reduces both toughness and health damage taken by 30% for 5s when toughness reaches 0; stacks multiplicatively with other damage reduction buffs. Does not apply to the attack that breaks toughness."
+    },
+    {
+      "id": "cryptic_better_heavies",
+      "name": "Hydraulic Impact",
+      "type": "talent",
+      "x": 8.01,
+      "y": 13.08,
+      "description": "Uninterruptible while charging melee attacks. Gain +15% Heavy Melee Damage.",
+      "img": "icons/cryptic/cryptic_better_heavies.png",
+      "notes": "buff keywords: \nuninterruptible\nstun_immune\n\nstat buff: melee_heavy_damage\n\nThis talent does three things:\n\n(1) During the windup phases of light and heavy melee attacks, makes any of Skitarius' melee attack actions uninterruptible so that they cannot be canceled as a result of hit reactions.\n\n(2) During the windup phases of light and heavy melee attacks, grants immunity to stuns and slowdowns from both melee and ranged attacks.\n\n'Windup' refers to a specific action kind in weapon profiles, it is the 'ready up movement' animation before an actual swing is executed.\n\n(3) Always increases the damage of heavy melee attacks by 15%; stacks additively with other related damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "cryptic_redline",
+      "name": "Redline Capacitors",
+      "type": "keystone",
+      "x": 1.38,
+      "y": 4.75,
+      "img": "icons/cryptic/cryptic_redline.png",
+      "exclusiveGroup": "keystone",
+      "description": "Spending or gaining a Charge grants +5% Toughness Damage Reduction and +5% Capacitance generation for 12s. Stacking 4 times. Stacks decay one at a time.\n\nAdditionally, you have +1 Max Ability Charges.",
+      "notes": "stat buffs: \ntoughness_damage_taken_multiplier\ncombat_ability_resource_regen_modifier\ncombat_ability_resource_restored_modifier\nability_extra_charges\n\nIncreases Skitarius' base amount of combat ability charges from 3 to 4. Additionally, whenever Skitarius' combat ability charge count increases or decreases by 1, grants stacks of Redline Capacitors (up to 4). Stacks last for 12s, can be refreshed during active duration, and are dropped one by one. \n\nPer stack, does three things:\n\n(1) Grants 5% toughness damage reduction; stacks linearly with itself (i.e. 2 stacks = 10%, 3 = 15% toughness damage reduction, etc), and multiplicatively with other damage reduction buffs.\n\n(2) Increases Skitarius' base combat ability charge cooldown regen rate of 1s per second to 1.05s per second (up to 1.25s per second at 5 stacks); 50×(0.02+0.02×0.05)=1.05. Stacks additively with the related cooldown regen ef"
+    },
+    {
+      "id": "cryptic_overload_keystone",
+      "name": "Power Overload",
+      "type": "keystone",
+      "x": 12.43,
+      "y": 4.75,
+      "img": "icons/cryptic/cryptic_overload_keystone.png",
+      "exclusiveGroup": "keystone",
+      "description": "Kills by you and allies in coherency grant 1 stacks of Power Overload. Elite and Specialist enemy kills grant 2 stacks. Max 30 stacks. Reaching max stacks causes an overload and reset to 0 stacks.\n\nThe overload grants you and allies in Coherency +15% Damage and +15% Toughness Damage Reduction, for 8s.",
+      "notes": "stat buffs: \ndamage\ntoughness_damage_taken_multiplier\n\nWhenever an enemy is killed by Skitarius or by an ally who is in coherency with Skitarius, grants stacks of Power Overload (up to 30); elite or special kills grant 2 stacks, other kills grant 1 stack. Stacks have no duration and once 30 stacks have been reached, the stack count is reset.\n\nUpon reaching 30 stacks, triggers some electro FX (has no actual gameplay effect) and does two things for Skitarius and allies who are in coherency with Skitarius for 8s (can be refreshed during active duration):\n\n(1) Increases any damage by 15%; stacks additively with other damage buffs, and multiplicatively with power level buffs. Does not stack with the same buff from another Skitarius.\n\n(2) Grants 15% toughness damage reduction; stacks multiplicatively with other damage reduction buffs. Does not stack with the same buff from another Skitarius."
+    },
+    {
+      "id": "cryptic_dissector",
+      "name": "Flensing Protocols",
+      "type": "keystone",
+      "x": 6.91,
+      "y": 14.26,
+      "img": "icons/cryptic/cryptic_dissector.png",
+      "exclusiveGroup": "keystone",
+      "description": "You have up to 6 stacks of Flensing Protocols. Each stack grants +2.5% Damage and +2.5% Toughness Damage Reduction.\n\nTaking damage removes 1 stack(s). Can only occur once every 1s. Elite and Specialist kills restore 2 stack(s), and restore 15% Toughness.",
+      "notes": "stat buffs: \ndamage\ntoughness_damage_taken_multiplier\n\nfunction: recover_percentage_toughness\n\nGrants 6 stacks of Flensing Protocols. Every instance of damage taken removes one stack of Flensing Protocols (1s internal cooldown). Killing an elite or special generates 2 stacks of Flensing Protocols and replenishes 15% of maximum toughness. The effectiveness of this toughness replenishment is affected by certain player debuffs like toxic gas.\n\nPer stack of Flensing Protocols, does two things:\n\n(1) Increases any damage by 2.5% (up to +15%); stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\n(2) Grants 2.5% toughness damage reduction; stacks linearly with itself (i.e. 6 stacks = 15%, 5 = 12.5% toughness damage reduction, etc), and multiplicatively with other damage reduction buffs."
+    },
+    {
+      "id": "cryptic_redline_strength",
+      "name": "Advanced Power Management",
+      "type": "keystone_mod",
+      "x": 1.38,
+      "y": 3.57,
+      "img": "icons/cryptic/cryptic_redline_strength.png",
+      "requiresAll": [
+        "cryptic_redline"
+      ],
+      "description": "On Ability use, gain +5% Strength for each Charge you had on use, for 10s.",
+      "notes": "stat buff: power_level_modifier\n\nUpon combat ability use, grants stacks (up to 5), based on the amount of combat ability charges available before use. Stacks last for 10s and can be refreshed during active duration. Per stack, increases the power level of melee and ranged attacks, arc lightning, explosions, and DoTs by 5% (up to +25%); stacks additively with other power level buffs, and multiplicatively with damage buffs.\n\n'Power level buffs' increase the base power of attacks which benefits damage, stagger, and cleave (where applicable)."
+    },
+    {
+      "id": "cryptic_overload_keystone_bigger_explosion",
+      "name": "Critical Power Overload",
+      "type": "keystone_mod",
+      "x": 12.43,
+      "y": 3.57,
+      "img": "icons/cryptic/cryptic_overload_keystone_bigger_explosion.png",
+      "requiresAll": [
+        "cryptic_overload_keystone"
+      ],
+      "description": "The Overload now also applies an Electrocution effect to enemies in melee range, causing enemies hit to also take 15% more damage for 8s.",
+      "notes": "stat buff: damage_taken_multiplier\n\nUpon reaching 30 stacks, now creates an explosion at Skitarius' location that deals neither damage nor stagger. The explosion has an 8m radius and does two things: \n\n(1) Applies the electrocuted buff keyword to enemies for 8s. \n\n(2) Applies a debuff to enemies that increases all their damage taken by 15% for 8s; can be refreshed during active duration. Does not stack with the same debuff from another Skitarius. Stacks multiplicatively with other damage taken debuffs, with damage buffs, and with power level buffs."
+    },
+    {
+      "id": "cryptic_redline_extra_max_stacks",
+      "name": "Resource Optimisation Canticles",
+      "type": "keystone_mod",
+      "x": 0.55,
+      "y": 3.86,
+      "img": "icons/cryptic/cryptic_redline_extra_max_stacks.png",
+      "requiresAll": [
+        "cryptic_redline"
+      ],
+      "description": "+1 Max Ability Charges and +1 Redline Capacitors Max Stacks.",
+      "notes": "stat buff: ability_extra_charges\n\nThis talent does two things:\n\n(1) In addition to the base effect of Redline Capacitors, increases Skitarius' amount of combat ability charges from 4 to 5.\n\n(2) Lets Skitarius generate up to 5 stacks of Redline Capacitors instead of 4."
+    },
+    {
+      "id": "cryptic_overload_keystone_toughness_stamina",
+      "name": "Invigorating Overload",
+      "type": "keystone_mod",
+      "x": 13.26,
+      "y": 3.86,
+      "img": "icons/cryptic/cryptic_overload_keystone_toughness_stamina.png",
+      "requiresAll": [
+        "cryptic_overload_keystone"
+      ],
+      "description": "You and allies in coherency restore 20% Toughness and 20% Stamina when the overload occurrs.",
+      "notes": "functions: \nrecover_percentage_toughness\nadd_stamina_percent\n\nUpon reaching 30 stacks, does two things for Skitarius and allies who are in coherency with Skitarius:\n\n(1) Replenishes 20% of maximum stamina.\n\n(2) Replenishes 20% of maximum toughness. The effectiveness of this toughness replenishment is affected by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "cryptic_redline_rending",
+      "name": "Capacitory Limit Override",
+      "type": "keystone_mod",
+      "x": 0.28,
+      "y": 4.75,
+      "img": "icons/cryptic/cryptic_redline_rending.png",
+      "requiresAll": [
+        "cryptic_redline"
+      ],
+      "description": "+15% Rending while at 3 Redline Capacitors stacks or above.",
+      "notes": "stat buff: rending_multiplier\n\nWhile at or above 3 stacks of Redline Capacitors, grants 15% rending to all attacks boosting damage against armor types Carapace, Flak, Maniac, Unyielding (including damage of arc lightning, explosions and DoTs). Only affects Skitarius' own damage. Stacks additively with other rending buffs ('rending') and with rending debuffs that are applied to enemies ('brittleness')."
+    },
+    {
+      "id": "cryptic_overload_keystone_permastack",
+      "name": "Static Capacitor Drain",
+      "type": "keystone_mod",
+      "x": 13.54,
+      "y": 4.75,
+      "img": "icons/cryptic/cryptic_overload_keystone_permastack.png",
+      "requiresAll": [
+        "cryptic_overload_keystone"
+      ],
+      "description": "Overloading 8 Times grants you +15% Damage.\n\nOverloading 16 Times grants +20% Toughness Damage Reduction.\n\nOverloading 24 Times increases Capacitance generation by +25%.\n\nBonuses last until death.",
+      "notes": "stat buffs: \ndamage\ntoughness_damage_taken_multiplier\ncombat_ability_resource_regen_modifier\ncombat_ability_resource_restored_modifier\n\nThis talent does four things for Skitarius personally:\n\n(1) Once 30 stacks have been reached 8 times, increases any damage by 15%; stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\n(2) Once 30 stacks have been reached 16 times, grants 20% toughness damage reduction; stacks multiplicatively with other damage reduction buffs.\n\n(3) Once 30 stacks have been reached 24 times, increases Skitarius' base combat ability charge cooldown regen rate of 1s per second to 1.25s per second; 50×(0.02+0.02x0.25)=1.25. Stacks additively with the related cooldown regen effects from Augmented Power-Cycle, Flux Conduit Build-Up, and curio stat Combat Ability Regeneration. \n\n(4) Once 30 stacks have been reached 24 times, increases the amo"
+    },
+    {
+      "id": "cryptic_redline_toughness",
+      "name": "Surge-Extension",
+      "type": "keystone_mod",
+      "x": 0.55,
+      "y": 5.65,
+      "img": "icons/cryptic/cryptic_redline_toughness.png",
+      "requiresAll": [
+        "cryptic_redline"
+      ],
+      "description": "Gaining a Redline Capacitors stack replenishes 25% Toughness over 5s.",
+      "notes": "function: recover_percentage_toughness\n\nWhenever Skitarius' combat ability charge count increases or decreases by 1, replenishes 5% of maximum toughness per second for 5s; can be refreshed during active duration. The effectiveness of this toughness replenishment is affected by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "cryptic_overload_keystone_abilities",
+      "name": "Powerdrive",
+      "type": "keystone_mod",
+      "x": 13.26,
+      "y": 5.65,
+      "img": "icons/cryptic/cryptic_overload_keystone_abilities.png",
+      "requiresAll": [
+        "cryptic_overload_keystone"
+      ],
+      "description": "Gain 5 stacks for each Charge spent.",
+      "notes": "Upon combat ability use, grants 5 stacks of Power Overload for each combat ability charge spent on activation. Note that the amount of stacks granted by Advanced Combat Doctrines is calculated once the combat ability is deactivated."
+    },
+    {
+      "id": "cryptic_dissector_crit_attack_speed",
+      "name": "Servo-Sinew Surge",
+      "type": "keystone_mod",
+      "x": 5.8,
+      "y": 14.56,
+      "img": "icons/cryptic/cryptic_dissector_crit_attack_speed.png",
+      "requiresAll": [
+        "cryptic_dissector"
+      ],
+      "description": "Each stack also grants +1.5% Critical Hit Chance, and +1.5% Melee Attack Speed.",
+      "notes": "stat buffs: \ncritical_strike_chance\nmelee_attack_speed\n\nIn addition to the base effect, does two things per stack of Flensing Protocols:\n\n(1) Grants 1.5% additional crit chance to all attacks that can crit (up to +9%, or up to +12% if Honed Dissector); stacks additively with other sources of crit chance.\n\n(2) Increases melee weapon attack animation speed by 1.5% (up to +9%, or up to +12% if Honed Dissector); stacks additively with other related attack speed buffs."
+    },
+    {
+      "id": "cryptic_dissector_power",
+      "name": "Higher Purpose",
+      "type": "keystone_mod",
+      "x": 8.01,
+      "y": 14.56,
+      "img": "icons/cryptic/cryptic_dissector_power.png",
+      "requiresAll": [
+        "cryptic_dissector"
+      ],
+      "description": "Elite and Specialist kills restore an additional +2.5% Capacitance.",
+      "notes": "function: restore_ability_charge_percentage\n\nIn addition to Skitarius' base cooldown reduction effect on elite or special kill (4%), reduces the remaining cooldown of a combat ability charge by 2.5%. So proccing this talent results in a cooldown reduction of 50×(0.04+0.025)=3.25s by default; can proc multiple times per attack when cleaving. \n\nProcs in addition to the remaining cooldown reduction effects from Arc Grenades, Capacitor Reclamation Loop, Kinetic Repulsion, Reactor Coil Recharge, Satiated Steel, and Concentration Stimm. Procs separately in regard to the cooldown regen rate increases from Augmented Power-Cycle, Flux Conduit Build-Up, and curio stat Combat Ability Regeneration."
+    },
+    {
+      "id": "cryptic_dissector_ability_stacks",
+      "name": "Enhanced Capacitance Protocols",
+      "type": "keystone_mod",
+      "x": 6.36,
+      "y": 15.45,
+      "img": "icons/cryptic/cryptic_dissector_ability_stacks.png",
+      "requiresAll": [
+        "cryptic_dissector"
+      ],
+      "description": "Using an Ability replenishes all stacks.",
+      "notes": "Upon combat ability use, sets current stacks of Flensing Protocols to 6 (or to 8 if Honed Dissector)."
+    },
+    {
+      "id": "cryptic_dissector_max_stacks",
+      "name": "Honed Dissector",
+      "type": "keystone_mod",
+      "x": 7.46,
+      "y": 15.45,
+      "img": "icons/cryptic/cryptic_dissector_max_stacks.png",
+      "requiresAll": [
+        "cryptic_dissector"
+      ],
+      "description": "Increase Max Stacks to 8.",
+      "notes": "Increases the maximum amount of Flensing Protocols stacks Skitarius can gain from 6 to 8."
+    }
+  ],
+  "edges": [
+    [
+      "cryptic_afflicted_increased_damage",
+      "cryptic_damage_vs_electrocuted_scaling_on_charge"
+    ],
+    [
+      "cryptic_afflicted_increased_damage",
+      "cryptic_electrocution_toughness"
+    ],
+    [
+      "cryptic_afflicted_increased_damage",
+      "cryptic_grenade_ability_arc_grenade"
+    ],
+    [
+      "cryptic_afflicted_increased_damage",
+      "cryptic_melee_crits_electrocute_first"
+    ],
+    [
+      "cryptic_afflicted_increased_damage",
+      "cryptic_stun_dr_power"
+    ],
+    [
+      "cryptic_afflicted_increased_damage",
+      "cryptic_toughness_on_damage_taken"
+    ],
+    [
+      "cryptic_ally_coherency_defenses",
+      "cryptic_redline"
+    ],
+    [
+      "cryptic_ally_coherency_defenses",
+      "cryptic_revive_speed_and_dr"
+    ],
+    [
+      "cryptic_ally_coherency_defenses",
+      "cryptic_strength_on_charge_gain"
+    ],
+    [
+      "cryptic_ammo_aura",
+      "cryptic_elite_kills_damage"
+    ],
+    [
+      "cryptic_ammo_aura",
+      "cryptic_no_braced_movement_penalty"
+    ],
+    [
+      "cryptic_ammo_aura",
+      "cryptic_ranged_stacking_toughness"
+    ],
+    [
+      "cryptic_ammo_aura",
+      "cryptic_ranged_vs_bfg"
+    ],
+    [
+      "cryptic_ammo_aura",
+      "cryptic_stacking_ranged_damage"
+    ],
+    [
+      "cryptic_ammo_reserve",
+      "cryptic_auto_reload"
+    ],
+    [
+      "cryptic_ammo_reserve",
+      "cryptic_elite_kills_damage"
+    ],
+    [
+      "cryptic_ammo_reserve",
+      "cryptic_elite_kills_toughness"
+    ],
+    [
+      "cryptic_ammo_reserve",
+      "cryptic_ranged_kills_tdr"
+    ],
+    [
+      "cryptic_ammo_reserve",
+      "cryptic_weakspot_kills_grant_power"
+    ],
+    [
+      "cryptic_arc_grenades_brittleness",
+      "cryptic_grenade_ability_arc_grenade"
+    ],
+    [
+      "cryptic_arc_grenades_weapon_malfunction",
+      "cryptic_grenade_ability_arc_grenade"
+    ],
+    [
+      "cryptic_aura_weapon_improved",
+      "cryptic_melee_attacks_give_melee_attack_speed"
+    ],
+    [
+      "cryptic_aura_weapon_improved",
+      "cryptic_mobile_defense"
+    ],
+    [
+      "cryptic_auto_reload",
+      "cryptic_passive_ammo_replenishment"
+    ],
+    [
+      "cryptic_better_heavies",
+      "cryptic_dissector"
+    ],
+    [
+      "cryptic_better_heavies",
+      "cryptic_dr_on_toughness_break"
+    ],
+    [
+      "cryptic_better_heavies",
+      "cryptic_stacking_melee_damage"
+    ],
+    [
+      "cryptic_chordclaw",
+      "cryptic_chordclaw_capacitance_restoration"
+    ],
+    [
+      "cryptic_chordclaw",
+      "cryptic_chordclaw_consecutive_bonus"
+    ],
+    [
+      "cryptic_chordclaw",
+      "cryptic_chordclaw_horizontal_swipe"
+    ],
+    [
+      "cryptic_chordclaw",
+      "cryptic_chordclaw_quick_stab_combo"
+    ],
+    [
+      "cryptic_chordclaw",
+      "cryptic_coherency_toughness_on_ability"
+    ],
+    [
+      "cryptic_cleave_and_impact",
+      "cryptic_crits_grant_power"
+    ],
+    [
+      "cryptic_cleave_and_impact",
+      "cryptic_melee_attacks_give_melee_attack_speed"
+    ],
+    [
+      "cryptic_cleave_and_impact",
+      "cryptic_mobile_defense"
+    ],
+    [
+      "cryptic_cleave_and_impact",
+      "cryptic_stacking_tdr"
+    ],
+    [
+      "cryptic_cleave_and_impact",
+      "cryptic_weakspot_kills_restore_toughness"
+    ],
+    [
+      "cryptic_coherency_regen_aura_improved",
+      "cryptic_electrocution_applies_brittleness"
+    ],
+    [
+      "cryptic_coherency_regen_aura_improved",
+      "cryptic_electrocution_push"
+    ],
+    [
+      "cryptic_coherency_toughness_on_ability",
+      "cryptic_disabled_allies_defense"
+    ],
+    [
+      "cryptic_coherency_toughness_on_ability",
+      "cryptic_stamina_increases_damage"
+    ],
+    [
+      "cryptic_corruption_resistance_doom",
+      "cryptic_grenade_ability_arc_grenade"
+    ],
+    [
+      "cryptic_corruption_resistance_doom",
+      "cryptic_melee_crits_electrocute_first"
+    ],
+    [
+      "cryptic_crit_chance_based_on_charge",
+      "cryptic_crits_grant_power"
+    ],
+    [
+      "cryptic_crit_chance_based_on_charge",
+      "cryptic_crits_grant_tdr"
+    ],
+    [
+      "cryptic_crit_chance_based_on_charge",
+      "cryptic_disabled_allies_defense"
+    ],
+    [
+      "cryptic_crit_chance_based_on_charge",
+      "cryptic_stamina_increases_damage"
+    ],
+    [
+      "cryptic_crit_chance_based_on_charge",
+      "cryptic_tdr_based_on_charge"
+    ],
+    [
+      "cryptic_crits_grant_tdr",
+      "cryptic_specials_marking"
+    ],
+    [
+      "cryptic_crits_grant_tdr",
+      "cryptic_tdr_based_on_charge"
+    ],
+    [
+      "cryptic_crits_grant_tdr",
+      "start"
+    ],
+    [
+      "cryptic_damage_on_ability",
+      "cryptic_elite_kills_toughness"
+    ],
+    [
+      "cryptic_damage_on_ability",
+      "cryptic_increased_passive_cooldown_regen"
+    ],
+    [
+      "cryptic_damage_on_ability",
+      "cryptic_next_hit_all_damage_on_dodge"
+    ],
+    [
+      "cryptic_damage_on_ability",
+      "cryptic_ranged_kills_tdr"
+    ],
+    [
+      "cryptic_damage_on_ability",
+      "cryptic_ranged_stacking_toughness"
+    ],
+    [
+      "cryptic_damage_vs_electrocuted_scaling_on_charge",
+      "cryptic_discharge"
+    ],
+    [
+      "cryptic_damage_vs_electrocuted_scaling_on_charge",
+      "cryptic_electrocution_applies_brittleness"
+    ],
+    [
+      "cryptic_damage_vs_electrocuted_scaling_on_charge",
+      "cryptic_electrocution_defense"
+    ],
+    [
+      "cryptic_damage_vs_electrocuted_scaling_on_charge",
+      "cryptic_electrocution_toughness"
+    ],
+    [
+      "cryptic_damage_vs_electrocuted_scaling_on_charge",
+      "cryptic_toughness_on_damage_taken"
+    ],
+    [
+      "cryptic_discharge",
+      "cryptic_discharge_attack_speed_increase"
+    ],
+    [
+      "cryptic_discharge",
+      "cryptic_discharge_generates_arcs"
+    ],
+    [
+      "cryptic_discharge",
+      "cryptic_discharge_toughness"
+    ],
+    [
+      "cryptic_discharge",
+      "cryptic_electrocution_defense"
+    ],
+    [
+      "cryptic_discharge",
+      "cryptic_toughness_on_damage_taken"
+    ],
+    [
+      "cryptic_dissector",
+      "cryptic_dissector_ability_stacks"
+    ],
+    [
+      "cryptic_dissector",
+      "cryptic_dissector_crit_attack_speed"
+    ],
+    [
+      "cryptic_dissector",
+      "cryptic_dissector_max_stacks"
+    ],
+    [
+      "cryptic_dissector",
+      "cryptic_dissector_power"
+    ],
+    [
+      "cryptic_dissector",
+      "cryptic_dr_on_toughness_break"
+    ],
+    [
+      "cryptic_dissector",
+      "cryptic_toughness_replenishment_on_kill_bonus"
+    ],
+    [
+      "cryptic_dr_on_toughness_break",
+      "cryptic_melee_attacks_give_melee_attack_speed"
+    ],
+    [
+      "cryptic_dr_on_toughness_break",
+      "cryptic_push_stagger_stamina"
+    ],
+    [
+      "cryptic_dr_on_toughness_break",
+      "cryptic_stacking_melee_damage"
+    ],
+    [
+      "cryptic_dr_on_toughness_break",
+      "cryptic_toughness_replenishment_on_kill_bonus"
+    ],
+    [
+      "cryptic_electrocution_applies_brittleness",
+      "cryptic_electrocution_defense"
+    ],
+    [
+      "cryptic_electrocution_applies_brittleness",
+      "cryptic_electrocution_toughness"
+    ],
+    [
+      "cryptic_electrocution_applies_brittleness",
+      "cryptic_pushing_grants_cleave"
+    ],
+    [
+      "cryptic_electrocution_applies_brittleness",
+      "cryptic_stun_dr_power"
+    ],
+    [
+      "cryptic_electrocution_push",
+      "cryptic_pushing_grants_cleave"
+    ],
+    [
+      "cryptic_electrocution_toughness",
+      "cryptic_stun_dr_power"
+    ],
+    [
+      "cryptic_elite_kills_damage",
+      "cryptic_passive_ammo_replenishment"
+    ],
+    [
+      "cryptic_elite_kills_damage",
+      "cryptic_ranged_kills_tdr"
+    ],
+    [
+      "cryptic_elite_kills_damage",
+      "cryptic_ranged_vs_bfg"
+    ],
+    [
+      "cryptic_elite_kills_damage",
+      "cryptic_stacking_ranged_damage"
+    ],
+    [
+      "cryptic_elite_kills_toughness",
+      "cryptic_ranged_kills_tdr"
+    ],
+    [
+      "cryptic_elite_kills_toughness",
+      "start"
+    ],
+    [
+      "cryptic_flamethrower",
+      "cryptic_servo_skull_improved"
+    ],
+    [
+      "cryptic_force_field_arcs",
+      "cryptic_grenade_ability_force_field"
+    ],
+    [
+      "cryptic_force_field_capacitance_restore",
+      "cryptic_grenade_ability_force_field"
+    ],
+    [
+      "cryptic_force_field_duration_increase",
+      "cryptic_grenade_ability_force_field"
+    ],
+    [
+      "cryptic_grenade_ability_force_field",
+      "cryptic_stacking_melee_damage"
+    ],
+    [
+      "cryptic_grenade_ability_force_field",
+      "cryptic_stun_suppression_immune"
+    ],
+    [
+      "cryptic_hybrid_damage",
+      "cryptic_next_hit_all_damage_on_dodge"
+    ],
+    [
+      "cryptic_hybrid_damage",
+      "cryptic_overload_keystone"
+    ],
+    [
+      "cryptic_hybrid_damage",
+      "cryptic_ranged_stacking_toughness"
+    ],
+    [
+      "cryptic_increased_passive_cooldown_regen",
+      "cryptic_melee_crits_electrocute_first"
+    ],
+    [
+      "cryptic_melee_attacks_give_melee_attack_speed",
+      "cryptic_push_stagger_stamina"
+    ],
+    [
+      "cryptic_melee_attacks_give_melee_attack_speed",
+      "cryptic_stacking_tdr"
+    ],
+    [
+      "cryptic_melee_attacks_give_melee_attack_speed",
+      "cryptic_toughness_replenishment_on_kill_bonus"
+    ],
+    [
+      "cryptic_melee_crits_electrocute_first",
+      "cryptic_stun_dr_power"
+    ],
+    [
+      "cryptic_melee_crits_electrocute_first",
+      "cryptic_toughness_per_charge"
+    ],
+    [
+      "cryptic_multi_hits_grant_power",
+      "cryptic_pushing_grants_cleave"
+    ],
+    [
+      "cryptic_multi_hits_grant_power",
+      "cryptic_specials_marking"
+    ],
+    [
+      "cryptic_multi_hits_restore_toughness",
+      "cryptic_servo_skull_improved"
+    ],
+    [
+      "cryptic_multi_hits_restore_toughness",
+      "cryptic_stamina_increases_damage"
+    ],
+    [
+      "cryptic_multi_hits_restore_toughness",
+      "cryptic_strength_on_charge_gain"
+    ],
+    [
+      "cryptic_multi_hits_restore_toughness",
+      "cryptic_tdr_based_on_charge"
+    ],
+    [
+      "cryptic_no_braced_movement_penalty",
+      "cryptic_ranged_stacking_toughness"
+    ],
+    [
+      "cryptic_overload_keystone",
+      "cryptic_overload_keystone_abilities"
+    ],
+    [
+      "cryptic_overload_keystone",
+      "cryptic_overload_keystone_bigger_explosion"
+    ],
+    [
+      "cryptic_overload_keystone",
+      "cryptic_overload_keystone_permastack"
+    ],
+    [
+      "cryptic_overload_keystone",
+      "cryptic_overload_keystone_toughness_stamina"
+    ],
+    [
+      "cryptic_passive_ammo_replenishment",
+      "cryptic_precision_stance"
+    ],
+    [
+      "cryptic_precision_stance",
+      "cryptic_precision_stance_crit_cleave"
+    ],
+    [
+      "cryptic_precision_stance",
+      "cryptic_precision_stance_damage_on_elite_kill"
+    ],
+    [
+      "cryptic_precision_stance",
+      "cryptic_precision_stance_fire_rate_increased"
+    ],
+    [
+      "cryptic_precision_stance",
+      "cryptic_precision_stance_toughness_suppression"
+    ],
+    [
+      "cryptic_push_stagger_stamina",
+      "cryptic_stacking_melee_damage"
+    ],
+    [
+      "cryptic_push_stagger_stamina",
+      "cryptic_stacking_tdr"
+    ],
+    [
+      "cryptic_pushing_grants_cleave",
+      "cryptic_stun_dr_power"
+    ],
+    [
+      "cryptic_pushing_grants_cleave",
+      "cryptic_toughness_per_charge"
+    ],
+    [
+      "cryptic_ranged_kills_tdr",
+      "cryptic_ranged_stacking_toughness"
+    ],
+    [
+      "cryptic_ranged_kills_tdr",
+      "cryptic_ranged_vs_bfg"
+    ],
+    [
+      "cryptic_ranged_stacking_toughness",
+      "cryptic_ranged_vs_bfg"
+    ],
+    [
+      "cryptic_redline",
+      "cryptic_redline_extra_max_stacks"
+    ],
+    [
+      "cryptic_redline",
+      "cryptic_redline_rending"
+    ],
+    [
+      "cryptic_redline",
+      "cryptic_redline_strength"
+    ],
+    [
+      "cryptic_redline",
+      "cryptic_redline_toughness"
+    ],
+    [
+      "cryptic_revive_speed_and_dr",
+      "cryptic_specials_marking"
+    ],
+    [
+      "cryptic_servo_skull_improved",
+      "cryptic_servo_skull_improved_tagging"
+    ],
+    [
+      "cryptic_servo_skull_improved",
+      "cryptic_servo_skull_inject_ally"
+    ],
+    [
+      "cryptic_servo_skull_improved",
+      "cryptic_shared_toughness"
+    ],
+    [
+      "cryptic_servo_skull_improved",
+      "cryptic_stamina_increases_damage"
+    ],
+    [
+      "cryptic_servo_skull_improved",
+      "cryptic_strength_on_charge_gain"
+    ],
+    [
+      "cryptic_servo_skull_improved",
+      "cryptic_successful_dodge_stamina"
+    ],
+    [
+      "cryptic_shared_toughness",
+      "cryptic_strength_on_charge_gain"
+    ],
+    [
+      "cryptic_specials_marking",
+      "cryptic_strength_on_charge_gain"
+    ],
+    [
+      "cryptic_specials_marking",
+      "cryptic_tdr_based_on_charge"
+    ],
+    [
+      "cryptic_stacking_melee_damage",
+      "cryptic_stacking_tdr"
+    ],
+    [
+      "cryptic_stacking_melee_damage",
+      "cryptic_weakspot_damage"
+    ],
+    [
+      "cryptic_stacking_tdr",
+      "cryptic_weakspot_damage"
+    ],
+    [
+      "cryptic_stacking_tdr",
+      "cryptic_weakspot_kills_restore_toughness"
+    ],
+    [
+      "cryptic_stamina_increases_damage",
+      "cryptic_successful_dodge_stamina"
+    ],
+    [
+      "cryptic_stamina_increases_damage",
+      "cryptic_tdr_based_on_charge"
+    ],
+    [
+      "cryptic_strength_on_charge_gain",
+      "cryptic_tdr_based_on_charge"
+    ],
+    [
+      "cryptic_stun_dr_power",
+      "cryptic_toughness_per_charge"
+    ],
+    [
+      "cryptic_stun_suppression_immune",
+      "cryptic_weakspot_damage"
+    ],
+    [
+      "cryptic_toughness_per_charge",
+      "start"
+    ],
+    [
+      "cryptic_weakspot_damage",
+      "cryptic_weakspot_kills_grant_power"
+    ],
+    [
+      "cryptic_weakspot_damage",
+      "cryptic_weakspot_kills_restore_toughness"
+    ],
+    [
+      "cryptic_weakspot_kills_restore_toughness",
+      "start"
+    ]
+  ]
+}

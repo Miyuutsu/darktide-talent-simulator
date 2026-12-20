@@ -1,0 +1,1513 @@
+{
+  "title": "Darktide — Hive Scum",
+  "subtitle": "Synced from broker_tree.lua (layout v15)",
+  "maxPoints": 30,
+  "baseStats": {
+    "Health": 150,
+    "Toughness": 100,
+    "Wounds": 2,
+    "Stamina": 3,
+    "Crit Chance %": 10,
+    "Coherency Radius (m)": 8
+  },
+  "exclusiveGroups": {
+    "blitz_1": {
+      "label": "Blitz 1 (Max 1)",
+      "max": 1
+    },
+    "dodge_upgrade": {
+      "label": "Dodge Upgrade (Max 1)",
+      "max": 1
+    },
+    "aura_1": {
+      "label": "Aura 1 (Max 1)",
+      "max": 1
+    },
+    "ability_1": {
+      "label": "Ability 1 (Max 1)",
+      "max": 1
+    },
+    "keystone_1": {
+      "label": "Keystone 1 (Max 1)",
+      "max": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "name": "Broker Start",
+      "type": "hub",
+      "x": 5.25,
+      "y": 0.0,
+      "img": "icons/broker/start.png",
+      "cost": 0,
+      "isRoot": true,
+      "autoActive": true,
+      "description": "Starting node for Broker."
+    },
+    {
+      "id": "broker_blitz_flash_grenade_improved",
+      "name": "Blackout",
+      "type": "blitz",
+      "x": 3.04,
+      "y": 5.35,
+      "img": "icons/broker/broker_blitz_flash_grenade_improved.png",
+      "exclusiveGroup": "blitz_1",
+      "description": "Quick to use Grenade that staggers enemies.\n\nEvery 20 Kills at Close Range generates 1 Grenade(s).\n\n5 Max Grenades.",
+      "notes": "Throws a projectile (flash grenade) that explodes on impact. The explosion deals no damage and applies decent stagger to the target.\n\nStarting version: (Blinder)\n• Amount: 3\n• Fuse time: 0.2s\n• Deals very low direct impact damage\n• Suppression radius (explosion): 12m\n• Explosion radius: 3.5m (max), 2.25m (epicenter)\n• Explosion damage: deals no damage\n• Stagger: the explosion staggers all enemies except for Mutants, monstrosties, female Twin (Captains only without void shield)\n• Ammo: replenishes all grenades per grenade pickup\n• Restores 1 grenade after killing a total of 20 enemies who are within 12.5m to Hive Scum with melee and ranged attacks, explosions, and Needle Pistol dart DoT; kills caused by the following sources do not count: Chem Toxin damage ticks of Needle Pistol Mk II toxin explosion, Bone Saw (default coating), Booby Trap, Coated Weaponry, Pocket Toxin, Splash Damage, Sh"
+    },
+    {
+      "id": "broker_blitz_missile_launcher",
+      "name": "Boom Bringer",
+      "type": "blitz",
+      "x": 5.25,
+      "y": 5.35,
+      "img": "icons/broker/broker_blitz_missile_launcher.png",
+      "exclusiveGroup": "blitz_1",
+      "description": "High powered missile launcher.\n\n2 Max Missiles.",
+      "notes": "Wields a missile launcher. Fires a projectile (missile) that deals high impact damage and creates an explosion on impact.\n\nProjectile:\n• Max travel time: 1.5s (the missile explodes after this time if it didn't hit a target)\n• Cleave (projectile): 2.5 hit mass\n• Projectile impact damage: 1800 base damage; cannot crit; ignores Bulwark/Vanguards shields; projectile impact damage is increased by 'rending' / 'brittleness', by Skullcrusher blessing debuff (while staggered), by Combat Stimm, and by damage buffs from Cartel Special Stimm (Upper Right Branch: power, rending, finesse nodes), Cheap Shots (while staggered), Pick Your Targets, Punching Above One's Weight (against elites and monsters), Quick and Deadly (if within 30m), The Sweet Spot, Toxin Mania, Unload, Virulent Strain, and Vulture's Mark\n• Armor damage modifiers (projectile):\n\nExplosion:\n• Suppression radius (explosion): 25m\n• Expl"
+    },
+    {
+      "id": "broker_blitz_tox_grenade",
+      "name": "Chem Grenade",
+      "type": "blitz",
+      "x": 7.46,
+      "y": 5.35,
+      "img": "icons/broker/broker_blitz_tox_grenade.png",
+      "exclusiveGroup": "blitz_1",
+      "description": "Thrown grenade containing a Chem Toxin. The canister breaks open when it explodes, spilling its contents out across an area for 15s.\n\nEnemies standing in the toxic matter receive up to 6 stacks of Chem Toxin over time and explode upon death.\n\n2 Max Grenades.",
+      "notes": "Throws a grenade that explodes leaving a toxic area that applies Chem Toxin to all enemies within range. The toxic area spreads until it reaches its maximum expansion.\n\nstat buff: hit_mass_multiplier_vs_melee\n\n• Fuse time: 5s (thrown), 1.5s (after impact)\n• Max velocity: 30 (aimed, quick throw), 8 (underhand)\n• Deals very low direct impact damage\n• Initial explosion deals very low damage and minor stagger\n• Radius of initial explosion: 4m\n• Suppression radius (explosion): 10m\n• Toxic area: covers 55 units (cell_size: 1.2) adjusting its spread depending on map geometry; lasts 15s; incentivizes enemies to path around it\n• Toxin application: every 0.35s, applies 1 stack of Chem Toxin to enemies (up to 6 stacks) for as long as the enemies stay inside the toxic area; enemies leaving the toxic area receive 1 additional stack; Toxin damage is increased by 'rending' / 'brittleness', by perks of"
+    },
+    {
+      "id": "broker_aura_gunslinger_improved",
+      "name": "Gunslinger Improved",
+      "type": "aura",
+      "x": 3.04,
+      "y": 9.51,
+      "img": "icons/broker/broker_aura_gunslinger_improved.png",
+      "exclusiveGroup": "aura_1",
+      "description": "When an Ammo pickup is collected by you or allies in Coherency, you each replenish Ammo equal to 10% of that pickup.",
+      "notes": "When Hive Scum or an ally who is in coherency with Hive scum picks up ammo from small or large ammo pouches or from deployable ammo packs, additionally replenishes 10% of the gained ammo amount to Hive Scum and allies who are in coherency with Hive Scum. Does not stack with the same aura of another Hive Scum.\n\nFor example, when Hive Scum picks up ammo with a ranged weapon that has 608 max ammo in reserve, a small ammo pouch will replenish 608×0.15=91.2 ammo (rounded up to 92). With Gunslinger Improved, this ammo pickup additionally replenishes 92×0.1=9.2 ammo (rounded up to 10). So, for Hive Scum, the total ammo amount gained from the small ammo pouch would be 92+10=102 ammo whereas allies who are in coherency with Hive Scum would get 10 ammo.\n\nStarting version: (Gunslinger)\n\nAdditionally replenishes 5% of picked up ammo.\n\nAugmented version: (Gunslinger Improved)\n\nAdditionally replenishe"
+    },
+    {
+      "id": "broker_coherency_melee_damage",
+      "name": "Ruffian",
+      "type": "aura",
+      "x": 5.25,
+      "y": 9.51,
+      "img": "icons/broker/broker_coherency_melee_damage.png",
+      "exclusiveGroup": "aura_1",
+      "description": "+10% Melee Damage for you and Allies in Coherency.",
+      "stats": {
+        "Melee Damage %": 10
+      },
+      "notes": "stat buff: melee_damage\n\nIncreases the damage of melee attacks by 10% for Hive Scum and allies who are in coherency with Hive Scum. Stacks additively with other related damage buffs, and multiplicatively with power level buffs. Does not stack with the same aura of another Hive Scum."
+    },
+    {
+      "id": "broker_coherency_anarchist",
+      "name": "Anarchist",
+      "type": "aura",
+      "x": 7.46,
+      "y": 9.51,
+      "img": "icons/broker/broker_coherency_anarchist.png",
+      "exclusiveGroup": "aura_1",
+      "description": "+5% Critical Chance for you and allies in Coherency.",
+      "stats": {
+        "Crit Chance %": 5
+      },
+      "notes": "stat buff: critical_strike_chance\n\nGrants 5% additional crit chance to Hive Scum and allies who are in coherency with Hive Scum. Applies to all attacks that can crit. Stacks additively with other sources of crit chance. Does not stack with the same aura from another Hive Scum."
+    },
+    {
+      "id": "broker_ability_focus_improved",
+      "name": "Enhanced Desperado",
+      "type": "ability",
+      "x": 1.66,
+      "y": 12.18,
+      "img": "icons/broker/broker_ability_focus_improved.png",
+      "exclusiveGroup": "ability_1",
+      "description": "Swaps to and reloads your Ranged Weapon, entering Enhanced Desperado for 10s. For the duration, you count as Dodging against Ranged Attacks, Sprinting costs no Stamina, and you gain +20% Sprint Speed.\n\nWhile the ability is active, reloading your weapon does not reduce your Ammo Reserve.\n\nAdditionally, Enemies within Close Range become highlighted. Killing highlighted enemies with your Ranged Weapon extends the duration by 1s. After 20s, the extending becomes diminished.\n\nBase Cooldown: 45s.",
+      "notes": "buff keywords:\ncount_as_dodge_vs_ranged\nsuppression_immune\n\nstat buffs: \nsprint_movement_speed\nsprinting_cost_multiplier\nfov_multiplier\n\nfunction: recover_max_toughness\n\nStarting version: (Desperado)\n• Base Duration: 10s\n• On activation, sets Hive Scum's toughness to 100%\n• On activation, forces a swap to ranged weapon, transfers current ammo in clip to ammo in reserve, and grants a special clip with infinite reloads (ammo count in HUD turns yellow); once Desperado's duration is over, the amount of ammo that remains in clip is taken from ammo in reserve; if current ammo in clip and ammo in reserve is 0 when Desperado is activated, the clip with infinite reloads is granted regardless but once Desperado's duration is over, ammo will be set to 0 again\n• Slightly zooms in FOV over time\n• Base Cooldown: 45s; while active, Desperado's cooldown is paused but its remaining cooldown can still be"
+    },
+    {
+      "id": "broker_ability_punk_rage",
+      "name": "Rampage!",
+      "type": "ability",
+      "x": 5.25,
+      "y": 12.18,
+      "img": "icons/broker/broker_ability_punk_rage.png",
+      "exclusiveGroup": "ability_1",
+      "description": "Replenish all Toughness and enter Rampage! for 10s. For the duration, gain +35% Melee Power, +20% Melee Attack Speed and +25% Damage Reduction, as well as becoming Stun and Suppression immune.\n\nMelee Strikes extend the duration by 0.3s. After 20s, the duration extension granted by each hit is reduced.\n\nBase Cooldown: 30s.",
+      "notes": "buff keywords:\nstun_immune\nslowdown_immune\n\nstat buffs: \nmelee_power_level_modifier\nmelee_attack_speed\ndamage_taken_multiplier\nfov_multiplier\n\nRampage:\n• Base Duration: 10s\n• On activation, forces a swap to melee weapon and sets Hive Scum's toughness to 100%\n• Slightly zooms in FOV over time\n• Base Cooldown: 30s; while active, Rampage's cooldown is paused but its remaining cooldown can still be reduced by using a Concentration Stimm before activation or during active duration; note that the cooldown regen effects from Kalma, Hypex, Klay (Cartel Special Stimm) and from Chemical Dependency are disabled while Rampage is active\n\nRampage grants a plethora of buffs to Hive Scum during its active duration:\n\n(1) Increases the power level of melee attacks by 35%; stacks additively with other power level buffs, and multiplicatively with damage buffs. 'Power level buffs' increase the base power of"
+    },
+    {
+      "id": "broker_ability_stimm_field",
+      "name": "Stimm Supply",
+      "type": "ability",
+      "x": 8.84,
+      "y": 12.18,
+      "img": "icons/broker/broker_ability_stimm_field.png",
+      "exclusiveGroup": "ability_1",
+      "description": "Deploy a refitted Medi-Pack on the ground, bolstering you and your allies for 20s. Operatives breathing the Pack’s gas heal up to 40 Corruption over time and become immune to it.\n\nAdditionally, if you have a Stimm equipped, Stimm Supply will copy its contents and disperse them into the air, granting its effects to any nearby allies.\n\nBase Cooldown: 60s.",
+      "notes": "Deploys a custom med crate that creates an area of effect ('stimm field') which buffs all players in range. Players leaving the stimm field receive a 1s grace period during which they keep applicable buffs.\n\nstat buff: corruption_taken_multiplier\n\nfunction: reduce_permanent_damage\n\nStimm Field:\n• Radius: 3m\n• Duration: 20s\n• Grants corruption damage immunity to all players in range; if an enemy attack has a corruption ratio specified (e.g. Poxwalker), the corruption damage portion of the attack is negated and only the regular health damage portion is taken\n• Removes 0.5 corruption damage every 0.25s for all players in range; heals corruption damage up to the next health segment\n• If Hive Scum has a regular stimm equipped (Celerity Stimm, Combat Stimm, Concentration Stimm, or Med Stimm), Stimm Supply consumes the stimm and the stimm field spreads the respective stimm buff effects to Hive"
+    },
+    {
+      "id": "broker_ability_focus_sub_2",
+      "name": "Pick Your Targets",
+      "type": "subnode",
+      "x": 0.28,
+      "y": 12.18,
+      "img": "icons/broker/broker_ability_focus_sub_2.png",
+      "requiresAll": [
+        "broker_ability_focus_improved"
+      ],
+      "description": "Gain +15% Rending for your Ranged Attacks while Enhanced Desperado is active. Additionally, killing highlighted enemies also grants +3% Ranged Damage, stacking 5 times.",
+      "notes": "stat buffs: \nranged_rending_multiplier\nranged_damage\n\nThis talent does two things:\n\n(1) While Enhanced Desperado is active, always grants 15% rending to ranged attacks (including Boom Bringer projectile hit) boosting damage against armor types Carapace, Flak, Maniac, Unyielding. Only affects Hive Scum's own damage. Stacks additively with other rending buffs ('rending') and with rending debuffs that are applied to enemies ('brittleness').\n\n(2) Killing an outlined enemy with a ranged attack (including Boom Bringer projectile hit and Needle Pistol DoT kills within 1s after projectile hit) grants stacks (up to 5); stacks last for 3s, can be refreshed during active duration, and are dropped one by one. Per stack, increases the damage of ranged attacks by 3% (up to +15%); stacks additively with other damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "broker_ability_punk_rage_sub_1",
+      "name": "Channelled Aggression",
+      "type": "subnode",
+      "x": 3.87,
+      "y": 12.18,
+      "img": "icons/broker/broker_ability_punk_rage_sub_1.png",
+      "requiresAll": [
+        "broker_ability_punk_rage"
+      ],
+      "description": "Heavy Attacks while Rampage! is active have +25% Rending.",
+      "notes": "stat buff: melee_heavy_rending_multiplier\n\nGrants 25% rending to heavy melee attacks boosting damage against armor types Carapace, Flak, Maniac, Unyielding. Only affects Hive Scum's own damage. Stacks additively with other rending buffs ('rending') and with rending debuffs that are applied to enemies ('brittleness')."
+    },
+    {
+      "id": "broker_ability_punk_rage_sub_2",
+      "name": "Pulverising Strikes",
+      "type": "subnode",
+      "x": 6.63,
+      "y": 12.18,
+      "img": "icons/broker/broker_ability_punk_rage_sub_2.png",
+      "requiresAll": [
+        "broker_ability_punk_rage"
+      ],
+      "description": "+50% Cleave while Rampage! is active.\n\nAdditionally, gain +2.5% Melee Power for every second spent with the ability active, up to 10 times.",
+      "notes": "stat buffs: \nmax_hit_mass_attack_modifier\nmax_hit_mass_impact_modifier\nmelee_power_level_modifier\n\nThis talent does two things: \n\n(1) Increases the maximum hit mass limit of melee and ranged attacks (including Boom Bringer projectile hit) by 50%, thereby allowing attacks to cleave more enemies; stacks additively with related buffs from Battering Momentum, Battering Strikes, and from weapon blessings Devastating Strike, Savage Sweep, and Wrath, and multiplicatively with power level buffs. Note that this talent affects both damage cleave and stagger cleave.\n\n(2) Every second while Rampage is active grants stacks (up to 10). Per stack, increases the power level of melee attacks by 2.5% (up to +25%); stacks additively with other power level buffs, and multiplicatively with damage buffs. 'Power level buffs' increase the base power of attacks which benefits damage, stagger, and cleave (where a"
+    },
+    {
+      "id": "broker_ability_stimm_field_sub_1",
+      "name": "Fast Acting Stimms",
+      "type": "subnode",
+      "x": 11.05,
+      "y": 12.18,
+      "img": "icons/broker/broker_ability_stimm_field_sub_1.png",
+      "requiresAll": [
+        "broker_ability_stimm_field"
+      ],
+      "description": "The duration of Stimm Supply is shortened to 5s, but its effects linger after leaving its area for 15s.",
+      "notes": "This talent does two things:\n\n(1) Reduces the base duration of the stimm field from 20s to 5s.\n\n(2) All timed buffs that were applied by the stimm field to Hive Scum or allies now last for 15s when the stimm field disappears or when a player leaves it. Note that this linger effect does not benefit from the 5s extension provided by Long Lasting."
+    },
+    {
+      "id": "broker_ability_focus_sub_3",
+      "name": "Focused Resolve",
+      "type": "subnode",
+      "x": 0.83,
+      "y": 12.78,
+      "img": "icons/broker/broker_ability_focus_sub_3.png",
+      "requiresAll": [
+        "broker_ability_focus_improved"
+      ],
+      "description": "Killing highlighted Enemies restores 0.5s Ability Cooldown. Elite and Specialist kills instead restore 1s. 5s Max Cooldown restored.",
+      "notes": "function: restore_ability_resource\n\nKilling outlined enemies reduces the maximum cooldown of Enhanced Desperado by 1s per elite or special kill, or by 0.5s for any other kill; can proc multiple times per shot when cleaving and stops once a total of 5s have been removed from Enhanced Desperado's max cooldown by the talent. This flat cooldown decrease is not modified by curio stat Combat Ability Regeneration which only increases the base regen rate of a combat ability."
+    },
+    {
+      "id": "broker_ability_punk_rage_sub_4",
+      "name": "Boiling Blood",
+      "type": "subnode",
+      "x": 4.42,
+      "y": 12.78,
+      "img": "icons/broker/broker_ability_punk_rage_sub_4.png",
+      "requiresAll": [
+        "broker_ability_punk_rage"
+      ],
+      "description": "Melee Strikes against Elites and Monstrosities extend the duration of Rampage! by 1s. Additionally, the time before extending becomes diminished is now 30s.",
+      "notes": "This talent does two things:\n\n(1) Increases Rampage's base cooldown extension effect on melee hit from 0.3s to 1s when hitting elites, specials, monsters, or Twins/Captains.\n\n(2) Increases the time threshold after which extension effects diminish from 20s to 30s."
+    },
+    {
+      "id": "broker_ability_punk_rage_sub_3",
+      "name": "Forge's Bellow",
+      "type": "subnode",
+      "x": 6.08,
+      "y": 12.78,
+      "img": "icons/broker/broker_ability_punk_rage_sub_3.png",
+      "requiresAll": [
+        "broker_ability_punk_rage"
+      ],
+      "description": "When Rampage! is activated, unleash a powerful Shout that staggers Enemies and increases the time between their attacks by +50% for 5s.\n\nWhen Rampage! runs out, shout again.",
+      "notes": "This talent does two things:\n\n(1) Enables Rampage to release a shout around Hive Scum on activation. The shout has a radius of 4.5m and forces a heavy stagger against enemies if the shout's base stagger strength fails to successfully stagger the target; forced stagger lasts for 2.5s and does not apply to enemies who are already staggered; Captains/Twins can only be staggered without void shield. The shout repeats when Rampage ends.\n\n(2) The shout (including the second one when Rampage ends) applies a debuff to enemies. This debuff lasts for 5s and increases the time between animations of enemy melee attack actions (including kicks, punches, Bulwark shield pushes, etc) by 50% which effectively reduces their attack speed. Note that this also affects the timings related to recovery animations of enemies after an attack has been blocked by the player. Does not stack with the same debuff from"
+    },
+    {
+      "id": "broker_ability_stimm_field_sub_2",
+      "name": "Booby Trap",
+      "type": "subnode",
+      "x": 10.5,
+      "y": 12.78,
+      "img": "icons/broker/broker_ability_stimm_field_sub_2.png",
+      "requiresAll": [
+        "broker_ability_stimm_field"
+      ],
+      "description": "Once its duration ends, Stimm Supply explodes, infecting nearby Enemies with 7 stacks of Chem Toxin.",
+      "notes": "When the stimm field disappears, an explosion is created at the location of the med crate that applies 7 stacks of Chem Toxins to all enemies damaged by it. The explosion has a max radius of 3m and deals 200 base damage with average armor damage modifiers.\n\nFor details on Chem Toxin, see appendix below."
+    },
+    {
+      "id": "broker_ability_stimm_field_sub_3",
+      "name": "Practiced Deployment",
+      "type": "subnode",
+      "x": 9.67,
+      "y": 13.08,
+      "img": "icons/broker/broker_ability_stimm_field_sub_3.png",
+      "requiresAll": [
+        "broker_ability_stimm_field"
+      ],
+      "description": "Once a Stimm becomes available to use (collected or otherwise), Stimm Supply instantly becomes ready for deployment.",
+      "notes": "function: restore_ability_charge_percentage\n\nStimm Supply's cooldown is reset immediately when Hive Scum picks up a stimm, is handed a stimm by an ally, or when the Cartel Special Stimm comes off cooldown. Note that this talent cannot be procced while the stimm field is active; also does not proc when a stimm is already equipped and swapped out by picking up a different one."
+    },
+    {
+      "id": "broker_passive_close_range_damage_on_dodge",
+      "name": "Quick and Deadly",
+      "type": "talent",
+      "x": 5.25,
+      "y": 1.78,
+      "img": "icons/broker/broker_passive_close_range_damage_on_dodge.png",
+      "description": "+15% Close Range Damage for 3s after a Successful Dodge.",
+      "notes": "stat buff: damage_near\n\nIncreases any damage by 15% against enemies within a 12.5m radius for 3s; stacks additively with other damage buffs, and multiplicatively with power level buffs. Beyond 12.5m, the damage buff falls off convexly[i.imgur.com](dropping off sharply at first, then leveling out) until it loses its effect entirely at 30m:\n\nThis also increases the damage of explosions and DoTs as long as Hive Scum stays within 30m to the enemy.\n\nProcs on successfully dodging enemy melee or ranged attacks (except Gunners, Reaper, Sniper), and disabler attacks (Pox Hound jump, Trapper net, Mutant grab). 'Successful dodge' means dodging an enemy attack that is locked on the player with an appropriately timed dodge or sliding action.\n\nThe dodge effects from Enhanced Desperado / Desperado, Slippery Customer, and Vulture's Dodge as well as from weapon blessings Ghost, Hit & Run, and Stripped Do"
+    },
+    {
+      "id": "broker_passive_restore_toughness_on_close_ranged_kill",
+      "name": "Voice of Tertium",
+      "type": "talent",
+      "x": 4.42,
+      "y": 2.08,
+      "img": "icons/broker/broker_passive_restore_toughness_on_close_ranged_kill.png",
+      "description": "Replenish +8% Toughness on Ranged Kill. Elites and Specials instead replenish +15% Toughness.",
+      "notes": "function: recover_percentage_toughness\n\nKilling an elite or special who is within 12.5m to Hive Scum with a ranged attack (including Boom Bringer projectile hit) replenishes 15% of maximum toughness; killing any other enemy within 12.5m with a ranged attack replenishes 8% of maximum toughness instead. Can proc multiple times per shot when cleaving. Procs in addition to weapon blessings like Born in Blood, Gloryhunter, and Inspiring Barrage. The effectiveness of this toughness replenishment is affected by Barrage (Cartel Special Stimm) and by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "broker_passive_restore_toughness_on_weakspot_kill",
+      "name": "Precision Violence",
+      "type": "talent",
+      "x": 6.08,
+      "y": 2.08,
+      "img": "icons/broker/broker_passive_restore_toughness_on_weakspot_kill.png",
+      "description": "Melee Hits replenishes 4% Toughness. Melee Critical Strikes and Weakspot Hits instead replenish 8%, and Critical Weakspot Strikes replenish 12%.",
+      "notes": "function: recover_percentage_toughness\n\nHitting an enemy with a melee attack replenishes 4% of maximum toughness. If the melee attack hits a weakspot or is critical, replenishes 8% of maximum toughness instead; if the melee attack hits a weakspot and is critical, replenishes 12% of maximum toughness. Procs once per melee attack regardless of how many enemies have been hit. \n\nIf one of the hit enemies dies, the toughness amount replenished from the talent is added to Hive Scum's base 5% of maximum toughness gained on melee kill. For example, with 125 max toughness, hitting three targets with a critical melee attack and if one of the attacked targets dies, Hive Scum would replenish 125×(0.08+0.05)=16.25 toughness (HUD rounds up: 17).\n\nThe effectiveness of this toughness replenishment is affected by Barrage (Cartel Special Stimm) and by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "broker_passive_close_ranged_damage",
+      "name": "In Your Face",
+      "type": "talent",
+      "x": 3.04,
+      "y": 2.97,
+      "img": "icons/broker/broker_passive_close_ranged_damage.png",
+      "description": "+25% Ranged Damage against targets within 12.5 meters, scaling down to a minimum of +10% at 30 meters and beyond.",
+      "notes": "stat buffs: \ndamage_near\ndamage_far\n\nWhile the ranged weapon is wielded, increases any damage by 10% at all distances. Against targets beyond 12.5m, any damage is increased by up to +25% at 30m. Stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\nThis talent's implementation is intricate: Two damage buffs (damage_near and damage_far) are granted that stack additively with each other, but scale inversely to each other over distance:\n\nThis also increases the damage of explosions and DoTs as long as Hive Scum wields the ranged weapon."
+    },
+    {
+      "id": "broker_passive_reduced_toughness_damage_during_reload",
+      "name": "Calling for a Time Out",
+      "type": "talent",
+      "x": 4.14,
+      "y": 2.97,
+      "img": "icons/broker/broker_passive_reduced_toughness_damage_during_reload.png",
+      "description": "-25% Toughness Damage taken while reloading, and for 4s afterwards.",
+      "notes": "stat buff: toughness_damage_taken_modifier\n\nWhile reloading and for 4s after a reload is finished, grants 25% toughness damage reduction; stacks multiplicatively with other damage reduction buffs."
+    },
+    {
+      "id": "broker_passive_stun_immunity_on_toughness_broken",
+      "name": "Burst of Energy",
+      "type": "talent",
+      "x": 5.25,
+      "y": 2.97,
+      "img": "icons/broker/broker_passive_stun_immunity_on_toughness_broken.png",
+      "description": "Gain Stun Immunity for 6s and restore +50% Toughness when Toughness is broken. 10s Cooldown.",
+      "notes": "buff keyword: stun_immune\n\nfunction: recover_percentage_toughness\n\nIf not on cooldown, does two things when toughness reaches 0:\n\n(1) Grants immunity to stuns from both melee and ranged attacks for 6s.\n\n(2) Replenishes 50% of maximum toughness instantly. The effectiveness of this toughness replenishment is affected by Barrage (Cartel Special Stimm) and by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "broker_passive_reduce_swap_time",
+      "name": "Sticky Hands",
+      "type": "talent",
+      "x": 6.36,
+      "y": 2.97,
+      "img": "icons/broker/broker_passive_reduce_swap_time.png",
+      "description": "+40% Weapon Swap Speed. Additionally, gain -10% Recoil and -30% Spread while firing from the hip or bracing.",
+      "stats": {
+        "Weapon Swap Speed %": 40
+      },
+      "notes": "stat buffs: \nwield_speed\nrecoil_modifier\nspread_modifier\n\nThis talent does two things:\n\n(1) Increases wield speed by 40%; stacks additively with other wield speed buffs. This reduces the time of wielding actions when swapping item slots (weapons, grenades, stimms, med packs, ammo crates, books, etc).\n\n(2) While firing from hip or while firing with a ranged weapon that is braced, reduces the recoil by 10% and the spread by 30%; stacks additively with other recoil and spread reduction buffs.\n\n'Braced' refers to a specific action keyword in ranged weapon profiles. The weapons in Hive Scum's arsenal that can be braced are Autopistol, Braced Autoguns, Dual Autopistols, and Dual Stub Pistols."
+    },
+    {
+      "id": "broker_passive_first_target_damage",
+      "name": "A Tertium Welcome",
+      "type": "talent",
+      "x": 7.46,
+      "y": 2.97,
+      "img": "icons/broker/broker_passive_first_target_damage.png",
+      "description": "+15% Melee Damage on first Enemy hit with each attack.",
+      "notes": "stat buff: first_target_melee_damage_modifier\n\nAgainst the first target hit by a melee attack, increases melee damage by 15%; stacks additively with other related damage buffs, and multiplicatively with power level buffs.\n\nNote that this talent's damage buff is applied against up to the first four targets if the melee attack is able to proc the Brutal Momentum weapon blessing."
+    },
+    {
+      "id": "broker_passive_reload_speed_on_close_kill",
+      "name": "Speedloader",
+      "type": "talent",
+      "x": 4.14,
+      "y": 4.16,
+      "img": "icons/broker/broker_passive_reload_speed_on_close_kill.png",
+      "description": "+30% Reload Speed for 8s on Close Ranged Kill.",
+      "notes": "stat buff: reload_speed\n\nKilling an enemy who is within 12.5m to Hive Scum with a ranged attack (including Boom Bringer projectile hit) and with the Needle Pistol dart DoT (excluding kills caused by the DoT from Needle Pistol Mk II toxin explosion) increases reload animation speed by 30% for 8s; can be refreshed during active duration. Stacks additively with other reload speed buffs. This also increases the speed of the loading special action of Combat Shotguns."
+    },
+    {
+      "id": "base_toughness_node_buff_medium_1",
+      "name": "Toughness Boost",
+      "type": "stat",
+      "x": 5.25,
+      "y": 4.16,
+      "img": "icons/broker/base_toughness_node_buff_medium_1.png",
+      "description": "+25 Toughness.",
+      "stats": {
+        "Toughness": 25
+      },
+      "notes": "stat buff: toughness\n\nAdds 25 toughness to Hive Scum's base maximum toughness of 100 thereby increasing Hive Scum's max toughness.\n\nCurrent max toughness is multiplied by the toughness percentage buffs from curios. For example, at 125 max toughness (Hive Scum's base 100 and one +25 toughness node) with one +17% toughness curio with a +5% toughness perk, Hive Scum's max toughness of 125 is increased by 125×(0.17+0.05)=27.5 to 152.5 toughness (HUD rounds up: 153).\n\nA character's maximum toughness is the base value that is used in toughness replenished calculations of most talents and blessings.\n\nAvailability on tree: 1"
+    },
+    {
+      "id": "broker_passive_ninja_grants_crit_chance",
+      "name": "Float Like a Butterfly",
+      "type": "talent",
+      "x": 6.36,
+      "y": 4.16,
+      "img": "icons/broker/broker_passive_ninja_grants_crit_chance.png",
+      "description": "Perfect Blocks and Successful Dodges grant +20% Critical Strike Chance for 3s.",
+      "notes": "stat buff: critical_strike_chance\n\nGrants 20% additional crit chance to melee and ranged attacks for 3s; stacks additively with other sources of crit chance. Can be refreshed during active duration.\n\nProcs on perfect block. 'Perfect block' refers to perfect blocking. This is a blocking state which requires a successfully executed block action within 0.3s against an incoming attack. If the character has been blocking for longer than 0.3s when the to-be-blocked attack hits, it is not a perfect block. A perfect block has a distinct SFX. By default, a perfect block has no benefit. It is considered as a proc condition.\n\nAlternatively, procs on successfully dodging enemy melee or ranged attacks (except Gunners, Reaper, Sniper), and disabler attacks (Pox Hound jump, Trapper net, Mutant grab). 'Successful dodge' means dodging an enemy attack that is locked on the player with an appropriately tim"
+    },
+    {
+      "id": "broker_passive_stamina_on_successful_dodge",
+      "name": "Regained Posture",
+      "type": "talent",
+      "x": 4.14,
+      "y": 6.54,
+      "img": "icons/broker/broker_passive_stamina_on_successful_dodge.png",
+      "description": "+10% Stamina on Successful Dodge.",
+      "notes": "function: add_stamina_percent\n\nReplenishes 10% of maximum stamina per successful dodge; has no internal cooldown. Procs on successfully dodging enemy melee or ranged attacks (except Gunners, Reaper, Sniper), and disabler attacks (Pox Hound jump, Trapper net, Mutant grab). 'Successful dodge' means dodging an enemy attack that is locked on the player with an appropriately timed dodge or sliding action.\n\nThe dodge effects from Enhanced Desperado / Desperado, Slippery Customer, and Vulture's Dodge as well as from weapon blessings Ghost, Hit & Run, and Stripped Down can also proc this talent."
+    },
+    {
+      "id": "broker_passive_replenish_toughness_on_ranged_toughness_damage",
+      "name": "Tis but a Scratch",
+      "type": "talent",
+      "x": 5.25,
+      "y": 6.54,
+      "img": "icons/broker/broker_passive_replenish_toughness_on_ranged_toughness_damage.png",
+      "description": "Replenish 30% Toughness over 3s after taking Ranged Toughness Damage. Losing all Toughness cancels the effect.",
+      "notes": "function: _update_toughness\n\nstat buff: toughness_regen_percent\n\nTaking a ranged hit while toughness is above 0 replenishes 10% of maximum toughness per second for 3s; can be refreshed during active duration. This effect stops immediately when toughness reaches 0. The effectiveness of this toughness replenishment is not affected by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "broker_passive_dodge_melee_on_slide",
+      "name": "Slippery Customer",
+      "type": "talent",
+      "x": 6.36,
+      "y": 6.54,
+      "img": "icons/broker/broker_passive_dodge_melee_on_slide.png",
+      "description": "While sliding, you count as Dodging against Melee Attacks.",
+      "notes": "buff keyword: count_as_dodge_vs_melee\n\nSliding puts Hive Scum into is_dodging state against enemy melee attacks. This effect lasts for the duration of the sliding action and if proccing it is timed accordingly, it is able to also trigger weapon blessings and talents that proc on_successful_dodge like Float Like a Butterfly, Quick and Deadly, and Regained Posture."
+    },
+    {
+      "id": "broker_passive_ramping_backstabs",
+      "name": "Ramping Backstabs",
+      "type": "talent",
+      "x": 3.04,
+      "y": 8.32,
+      "img": "icons/broker/broker_passive_ramping_backstabs.png",
+      "description": "Backstabs grant +10% Melee Strength. Stacks 5 times. Regular Melee Hits will instead remove all stacks.",
+      "notes": "stat buff: melee_power_level_modifier\n\nHitting an enemy when backstabbing grants stacks (up to 5); stacks last until the next non-backstab hit. Per stack, increases the power level of melee attacks by 10% (up to +50%); stacks additively with other power level buffs, and multiplicatively with damage buffs.\n\n'Backstabbing' refers to melee attacks executed from within a specific angle[i.imgur.com]behind an enemy's back.\n\n'Power level buffs' increase the base power of attacks which benefits damage, stagger, and cleave (where applicable)."
+    },
+    {
+      "id": "broker_passive_stimm_cd_on_kill",
+      "name": "Sample Collector",
+      "type": "talent",
+      "x": 5.25,
+      "y": 8.32,
+      "img": "icons/broker/broker_passive_stimm_cd_on_kill.png",
+      "description": "Kills reduce 0.5s of your Cartel Special Cooldown. Killing Chem Toxin infected Enemies instead restores 1s.",
+      "notes": "function: restore_ability_resource\n\nKilling an enemy with any attack (including Bleed, Burn, Electrocution, and explosions) reduces the remaining cooldown of Hive Scum's Cartel Special Stimm by 0.5s; can proc multiple times per attack when cleaving. \n\nKilling an enemy who is affected by Hive Scum's Chem Toxin reduces the remaining Cartel Special Stimm cooldown by 1s instead; can proc multiple times per attack when cleaving.\n\nNote that this talent can only be procced once Cartel Special Stimm's active duration is over. Also note that the talent can be selected even when Hive Scum's Cartel Special Stimm is not equipped in which case it does nothing."
+    },
+    {
+      "id": "broker_passive_improved_dodges_at_full_stamina",
+      "name": "Jittery",
+      "type": "talent",
+      "x": 7.46,
+      "y": 8.32,
+      "img": "icons/broker/broker_passive_improved_dodges_at_full_stamina.png",
+      "description": "+40% Dodge Recovery Speed while Stamina is above 75%.",
+      "notes": "stat buff: dodge_cooldown_reset_modifier\n\nWhile at or above 75% of max stamina, reduces Hive Scum's base dodge count reset time of 0.85s by 40% to 0.51s; stacks additively with related buff from Fervor (Cartel Special Stimm). Only applies after the regular dodge action, does not apply after dodge-slide."
+    },
+    {
+      "id": "broker_passive_stimm_increased_duration",
+      "name": "Long Lasting",
+      "type": "talent",
+      "x": 4.14,
+      "y": 10.7,
+      "img": "icons/broker/broker_passive_stimm_increased_duration.png",
+      "description": "+5s Stimm Duration.",
+      "notes": "stat buff: syringe_duration\n\nAdds 5 seconds to the 15s base duration of Celerity Stimm, Combat Stimm, Concentration Stimm, and Hive Scum's Cartel Special Stimm. Only increases the duration of stimms that are applied to Hive Scum. Does not increase the 8s duration of Med Stimm."
+    },
+    {
+      "id": "broker_passive_stimm_cleanse_on_kill",
+      "name": "Blessed Stimms",
+      "type": "talent",
+      "x": 6.36,
+      "y": 10.7,
+      "img": "icons/broker/broker_passive_stimm_cleanse_on_kill.png",
+      "description": "While Stimmed, Kills clear 1% Corruption (up to 50% per Stimm).",
+      "notes": "function: reduce_permanent_damage\n\nAfter having used a stimm on self and while the stimm effect is active, killing enemies with any attack (including DoTs and explosions) removes corruption damage; can proc multiple times per attack when cleaving. The amount of corruption damage that is removed per kill is 1% of Hive Scum's maximum health. This caps out once the total amount of corruption damage removed during one stimm's duration is equal to 50% of Hive Scum's maximum health. Heals corruption damage up to the next health segment.\n\nFor example, a Hive Scum with 180 max health would remove 180×0.01=1.8 corruption damage per kill and could remove up to 180×0.5=90 corruption damage total during one stimm's duration.\n\nNote that this talent's effect can also be spread by Stimm Supply in which case it procs in addition to Stimm Supply's base corruption removal effect."
+    },
+    {
+      "id": "base_crit_chance_node_buff_low_1",
+      "name": "Critical Chance Boost",
+      "type": "stat",
+      "x": 1.66,
+      "y": 13.67,
+      "img": "icons/broker/base_crit_chance_node_buff_low_1.png",
+      "description": "+5% Critical Hit Chance.",
+      "stats": {
+        "Crit Chance %": 5
+      },
+      "notes": "stat buff: critical_strike_chance\n\nGrants 5% additional crit chance to all attacks that can crit; stacks additively with other sources of crit chance.\n\nAvailability on tree: 1"
+    },
+    {
+      "id": "base_melee_damage_node_buff_medium_1",
+      "name": "Melee Damage Boost",
+      "type": "stat",
+      "x": 5.25,
+      "y": 13.67,
+      "img": "icons/broker/base_melee_damage_node_buff_medium_1.png",
+      "description": "+10% Melee Damage.",
+      "stats": {
+        "Melee Damage %": 10
+      },
+      "notes": "stat buff: melee_damage\n\nIncreases the damage of melee attacks by 10%. This also applies to melee special actions of ranged weapons. Stacks additively with other related damage buffs, and multiplicatively with power level buffs.\n\nAvailability on tree: 1"
+    },
+    {
+      "id": "base_toxin_power_boost_1",
+      "name": "Potent Tox",
+      "type": "stat",
+      "x": 8.84,
+      "y": 13.67,
+      "img": "icons/broker/base_toxin_power_boost_1.png",
+      "description": "+10% Toxin Strength.",
+      "notes": "stat buff: toxin_power\n\nIncreases the power level of Chem Toxin by 10%; stacks multiplicatively with other power level buffs and damage buffs. Note that in Chem Toxin's case, a power level buff increases only the damage dealt because the DoT does neither stagger nor cleave.\n\nAvailability on tree: 1"
+    },
+    {
+      "id": "broker_passive_stamina_grants_atk_speed",
+      "name": "Swift Endurance",
+      "type": "talent",
+      "x": 1.66,
+      "y": 14.86,
+      "img": "icons/broker/broker_passive_stamina_grants_atk_speed.png",
+      "description": "+2% increased Melee Attack Speed for each current Stamina.",
+      "notes": "stat buff: melee_attack_speed\n\nEvery 1 flat stamina grants stacks (capped at 30); stack calculation rounds down so stacks are only granted for each full segment of the stamina bar. Accounts for stamina values from Hive Scum's base stamina template, curios, weapon stamina templates, and weapon perks. Per stack, increases melee weapon attack animation speed by 2%; stacks additively with other attack speed buffs."
+    },
+    {
+      "id": "broker_passive_damage_vs_elites_monsters",
+      "name": "Punching Above One's Weight",
+      "type": "talent",
+      "x": 3.59,
+      "y": 14.86,
+      "img": "icons/broker/broker_passive_damage_vs_elites_monsters.png",
+      "description": "+15% Damage against Elites and Monstrosities.",
+      "stats": {
+        "Damage vs Elites %": 15
+      },
+      "notes": "stat buffs: \ndamage_vs_elites\ndamage_vs_monsters\n\nIncreases any damage against enemies with the elite or monster tag by 15%; stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\nBreeds with elite or monster tag: Beast of Nurgle, Bulwark, Chaos Spawn, Crusher, Daemonhost, Gunners, Mauler, Pack Master, Plague Ogryn, Plasma Gunner, Prophet of Decay, Radio Operator, Ragers, Reaper, Shotgunners"
+    },
+    {
+      "id": "broker_passive_dr_damage_tradeoff_on_stamina",
+      "name": "Hive City Brawler",
+      "type": "talent",
+      "x": 4.7,
+      "y": 14.86,
+      "img": "icons/broker/broker_passive_dr_damage_tradeoff_on_stamina.png",
+      "description": "Up to 20% Damage Reduction, depending on available Stamina. Additionally, up to 20% Melee Damage depending on spent Stamina.",
+      "notes": "stat buffs: \ndamage_taken_multiplier\nmelee_damage\n\nBased on Hive Scum's current stamina percentage, does two things:\n\n(1) Reduces both toughness and health damage taken by up to 20%; stacks multiplicatively with other damage reduction buffs.\n\n(2) Increases the damage of melee attacks by up to 20%; stacks additively with other related damage buffs, and multiplicatively with power level buffs.\n\nThese two effects scale inversely to each other and linearly with Hive Scum's current stamina percentage:"
+    },
+    {
+      "id": "broker_passive_damage_vs_heavy_staggered",
+      "name": "Cheap Shots",
+      "type": "talent",
+      "x": 5.8,
+      "y": 14.86,
+      "img": "icons/broker/broker_passive_damage_vs_heavy_staggered.png",
+      "description": "+10% Damage against Enemies that are Staggered. Medium and Heavy Staggered Enemies instead take +15%.",
+      "notes": "stat buffs: \ndamage_vs_staggered\ndamage_vs_medium_staggered\n\nThis talent does two things:\n\n(1) Against enemies who are staggered, increases any damage by 10%; stacks additively with other damage buffs, and multiplicatively with power level buffs. \n\n(2) Against enemies who are put into stagger types medium, heavy, sticky, and explosion increases any damage by an additional 5%; stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\nGenerally, for most enemies, any stagger type that is below medium is telegraphed by a brief flinch animation. A medium stagger is usually displayed via a backwards tumble animation and a 'heavy stagger' shows the enemy as being knocked down to the ground. Note that, for this talent, enemies also count as 'heavily staggered' when they are staggered because of (1) ripping heavy attacks from Bone Saw or Crowbar, because of (2) sti"
+    },
+    {
+      "id": "broker_passive_melee_cleave_on_melee_kill",
+      "name": "Battering Strikes",
+      "type": "talent",
+      "x": 6.91,
+      "y": 14.86,
+      "img": "icons/broker/broker_passive_melee_cleave_on_melee_kill.png",
+      "description": "Melee Kills grant +10% Melee Cleave for 5s. Stacks 5 times.",
+      "notes": "stat buff: max_melee_hit_mass_attack_modifier\n\nKilling an enemy with a melee attack grants stacks (up to 5); can proc multiple times per swing when cleaving. Per stack, increases the maximum hit mass limit of melee attacks by 10% (up to +50%) for 5s, thereby allowing melee attacks to cleave more enemies; stacks additively with related buffs from Battering Momentum, Pulverising Strikes, and from weapon blessings Devastating Strike, Savage Sweep, and Wrath, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "broker_passive_melee_attacks_apply_toxin",
+      "name": "Coated Weaponry",
+      "type": "talent",
+      "x": 8.84,
+      "y": 14.86,
+      "img": "icons/broker/broker_passive_melee_attacks_apply_toxin.png",
+      "description": "Melee Critical Strikes infect Enemies with 1 stack(s) of Chem Toxin.",
+      "notes": "Hitting enemies with critical melee attacks applies 1 stack of Chem Toxin; can apply Chem Toxin through Bulwark/Vanguards shields. For details on Chem Toxin, see appendix below."
+    },
+    {
+      "id": "broker_passive_extended_mag",
+      "name": "Ammo Jack",
+      "type": "talent",
+      "x": 0.0,
+      "y": 16.05,
+      "img": "icons/broker/broker_passive_extended_mag.png",
+      "description": "+15% Clip Size, rounded up.",
+      "stats": {
+        "Clip Size %": 15
+      },
+      "notes": "stat buff: clip_size_modifier\n\nIncreases Hive Scum's maximum ammo in clip by 15%, rounds up. For example, Hive Scum with a weapon that has a max clip size of 5 bullets will now have a clip size of 5×1.15=5.75 bullets which is rounded up to 6."
+    },
+    {
+      "id": "broker_passive_low_ammo_regen",
+      "name": "Pickpocket",
+      "type": "talent",
+      "x": 0.83,
+      "y": 16.05,
+      "img": "icons/broker/broker_passive_low_ammo_regen.png",
+      "description": "Killing an Elite or Specialist Enemy with a Melee Attack while Ammo Reserve is below 20% will refill it to 20%.",
+      "notes": "function: Ammo.add_to_reserve\n\nWhile current ammo in reserve is below 20%, killing an elite or special with a melee attack sets the ammo count in reserve to 20% of max ammo; rounds down.\n\nFor example, with a ranged weapon that has a max ammo reserve of 556 bullets, the talent would be able to proc once there are 111 bullets or less in reserve (because 111/556=0.199 is below the threshold of 0.2). Killing an elite or special would then set the ammo count in reserve to 556×0.2=111.2 bullets which is rounded down to 111 bullets."
+    },
+    {
+      "id": "broker_passive_melee_crit_instakill",
+      "name": "Hyper-Critical",
+      "type": "talent",
+      "x": 1.66,
+      "y": 16.05,
+      "img": "icons/broker/broker_passive_melee_crit_instakill.png",
+      "description": "Critical Strikes instantly kill Human Sized Enemies if their current Health is less than 2 times the amount of Damage of the Critical Strike.",
+      "notes": "Hitting 'human-sized' enemies with a critical melee attack kills the target instantly if the target were to be left with an amount of health that was less than the attack's damage dealt.\n\nFor example, dealing 700 damage with a critical melee hit to an enemy who has 1800 current health will not proc an instakill because the enemy's remaining health of 1800-700=1100 is greater than 700. However, dealing 950 damage to an enemy who has 1800 current health will proc the instakill because the remaining health of 1800-950=850 is less than 950.\n\nBreeds that are not considered 'human-sized': Beast of Nurgle, Bulwark, Captains/Twins, Chaos Spawn, Crusher, Daemonhost, Pack Master, Plague Ogryn, Reaper"
+    },
+    {
+      "id": "broker_passive_increased_weakspot_damage",
+      "name": "The Sweet Spot",
+      "type": "talent",
+      "x": 2.49,
+      "y": 16.05,
+      "img": "icons/broker/broker_passive_increased_weakspot_damage.png",
+      "description": "+25% Weakspot Damage.",
+      "stats": {
+        "Weakspot Damage %": 25
+      },
+      "notes": "stat buff: weakspot_damage\n\nIncreases the weakspot damage of melee and ranged attacks (including Boom Bringer projectile hit) by 25%; stacks additively with other finesse damage buffs, and multiplicatively with non-finesse damage buffs and power level buffs."
+    },
+    {
+      "id": "broker_passive_damage_on_reload",
+      "name": "Unload",
+      "type": "talent",
+      "x": 3.32,
+      "y": 16.05,
+      "img": "icons/broker/broker_passive_damage_on_reload.png",
+      "description": "Reloading your Ranged Weapon grants +2% Ranged Damage for 7s. Each 10% of magazine spent during the duration grants +2% additional Ranged Damage.",
+      "notes": "stat buff: ranged_damage\n\nAfter reloading, increases the damage of ranged attacks by 2% immediately, and by an additional 2% for every 10% of max ammo in clip spent within the next 7s; rounds down; can be refreshed during active duration. Can also be procced by the automatic reload from Enhanced Desperado / Desperado. Stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\nFor example, firing a weapon that has 14 max ammo in clip:"
+    },
+    {
+      "id": "broker_passive_melee_damage_carry_over",
+      "name": "Hyper-Violence",
+      "type": "talent",
+      "x": 4.42,
+      "y": 16.05,
+      "img": "icons/broker/broker_passive_melee_damage_carry_over.png",
+      "description": "Kills grants +25% of the difference between the Damage dealt by your attack and the Health of the killed Enemy as Melee Damage for 1s.",
+      "notes": "stat buff: melee_damage_bonus\n\nKilling an enemy with any attack adds a flat damage bonus to subsequent melee attacks for 1s; does not proc on instakills caused by Hyper-Critical and the Haymaker weapon blessing. The flat amount of bonus damage carried over is 25% of the difference between the enemy's health when killed and the attack's damage dealt. The active duration can be refreshed only if the overkill damage amount that is supposed to be carried over to the next melee attack is greater than the overkill damage amount that was carried over on the previous proc.\n\nFor example, killing an enemy who has 300 current health with a melee attack that deals 500 damage results in an overkill damage amount of 500-300=200. A quarter of this overkill damage amount is carried over, so the same melee attack would then deal 500+200×0.25=550 damage. Now, for as long as it is possible to accumulate an"
+    },
+    {
+      "id": "broker_passive_knockback_on_taking_melee_damage",
+      "name": "Street Tough",
+      "type": "talent",
+      "x": 5.25,
+      "y": 16.05,
+      "img": "icons/broker/broker_passive_knockback_on_taking_melee_damage.png",
+      "description": "When taking Melee Damage, knock all nearby Enemies around you backwards and gain +10% Movement Speed for 3s. Can only trigger once every 8s.",
+      "notes": "stat buff: movement_speed\n\nIf not on cooldown, upon being hit by an enemy melee attack or blocking an enemy melee attack, this talent does two things:\n\n(1) Creates a non-damaging explosion at Hive Scum's location; can also proc while Hive Scum is disabled or knocked down. The explosion has a radius of 3m and staggers all enemies except for enemy ogryns and monstrosities; Captain/Twins only without void shield.\n\n(2) Increases movement speed by 10% for 3s; stacks additively with movement speed buff from Fervor (Cartel Special Stimm) and Vulture's Mark, and multiplicatively with sprint speed buff from Enhanced Desperado / Desperado.\n\nNote that this talent does not proc on any melee attack from enemies who have the disabler tag."
+    },
+    {
+      "id": "broker_passive_cleave_on_cleave",
+      "name": "Battering Momentum",
+      "type": "talent",
+      "x": 6.08,
+      "y": 16.05,
+      "img": "icons/broker/broker_passive_cleave_on_cleave.png",
+      "description": "Hitting 3 or more Enemies with a single Melee Attack grants +50% Cleave for your next Melee Attack.",
+      "notes": "stat buffs: \nmax_hit_mass_attack_modifier\nmax_hit_mass_impact_modifier\n\nHitting at least 3 enemies with a melee attack increases the maximum hit mass limit of melee and ranged attacks (including Boom Bringer projectile hit) by 50%, thereby allowing attacks to cleave more enemies; stacks additively with related buffs from Battering Strikes, Pulverising Strikes, and from weapon blessings Devastating Strike, Savage Sweep, and Wrath, and multiplicatively with power level buffs. Once procced, this talent's buff remains active until it is consumed by the next melee or ranged attack. Has no HUD icon currently.\n\nNote that this talent affects both damage cleave and stagger cleave."
+    },
+    {
+      "id": "broker_passive_increased_blitz_ammo",
+      "name": "Extra Pouches",
+      "type": "talent",
+      "x": 7.18,
+      "y": 16.05,
+      "img": "icons/broker/broker_passive_increased_blitz_ammo.png",
+      "description": "+1 Blitz Charges.",
+      "notes": "stat buff: extra_max_amount_of_grenades\n\nAllows Hive Scum to carry 1 more grenade/missile; stacks additively with the 'Enhanced Blitz' difficulty mutator that adds another 2 grenades/missiles to Hive Scum's maximum capacity."
+    },
+    {
+      "id": "broker_passive_blitz_inflicts_toxin",
+      "name": "Pocket Toxin",
+      "type": "talent",
+      "x": 8.01,
+      "y": 16.05,
+      "img": "icons/broker/broker_passive_blitz_inflicts_toxin.png",
+      "description": "Blitz explosions infect Enemies with stacks of Chem Toxin differently, depending on your chosen Blitz.\n\nBlackout: 3 stacks.\nBoom Bringer: 6 stacks.\nChem Grenade: 10 stacks.",
+      "notes": "Applies stacks of Chem Toxin when hitting enemies with the explosions created by:\n\n(1) Blackout / Blinder: 3 stacks to all targets within 3.5m radius\n(2) Boom Bringer: 6 stacks to all targets within 7m radius\n(3) Chem Grenade: 10 stacks to all targets within 4m radius (initial explosion)\n\nFor details on Chem Toxin, see appendix below."
+    },
+    {
+      "id": "broker_passive_toxin_spread_on_kills",
+      "name": "Splash Damage",
+      "type": "talent",
+      "x": 8.84,
+      "y": 16.05,
+      "img": "icons/broker/broker_passive_toxin_spread_on_kills.png",
+      "description": "Killing an Elite Enemy with a Melee Attack infects up to 10 enemies within 4m of the target with 2 stacks of Chem Toxin.",
+      "notes": "Killing an elite with a melee attack applies 2 stacks of Chem Toxin to up to 10 enemies within a 4m radius of the killed elite; can apply up to 2 stacks max on a target. For details on Chem Toxin, see appendix below."
+    },
+    {
+      "id": "broker_passive_replenish_toughness_while_toxined_enemies_in_proximity",
+      "name": "Toxic Renewal",
+      "type": "talent",
+      "x": 9.67,
+      "y": 16.05,
+      "img": "icons/broker/broker_passive_replenish_toughness_while_toxined_enemies_in_proximity.png",
+      "description": "Replenish 1% Toughness every 1s for each Chem Toxin infected Enemy within 15m, up to a maximum of 10 Enemies.",
+      "notes": "function: recover_percentage_toughness\n\nFor every single enemy who is affected by Chem Toxin within 15m to Hive Scum, replenishes 1% of maximum toughness per second; checks every 0.2s for toxined enemies. This effect is capped at 10% of maximum toughness per second (i.e. 10 enemies in range).\n\nThe toughness replenishment is inactive while Hive Scum is knocked down. Does not interact with coherency toughness regeneration. The effectiveness of this talent's toughness replenishment is affected by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "broker_passive_damage_after_toxined_enemies",
+      "name": "Toxin Mania",
+      "type": "talent",
+      "x": 10.5,
+      "y": 16.05,
+      "img": "icons/broker/broker_passive_damage_after_toxined_enemies.png",
+      "description": "+5% Base Damage for each Chem Toxin infected enemy nearby. Up to +15%.",
+      "notes": "stat buff: damage\n\nBased on the number of enemies who are affected by Chem Toxin within 12.5m of Hive Scum, increases any damage by up to 15%; stacks additively with other damage buffs, and multiplicatively with power level buffs. Checks every 0.2s for toxined enemies in range. Since each toxined enemy increases damage by 5%, the maximum buff value of 15% is granted when at least 3 toxined enemies are in range."
+    },
+    {
+      "id": "broker_passive_increased_ranged_dodges",
+      "name": "Moving Target",
+      "type": "talent",
+      "x": 0.83,
+      "y": 17.24,
+      "img": "icons/broker/broker_passive_increased_ranged_dodges.png",
+      "description": "Gain +1 Effective Dodges while wielding your Ranged Weapon.",
+      "notes": "stat buff: extra_consecutive_dodges\n\nWhile the ranged weapon is wielded, adds one effective dodge; the total amount of effective dodges a character can perform varies depending on the dodge template of the currently wielded weapon or item."
+    },
+    {
+      "id": "broker_passive_crit_grants_damage",
+      "name": "Channelled Devastation",
+      "type": "talent",
+      "x": 2.49,
+      "y": 17.24,
+      "img": "icons/broker/broker_passive_crit_grants_damage.png",
+      "description": "Each 1% of your current Critical Hit Chance grants a stack of +0.5% Melee Damage.\n\nStacks 30 times (up to +15% Melee Damage).",
+      "stats": {
+        "Melee Damage %": 0.5
+      },
+      "notes": "stat buff: melee_damage\n\nEvery percent of current crit chance generates stacks (up to 30); stack calculation rounds up, so for example, having 15.5% crit chance would grant 16 stacks. Properly accounts for crit chance granted by Hive Scum's base template, talents, Cartel Special Stimm, weapon perks, weapons' handling templates, and weapon blessings.\n\nPer stack, increases the damage of melee attacks by 0.5% (up to +15%); stacks additively with other related damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "broker_passive_toxin_infected_enemies_take_increased_damage",
+      "name": "Virulent Strain",
+      "type": "talent",
+      "x": 8.01,
+      "y": 17.24,
+      "img": "icons/broker/broker_passive_toxin_infected_enemies_take_increased_damage.png",
+      "description": "When infecting an Enemy with Chem Toxin, increase their damage taken by +10% from all sources for 5s.",
+      "notes": "stat buff: damage_taken_modifier\n\nAny of Hive Scum's attacks that apply a stack of Chem Toxin to enemies also apply a debuff to enemies that increases all their damage taken by 10% for 5s; can be refreshed during active duration. Does not stack with the same debuff from another Hive Scum. Stacks additively with damage taken debuffs from Arbitrator's Target the Weak, Ogryn's Hard Knocks, Soften Them Up, and Pickaxe (weapon special), and Skitarius' Artificer Servo-Skull / Servo-Skull; and multiplicatively with other damage taken debuffs, with damage buffs, and with power level buffs."
+    },
+    {
+      "id": "broker_passive_reduced_damage_by_toxined",
+      "name": "Targeted Toxin",
+      "type": "talent",
+      "x": 9.67,
+      "y": 17.24,
+      "img": "icons/broker/broker_passive_reduced_damage_by_toxined.png",
+      "description": "Enemies you infect with Chem Toxin deal -15% Damage. Monstrosities instead deal -30%.",
+      "notes": "Any of Hive Scum's attacks that apply a stack of Chem Toxin to enemies also apply a debuff to enemies that reduces the damage of all their attacks against toughness and health by 15%. Against enemies who have the monster or the captain / cultist_captain tag, a different debuff is applied that reduces the damage of all their attacks against toughness and health by 30%. Either debuff lasts for as long as there are Chem Toxin stacks on the enemy. The debuffs do not stack with the same debuffs from another Hive Scum.\n\nBreeds with the monster or the captain / cultist_captain tag: Beast of Nurgle, Chaos Spawn, Daemonhost, Dreg Captain, Pack Master, Plague Ogryn, Prophet of Decay, Scab Captain, Twins"
+    },
+    {
+      "id": "broker_keystone_vultures_mark_on_kill",
+      "name": "Vulture's Mark",
+      "type": "keystone",
+      "x": 1.66,
+      "y": 17.24,
+      "img": "icons/broker/broker_keystone_vultures_mark_on_kill.png",
+      "exclusiveGroup": "keystone_1",
+      "description": "Killing a Special or Elite enemy with a ranged weapon grants you a stack of Vulture's Mark for 8s (Stacks 3 times).\n\nEach stack grants +5% Ranged Damage, +5% Ranged Critical Strike Chance, and +5% Movement Speed.\n\nWhile at max stacks, Special and Elite Ranged Kills restore 15% Toughness to you and Allies in Coherency.",
+      "notes": "stat buffs: \nranged_damage\nranged_critical_strike_chance\nmovement_speed\n\nfunction: recover_percentage_toughness\n\nKilling an elite or special at any distance with a ranged attack (including Boom Bringer projectile hit) or killing an elite or special who is within 12.5m to Hive Scum with the Needle Pistol dart DoT (excluding kills caused by the DoT from Needle Pistol Mk II toxin explosion) grants stacks (up to 3); stacks last for 8s and can be refreshed during active duration. \n\nPer stack, does three things:\n\n(1) Increases the damage of ranged attacks by 5% (up to +15%); stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\n(2) Grants 5% additional crit chance to ranged attacks (up to +15%); stacks additively with other sources of crit chance.\n\n(3) Increases movement speed by 5% (up to +15%); stacks additively with movement speed buff from Fervor (Cartel"
+    },
+    {
+      "id": "broker_keystone_adrenaline_junkie",
+      "name": "Adrenaline Frenzy",
+      "type": "keystone",
+      "x": 5.25,
+      "y": 17.24,
+      "img": "icons/broker/broker_keystone_adrenaline_junkie.png",
+      "exclusiveGroup": "keystone_1",
+      "description": "Melee Hits grants you a stack of Adrenaline. Critical Melee Hits grants +1 additional Stack. Not gaining a stack within 2s will remove a stack instead.\n\nAt 30 Stacks, remove all stacks of Adrenaline and gain Adrenaline Frenzy.\n\nAdrenaline Frenzy grants +10% Attack Speed and +25% Melee Damage, lasting 10s.",
+      "notes": "stat buffs: \nmelee_attack_speed\nmelee_damage\n\nHitting an enemy with a melee attack grants stacks of Adrenaline (up to 30); can generate multiple stacks per swing when cleaving. Critical melee attacks generate 1 additional stack per enemy hit. These Adrenaline stacks last for 2s and are dropped one by one. When 30 stacks of Adrenaline have been reached, all stacks are dropped at once and Adrenaline Frenzy is granted for 10s; can be refreshed during active duration.\n\nNote that revved up attacks from chain weapons generate stacks only on the initial hit, the individual sawing damage ticks do not generate stacks.\n\nAdrenaline Frenzy:\n\n(1) Increases melee weapon attack animation speed by 10%; stacks additively with other attack speed buffs.\n\n(2) Increases the damage of melee attacks by 25%; stacks additively with other related damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "broker_keystone_chemical_dependency",
+      "name": "Chemical Dependency",
+      "type": "keystone",
+      "x": 8.84,
+      "y": 17.24,
+      "img": "icons/broker/broker_keystone_chemical_dependency.png",
+      "exclusiveGroup": "keystone_1",
+      "description": "Using a Stimm grants you a stack of Dependency for 90s.\n\nFor each stack, gain +10% Ability Cooldown Reduction.\n\nUp to 3 Max Stacks. Stacks decay one at a time.",
+      "notes": "stat buff: combat_ability_resource_regen_modifier\n\nUsing any stimm (Hive Scum's Cartel Special Stimm, Celerity Stimm, Combat Stimm, Concentration Stimm, Med Stimm) on self or on an ally grants stacks of Dependency (up to 3). Activating Stimm Supply also grants stacks if it consumes a regular stimm or as long as the Cartel Special Stimm is equipped. Stacks last for 90s, can be refreshed during active duration, and are dropped one by one.\n\nPer Dependency stack, increases Hive Scum's base combat ability cooldown regen rate of 1s per second by 10% (up to +30%); stacks additively with itself and with the related cooldown regen effect from Kalma, Hypex, Klay (Cartel Special Stimm), and curio stat Combat Ability Regeneration."
+    },
+    {
+      "id": "broker_passive_longer_dodges",
+      "name": "Alley Rat",
+      "type": "keystone_mod",
+      "x": 4.7,
+      "y": 7.43,
+      "img": "icons/broker/broker_passive_longer_dodges.png",
+      "exclusiveGroup": "dodge_upgrade",
+      "description": "+50% Dodge Distance.",
+      "notes": "stat buff: dodge_distance_modifier\n\nIncreases dodge distance by 50%; stacks additively with related buff from Fervor (Cartel Special Stimm). The effective distance a dodge can move a character depends on the dodge template of the currently wielded weapon or item."
+    },
+    {
+      "id": "broker_passive_improved_dodges",
+      "name": "Nimble",
+      "type": "keystone_mod",
+      "x": 5.8,
+      "y": 7.43,
+      "img": "icons/broker/broker_passive_improved_dodges.png",
+      "exclusiveGroup": "dodge_upgrade",
+      "description": "Dodge Speed is increased by +25%, and time considered Dodging by +0.15s.",
+      "notes": "stat buffs: \ndodge_speed_multiplier\ndodge_linger_time\n\nThis talent modifies dodges in two ways:\n\n(1) Increases dodge speed by 25%; stacks multiplicatively with related buff from Fervor (Cartel Special Stimm). This modifies the velocity during dodge.\n\n(2) Adds a flat 0.15s bonus to Hive Scum's base dodge linger times thereby increasing them to 0.4s against melee attacks and to 0.15s against ranged attacks respectively. 'Dodge linger time' refers to the time window in which Hive Scum is still considered to be in is_dodging state against a melee or ranged attack after a dodge has technically ended."
+    },
+    {
+      "id": "broker_keystone_adrenaline_junkie_sub_1",
+      "name": "Adrenaline Assassin",
+      "type": "keystone_mod",
+      "x": 4.42,
+      "y": 17.24,
+      "img": "icons/broker/broker_keystone_adrenaline_junkie_sub_1.png",
+      "requiresAll": [
+        "broker_keystone_adrenaline_junkie"
+      ],
+      "description": "Weakspot Hits now grants +2 additional stack of Adrenaline. Regular Melee Hits grants none.",
+      "notes": "Enables melee weakspot hits to generate 3 stacks of Adrenaline per enemy hit (instead of just 1). Prevents non-weakspot melee hits from generating stacks of Adrenaline; non-weakspot melee hits that are critical still generate 2 stacks."
+    },
+    {
+      "id": "broker_keystone_adrenaline_junkie_sub_2",
+      "name": "Adrenaline Smiter",
+      "type": "keystone_mod",
+      "x": 6.08,
+      "y": 17.24,
+      "img": "icons/broker/broker_keystone_adrenaline_junkie_sub_2.png",
+      "requiresAll": [
+        "broker_keystone_adrenaline_junkie"
+      ],
+      "description": "Killing Blows now grants +4 additional stacks of Adrenaline. Elite Killing Blows grants +10 additional stacks. Non-Killing Blows grants none.",
+      "notes": "Enables melee kills to generate 5 stacks of Adrenaline per enemy killed; generates 15 stacks of Adrenaline per elite killed. If the attack is critical, generates 1 additional stack of Adrenaline per enemy killed. Prevents any melee attack that does not kill a target from generating stacks of Adrenaline."
+    },
+    {
+      "id": "broker_keystone_vultures_mark_aoe_stagger",
+      "name": "Vulture's Push",
+      "type": "keystone_mod",
+      "x": 0.83,
+      "y": 18.13,
+      "img": "icons/broker/broker_keystone_vultures_mark_aoe_stagger.png",
+      "requiresAll": [
+        "broker_keystone_vultures_mark_on_kill"
+      ],
+      "description": "Killing Elite or Special enemies with Ranged Attacks knocks all enemies around you backwards.",
+      "notes": "Killing an elite or special with a ranged attack (including Boom Bringer projectile hit, excluding DoTs) creates a non-damaging explosion at Hive Scum's location. The explosion has a radius of 3m and staggers barely anything."
+    },
+    {
+      "id": "broker_keystone_vultures_mark_increased_duration",
+      "name": "Patient Hunter",
+      "type": "keystone_mod",
+      "x": 2.49,
+      "y": 18.13,
+      "img": "icons/broker/broker_keystone_vultures_mark_increased_duration.png",
+      "requiresAll": [
+        "broker_keystone_vultures_mark_on_kill"
+      ],
+      "description": "Duration of Vulture's Mark is extended to 12s.",
+      "notes": "Increases the 8s base duration of Vulture's Mark stacks to 12s."
+    },
+    {
+      "id": "broker_keystone_adrenaline_junkie_sub_3",
+      "name": "Stoked Rage",
+      "type": "keystone_mod",
+      "x": 4.42,
+      "y": 18.13,
+      "img": "icons/broker/broker_keystone_adrenaline_junkie_sub_3.png",
+      "requiresAll": [
+        "broker_keystone_adrenaline_junkie"
+      ],
+      "description": "Increase the duration of Adrenaline Frenzy to 20s.",
+      "notes": "Increases the 10s base duration of Adrenaline Frenzy to 20s."
+    },
+    {
+      "id": "broker_keystone_adrenaline_junkie_sub_4",
+      "name": "Uncontrolled Aggression",
+      "type": "keystone_mod",
+      "x": 6.08,
+      "y": 18.13,
+      "img": "icons/broker/broker_keystone_adrenaline_junkie_sub_4.png",
+      "requiresAll": [
+        "broker_keystone_adrenaline_junkie"
+      ],
+      "description": "Increase the duration of Adrenaline to 4s.",
+      "notes": "Increases the 2s base duration of Adrenaline stacks to 4s."
+    },
+    {
+      "id": "broker_keystone_chemical_dependency_sub_1",
+      "name": "Chem Enhanced",
+      "type": "keystone_mod",
+      "x": 8.01,
+      "y": 18.13,
+      "img": "icons/broker/broker_keystone_chemical_dependency_sub_1.png",
+      "requiresAll": [
+        "broker_keystone_chemical_dependency"
+      ],
+      "description": "Each stack of Dependency additionally grants +5% Critical Hit Chance.",
+      "notes": "stat buff: critical_strike_chance\n\nPer Dependency stack, grants 5% additional crit chance to melee and ranged attacks (up to +15% or up to +20% with Maxed Out Chems); stacks additively with other sources of crit chance."
+    },
+    {
+      "id": "broker_keystone_chemical_dependency_sub_3",
+      "name": "Maxed Out Chems",
+      "type": "keystone_mod",
+      "x": 9.67,
+      "y": 18.13,
+      "img": "icons/broker/broker_keystone_chemical_dependency_sub_3.png",
+      "requiresAll": [
+        "broker_keystone_chemical_dependency"
+      ],
+      "description": "Each stack of Dependency now instead lasts for 60s, but Max Stacks are increased to 4.",
+      "notes": "Reduces the 90s base duration of Dependency stacks to 60s and lets Hive Scum generate up to 4 Dependency stacks instead of 3."
+    },
+    {
+      "id": "broker_keystone_vultures_mark_dodge_on_ranged_crit",
+      "name": "Vulture's Dodge",
+      "type": "keystone_mod",
+      "x": 1.66,
+      "y": 18.42,
+      "img": "icons/broker/broker_keystone_vultures_mark_dodge_on_ranged_crit.png",
+      "requiresAll": [
+        "broker_keystone_vultures_mark_on_kill"
+      ],
+      "description": "Ranged Critical Strikes makes you count as Dodging against all Attacks for 1s.",
+      "notes": "buff keywords: \ncount_as_dodge_vs_melee\ncount_as_dodge_vs_ranged\n\nCritical hits with ranged attacks put Hive Scum into is_dodging state against enemy melee and ranged attacks for 1s; can be refreshed during active duration. If proccing this dodge effect is timed accordingly, it is able to also trigger weapon blessings and talents that proc on_successful_dodge like Float Like a Butterfly, Quick and Deadly, and Regained Posture"
+    },
+    {
+      "id": "broker_keystone_adrenaline_junkie_sub_5",
+      "name": "Adrenaline Unbound",
+      "type": "keystone_mod",
+      "x": 5.25,
+      "y": 18.42,
+      "img": "icons/broker/broker_keystone_adrenaline_junkie_sub_5.png",
+      "requiresAll": [
+        "broker_keystone_adrenaline_junkie"
+      ],
+      "description": "While Adrenaline Frenzy is active, you replenish 5% Toughness each second.",
+      "notes": "function: recover_percentage_toughness\n\nEvery second, replenishes 5% of maximum toughness during Adrenaline Frenzy's active duration. The effectiveness of this toughness replenishment is affected by Barrage (Cartel Special Stimm) and by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "broker_keystone_chemical_dependency_sub_2",
+      "name": "Chem Fortified",
+      "type": "keystone_mod",
+      "x": 8.84,
+      "y": 18.42,
+      "img": "icons/broker/broker_keystone_chemical_dependency_sub_2.png",
+      "requiresAll": [
+        "broker_keystone_chemical_dependency"
+      ],
+      "description": "Using a Stimm replenishes 50% Toughness. Additionally, each stack of Dependency grants +5% Toughness Damage Reduction.",
+      "notes": "stat buff: toughness_damage_taken_multiplier\n\nfunction: recover_percentage_toughness\n\nThis talent does two things:\n\n(1) Per Dependency stack, grants 5% toughness damage reduction; the buff stacks multiplicatively with itself, up to 14.26% at 3 stacks (1-0.95³=0.1426) or with Maxed Out Chems up to 18.54% at 4 stacks (1-0.95⁴=0.1854), and with other damage reduction buffs.\n\n(2) Using any stimm (Hive Scum's Cartel Special Stimm, Celerity Stimm, Combat Stimm, Concentration Stimm, Med Stimm) replenishes 50% of maximum toughness. Procs in addition to Barrage and Regain (Cartel Special Stimm). The effectiveness of this toughness replenishment is not affected by Barrage and is affected by certain player debuffs like toxic gas."
+    }
+  ],
+  "edges": [
+    [
+      "base_crit_chance_node_buff_low_1",
+      "base_melee_damage_node_buff_medium_1"
+    ],
+    [
+      "base_crit_chance_node_buff_low_1",
+      "broker_ability_focus_improved"
+    ],
+    [
+      "base_crit_chance_node_buff_low_1",
+      "broker_passive_damage_on_reload"
+    ],
+    [
+      "base_crit_chance_node_buff_low_1",
+      "broker_passive_extended_mag"
+    ],
+    [
+      "base_crit_chance_node_buff_low_1",
+      "broker_passive_stamina_grants_atk_speed"
+    ],
+    [
+      "base_melee_damage_node_buff_medium_1",
+      "base_toxin_power_boost_1"
+    ],
+    [
+      "base_melee_damage_node_buff_medium_1",
+      "broker_ability_focus_improved"
+    ],
+    [
+      "base_melee_damage_node_buff_medium_1",
+      "broker_ability_punk_rage"
+    ],
+    [
+      "base_melee_damage_node_buff_medium_1",
+      "broker_ability_stimm_field"
+    ],
+    [
+      "base_melee_damage_node_buff_medium_1",
+      "broker_passive_damage_vs_elites_monsters"
+    ],
+    [
+      "base_melee_damage_node_buff_medium_1",
+      "broker_passive_damage_vs_heavy_staggered"
+    ],
+    [
+      "base_melee_damage_node_buff_medium_1",
+      "broker_passive_dr_damage_tradeoff_on_stamina"
+    ],
+    [
+      "base_melee_damage_node_buff_medium_1",
+      "broker_passive_melee_cleave_on_melee_kill"
+    ],
+    [
+      "base_toughness_node_buff_medium_1",
+      "broker_blitz_flash_grenade_improved"
+    ],
+    [
+      "base_toughness_node_buff_medium_1",
+      "broker_blitz_missile_launcher"
+    ],
+    [
+      "base_toughness_node_buff_medium_1",
+      "broker_blitz_tox_grenade"
+    ],
+    [
+      "base_toughness_node_buff_medium_1",
+      "broker_passive_ninja_grants_crit_chance"
+    ],
+    [
+      "base_toughness_node_buff_medium_1",
+      "broker_passive_reduce_swap_time"
+    ],
+    [
+      "base_toughness_node_buff_medium_1",
+      "broker_passive_reduced_toughness_damage_during_reload"
+    ],
+    [
+      "base_toughness_node_buff_medium_1",
+      "broker_passive_reload_speed_on_close_kill"
+    ],
+    [
+      "base_toughness_node_buff_medium_1",
+      "broker_passive_stun_immunity_on_toughness_broken"
+    ],
+    [
+      "base_toxin_power_boost_1",
+      "broker_ability_stimm_field"
+    ],
+    [
+      "base_toxin_power_boost_1",
+      "broker_passive_damage_after_toxined_enemies"
+    ],
+    [
+      "base_toxin_power_boost_1",
+      "broker_passive_increased_blitz_ammo"
+    ],
+    [
+      "base_toxin_power_boost_1",
+      "broker_passive_melee_attacks_apply_toxin"
+    ],
+    [
+      "broker_ability_focus_improved",
+      "broker_ability_focus_sub_2"
+    ],
+    [
+      "broker_ability_focus_improved",
+      "broker_ability_focus_sub_3"
+    ],
+    [
+      "broker_ability_focus_improved",
+      "broker_passive_stimm_increased_duration"
+    ],
+    [
+      "broker_ability_punk_rage",
+      "broker_ability_punk_rage_sub_1"
+    ],
+    [
+      "broker_ability_punk_rage",
+      "broker_ability_punk_rage_sub_2"
+    ],
+    [
+      "broker_ability_punk_rage",
+      "broker_ability_punk_rage_sub_3"
+    ],
+    [
+      "broker_ability_punk_rage",
+      "broker_ability_punk_rage_sub_4"
+    ],
+    [
+      "broker_ability_punk_rage",
+      "broker_passive_stimm_cleanse_on_kill"
+    ],
+    [
+      "broker_ability_punk_rage",
+      "broker_passive_stimm_increased_duration"
+    ],
+    [
+      "broker_ability_stimm_field",
+      "broker_ability_stimm_field_sub_1"
+    ],
+    [
+      "broker_ability_stimm_field",
+      "broker_ability_stimm_field_sub_2"
+    ],
+    [
+      "broker_ability_stimm_field",
+      "broker_ability_stimm_field_sub_3"
+    ],
+    [
+      "broker_ability_stimm_field",
+      "broker_passive_stimm_cleanse_on_kill"
+    ],
+    [
+      "broker_aura_gunslinger_improved",
+      "broker_passive_ramping_backstabs"
+    ],
+    [
+      "broker_aura_gunslinger_improved",
+      "broker_passive_stimm_cd_on_kill"
+    ],
+    [
+      "broker_aura_gunslinger_improved",
+      "broker_passive_stimm_increased_duration"
+    ],
+    [
+      "broker_blitz_flash_grenade_improved",
+      "broker_passive_reload_speed_on_close_kill"
+    ],
+    [
+      "broker_blitz_flash_grenade_improved",
+      "broker_passive_replenish_toughness_on_ranged_toughness_damage"
+    ],
+    [
+      "broker_blitz_flash_grenade_improved",
+      "broker_passive_stamina_on_successful_dodge"
+    ],
+    [
+      "broker_blitz_missile_launcher",
+      "broker_passive_replenish_toughness_on_ranged_toughness_damage"
+    ],
+    [
+      "broker_blitz_tox_grenade",
+      "broker_passive_dodge_melee_on_slide"
+    ],
+    [
+      "broker_blitz_tox_grenade",
+      "broker_passive_ninja_grants_crit_chance"
+    ],
+    [
+      "broker_blitz_tox_grenade",
+      "broker_passive_replenish_toughness_on_ranged_toughness_damage"
+    ],
+    [
+      "broker_coherency_anarchist",
+      "broker_passive_improved_dodges_at_full_stamina"
+    ],
+    [
+      "broker_coherency_anarchist",
+      "broker_passive_stimm_cd_on_kill"
+    ],
+    [
+      "broker_coherency_anarchist",
+      "broker_passive_stimm_cleanse_on_kill"
+    ],
+    [
+      "broker_coherency_melee_damage",
+      "broker_passive_stimm_cd_on_kill"
+    ],
+    [
+      "broker_coherency_melee_damage",
+      "broker_passive_stimm_cleanse_on_kill"
+    ],
+    [
+      "broker_coherency_melee_damage",
+      "broker_passive_stimm_increased_duration"
+    ],
+    [
+      "broker_keystone_adrenaline_junkie",
+      "broker_keystone_adrenaline_junkie_sub_1"
+    ],
+    [
+      "broker_keystone_adrenaline_junkie",
+      "broker_keystone_adrenaline_junkie_sub_2"
+    ],
+    [
+      "broker_keystone_adrenaline_junkie",
+      "broker_keystone_adrenaline_junkie_sub_3"
+    ],
+    [
+      "broker_keystone_adrenaline_junkie",
+      "broker_keystone_adrenaline_junkie_sub_4"
+    ],
+    [
+      "broker_keystone_adrenaline_junkie",
+      "broker_keystone_adrenaline_junkie_sub_5"
+    ],
+    [
+      "broker_keystone_adrenaline_junkie",
+      "broker_passive_cleave_on_cleave"
+    ],
+    [
+      "broker_keystone_adrenaline_junkie",
+      "broker_passive_knockback_on_taking_melee_damage"
+    ],
+    [
+      "broker_keystone_adrenaline_junkie",
+      "broker_passive_melee_damage_carry_over"
+    ],
+    [
+      "broker_keystone_chemical_dependency",
+      "broker_keystone_chemical_dependency_sub_1"
+    ],
+    [
+      "broker_keystone_chemical_dependency",
+      "broker_keystone_chemical_dependency_sub_2"
+    ],
+    [
+      "broker_keystone_chemical_dependency",
+      "broker_keystone_chemical_dependency_sub_3"
+    ],
+    [
+      "broker_keystone_chemical_dependency",
+      "broker_passive_blitz_inflicts_toxin"
+    ],
+    [
+      "broker_keystone_chemical_dependency",
+      "broker_passive_reduced_damage_by_toxined"
+    ],
+    [
+      "broker_keystone_chemical_dependency",
+      "broker_passive_replenish_toughness_while_toxined_enemies_in_proximity"
+    ],
+    [
+      "broker_keystone_chemical_dependency",
+      "broker_passive_toxin_infected_enemies_take_increased_damage"
+    ],
+    [
+      "broker_keystone_chemical_dependency",
+      "broker_passive_toxin_spread_on_kills"
+    ],
+    [
+      "broker_keystone_vultures_mark_aoe_stagger",
+      "broker_keystone_vultures_mark_on_kill"
+    ],
+    [
+      "broker_keystone_vultures_mark_dodge_on_ranged_crit",
+      "broker_keystone_vultures_mark_on_kill"
+    ],
+    [
+      "broker_keystone_vultures_mark_increased_duration",
+      "broker_keystone_vultures_mark_on_kill"
+    ],
+    [
+      "broker_keystone_vultures_mark_on_kill",
+      "broker_passive_crit_grants_damage"
+    ],
+    [
+      "broker_keystone_vultures_mark_on_kill",
+      "broker_passive_increased_ranged_dodges"
+    ],
+    [
+      "broker_keystone_vultures_mark_on_kill",
+      "broker_passive_increased_weakspot_damage"
+    ],
+    [
+      "broker_keystone_vultures_mark_on_kill",
+      "broker_passive_low_ammo_regen"
+    ],
+    [
+      "broker_keystone_vultures_mark_on_kill",
+      "broker_passive_melee_crit_instakill"
+    ],
+    [
+      "broker_passive_blitz_inflicts_toxin",
+      "broker_passive_increased_blitz_ammo"
+    ],
+    [
+      "broker_passive_blitz_inflicts_toxin",
+      "broker_passive_melee_attacks_apply_toxin"
+    ],
+    [
+      "broker_passive_blitz_inflicts_toxin",
+      "broker_passive_toxin_infected_enemies_take_increased_damage"
+    ],
+    [
+      "broker_passive_blitz_inflicts_toxin",
+      "broker_passive_toxin_spread_on_kills"
+    ],
+    [
+      "broker_passive_cleave_on_cleave",
+      "broker_passive_damage_vs_heavy_staggered"
+    ],
+    [
+      "broker_passive_cleave_on_cleave",
+      "broker_passive_knockback_on_taking_melee_damage"
+    ],
+    [
+      "broker_passive_cleave_on_cleave",
+      "broker_passive_melee_cleave_on_melee_kill"
+    ],
+    [
+      "broker_passive_close_range_damage_on_dodge",
+      "broker_passive_stun_immunity_on_toughness_broken"
+    ],
+    [
+      "broker_passive_close_range_damage_on_dodge",
+      "start"
+    ],
+    [
+      "broker_passive_close_ranged_damage",
+      "broker_passive_reduced_toughness_damage_during_reload"
+    ],
+    [
+      "broker_passive_close_ranged_damage",
+      "broker_passive_reload_speed_on_close_kill"
+    ],
+    [
+      "broker_passive_close_ranged_damage",
+      "start"
+    ],
+    [
+      "broker_passive_crit_grants_damage",
+      "broker_passive_damage_on_reload"
+    ],
+    [
+      "broker_passive_crit_grants_damage",
+      "broker_passive_increased_weakspot_damage"
+    ],
+    [
+      "broker_passive_damage_after_toxined_enemies",
+      "broker_passive_reduced_damage_by_toxined"
+    ],
+    [
+      "broker_passive_damage_after_toxined_enemies",
+      "broker_passive_replenish_toughness_while_toxined_enemies_in_proximity"
+    ],
+    [
+      "broker_passive_damage_on_reload",
+      "broker_passive_increased_weakspot_damage"
+    ],
+    [
+      "broker_passive_damage_vs_elites_monsters",
+      "broker_passive_melee_damage_carry_over"
+    ],
+    [
+      "broker_passive_damage_vs_heavy_staggered",
+      "broker_passive_knockback_on_taking_melee_damage"
+    ],
+    [
+      "broker_passive_dodge_melee_on_slide",
+      "broker_passive_improved_dodges"
+    ],
+    [
+      "broker_passive_dodge_melee_on_slide",
+      "broker_passive_improved_dodges_at_full_stamina"
+    ],
+    [
+      "broker_passive_dodge_melee_on_slide",
+      "broker_passive_replenish_toughness_on_ranged_toughness_damage"
+    ],
+    [
+      "broker_passive_dr_damage_tradeoff_on_stamina",
+      "broker_passive_knockback_on_taking_melee_damage"
+    ],
+    [
+      "broker_passive_dr_damage_tradeoff_on_stamina",
+      "broker_passive_melee_damage_carry_over"
+    ],
+    [
+      "broker_passive_extended_mag",
+      "broker_passive_increased_ranged_dodges"
+    ],
+    [
+      "broker_passive_extended_mag",
+      "broker_passive_low_ammo_regen"
+    ],
+    [
+      "broker_passive_first_target_damage",
+      "broker_passive_ninja_grants_crit_chance"
+    ],
+    [
+      "broker_passive_first_target_damage",
+      "broker_passive_reduce_swap_time"
+    ],
+    [
+      "broker_passive_first_target_damage",
+      "start"
+    ],
+    [
+      "broker_passive_improved_dodges",
+      "broker_passive_improved_dodges_at_full_stamina"
+    ],
+    [
+      "broker_passive_improved_dodges",
+      "broker_passive_replenish_toughness_on_ranged_toughness_damage"
+    ],
+    [
+      "broker_passive_improved_dodges",
+      "broker_passive_stimm_cd_on_kill"
+    ],
+    [
+      "broker_passive_improved_dodges_at_full_stamina",
+      "broker_passive_stimm_cd_on_kill"
+    ],
+    [
+      "broker_passive_increased_blitz_ammo",
+      "broker_passive_toxin_infected_enemies_take_increased_damage"
+    ],
+    [
+      "broker_passive_increased_ranged_dodges",
+      "broker_passive_low_ammo_regen"
+    ],
+    [
+      "broker_passive_increased_weakspot_damage",
+      "broker_passive_melee_crit_instakill"
+    ],
+    [
+      "broker_passive_increased_weakspot_damage",
+      "broker_passive_stamina_grants_atk_speed"
+    ],
+    [
+      "broker_passive_knockback_on_taking_melee_damage",
+      "broker_passive_melee_damage_carry_over"
+    ],
+    [
+      "broker_passive_longer_dodges",
+      "broker_passive_ramping_backstabs"
+    ],
+    [
+      "broker_passive_longer_dodges",
+      "broker_passive_replenish_toughness_on_ranged_toughness_damage"
+    ],
+    [
+      "broker_passive_longer_dodges",
+      "broker_passive_stamina_on_successful_dodge"
+    ],
+    [
+      "broker_passive_longer_dodges",
+      "broker_passive_stimm_cd_on_kill"
+    ],
+    [
+      "broker_passive_low_ammo_regen",
+      "broker_passive_melee_crit_instakill"
+    ],
+    [
+      "broker_passive_low_ammo_regen",
+      "broker_passive_stamina_grants_atk_speed"
+    ],
+    [
+      "broker_passive_melee_attacks_apply_toxin",
+      "broker_passive_replenish_toughness_while_toxined_enemies_in_proximity"
+    ],
+    [
+      "broker_passive_melee_attacks_apply_toxin",
+      "broker_passive_toxin_spread_on_kills"
+    ],
+    [
+      "broker_passive_melee_crit_instakill",
+      "broker_passive_stamina_grants_atk_speed"
+    ],
+    [
+      "broker_passive_ninja_grants_crit_chance",
+      "broker_passive_reduce_swap_time"
+    ],
+    [
+      "broker_passive_ramping_backstabs",
+      "broker_passive_stamina_on_successful_dodge"
+    ],
+    [
+      "broker_passive_ramping_backstabs",
+      "broker_passive_stimm_cd_on_kill"
+    ],
+    [
+      "broker_passive_reduce_swap_time",
+      "broker_passive_restore_toughness_on_weakspot_kill"
+    ],
+    [
+      "broker_passive_reduce_swap_time",
+      "broker_passive_stun_immunity_on_toughness_broken"
+    ],
+    [
+      "broker_passive_reduced_damage_by_toxined",
+      "broker_passive_replenish_toughness_while_toxined_enemies_in_proximity"
+    ],
+    [
+      "broker_passive_reduced_toughness_damage_during_reload",
+      "broker_passive_reload_speed_on_close_kill"
+    ],
+    [
+      "broker_passive_reduced_toughness_damage_during_reload",
+      "broker_passive_restore_toughness_on_close_ranged_kill"
+    ],
+    [
+      "broker_passive_reduced_toughness_damage_during_reload",
+      "broker_passive_stun_immunity_on_toughness_broken"
+    ],
+    [
+      "broker_passive_replenish_toughness_on_ranged_toughness_damage",
+      "broker_passive_stamina_on_successful_dodge"
+    ],
+    [
+      "broker_passive_replenish_toughness_on_ranged_toughness_damage",
+      "broker_passive_stimm_cd_on_kill"
+    ],
+    [
+      "broker_passive_replenish_toughness_while_toxined_enemies_in_proximity",
+      "broker_passive_toxin_spread_on_kills"
+    ],
+    [
+      "broker_passive_restore_toughness_on_close_ranged_kill",
+      "broker_passive_stun_immunity_on_toughness_broken"
+    ],
+    [
+      "broker_passive_restore_toughness_on_close_ranged_kill",
+      "start"
+    ],
+    [
+      "broker_passive_restore_toughness_on_weakspot_kill",
+      "broker_passive_stun_immunity_on_toughness_broken"
+    ],
+    [
+      "broker_passive_restore_toughness_on_weakspot_kill",
+      "start"
+    ],
+    [
+      "broker_passive_stimm_cleanse_on_kill",
+      "broker_passive_stimm_increased_duration"
+    ]
+  ]
+}

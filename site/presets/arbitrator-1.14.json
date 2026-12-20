@@ -1,0 +1,1609 @@
+{
+  "title": "Darktide — Arbitrator",
+  "subtitle": "Synced from adamant_tree.lua (layout v19)",
+  "maxPoints": 30,
+  "baseStats": {
+    "Health": 200,
+    "Toughness": 80,
+    "Wounds": 2,
+    "Stamina": 3,
+    "Crit Chance %": 7.5,
+    "Coherency Radius (m)": 8
+  },
+  "exclusiveGroups": {
+    "blitz_1": {
+      "label": "Blitz 1 (Max 1)",
+      "max": 1
+    },
+    "aura_1": {
+      "label": "Aura 1 (Max 1)",
+      "max": 1
+    },
+    "dog_1": {
+      "label": "Dog 1 (Max 1)",
+      "max": 1
+    },
+    "ability_1": {
+      "label": "Ability 1 (Max 1)",
+      "max": 1
+    },
+    "keystone_1": {
+      "label": "Keystone 1 (Max 1)",
+      "max": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "name": "Adamant Start",
+      "type": "hub",
+      "x": 5.8,
+      "y": 0.0,
+      "img": "icons/adamant/start.png",
+      "cost": 0,
+      "isRoot": true,
+      "autoActive": true,
+      "description": "Starting node for Adamant."
+    },
+    {
+      "id": "adamant_whistle",
+      "name": "Remote Detonation",
+      "type": "blitz",
+      "x": 4.14,
+      "y": 6.36,
+      "img": "icons/adamant/adamant_whistle.png",
+      "exclusiveGroup": "blitz_1",
+      "description": "Cause an Explosion at your Cyber-Mastiff's Location. Staggering and Electrocuting nearby Enemies. 2 Charges. 50s Cooldown.",
+      "notes": "Upon use, does two things: (1) It causes an explosion at the location of the Cyber-Mastiff dealing mainly damage to enemies within radius, and (2) it releases a shout at the location of the Cyber-Mastiff applying Electrocution and mainly stagger to enemies.\n\nExplosion:\n• Explosion radius: 4m (max), 2m (epicenter)\n• Suppression radius (explosion): 15m\n• Explosion damage: enemies inside epicenter will take more damage, enemies between epicenter and max radius will take less damage depending on distance; base damage epicenter: 600, base damage between epicenter and max radius: 200 (decreases to 0 at max radius)\n• Armor damage modifiers (explosion):\n\nShout:\n• Shout radius: 5m\n• Suppression: deals decent suppression to suppressible targets within radius\n• Stagger: forces a light stagger on all enemies within radius for 2.5s\n• Electrocution: has a tick interval between 0.1s and 0.3s (randomly"
+    },
+    {
+      "id": "adamant_shock_mine",
+      "name": "Voltaic Shock Mine",
+      "type": "blitz",
+      "x": 5.8,
+      "y": 6.36,
+      "img": "icons/adamant/adamant_shock_mine.png",
+      "exclusiveGroup": "blitz_1",
+      "description": "Throw a Voltaic Shock Mine that activates as it lands.\n\nFor 15s it will Electrocute all enemies within 3m.",
+      "notes": "Throws a shock mine that arms itself 1s after landing and applies Electrocution to enemies within a 3m radius before it self-destructs.\n\n• Max velocity: 12 (aimed), 30 (quick throw), 6 (underhand)\n• Deals very low direct impact damage\n• Arming time: 1s after landing\n• Lifetime: 150s; this is the time the shock mine remains armed on the ground before it self-destructs if it is not triggered\n• Active Duration: 15s; this is the time the shock mine remains on the ground before it self-destructs once it has been triggered\n• Range: 3m\n• Spread: once triggered, checks for targets every 0.2s within range; spreads Electrocution to up to 4 targets per check\n• Electrocution: lasts 3s; deals 8 base damage; deals damage and stagger in a tick interval between 0.3s and 0.8s (randomly chosen); staggers all enemies in range except Mutants, Poxburster, monstrosities and Captains/Twins; ignores Bulwark/Van"
+    },
+    {
+      "id": "adamant_grenade_improved",
+      "name": "Arbites Grenade",
+      "type": "blitz",
+      "x": 7.46,
+      "y": 6.36,
+      "img": "icons/adamant/adamant_grenade_improved.png",
+      "exclusiveGroup": "blitz_1",
+      "description": "Throw an Arbites Grenade that explodes after a short delay. 4 Max Grenades.",
+      "notes": "Throws a grenade that explodes on impact.\n\n• Max velocity: 30 (aimed, quick throw), 8 (underhand)\n• Projectile deals very low damage on impact before explosion\n• Suppression radius (explosion): 15m\n• Explosion radius: 10m (max), 2.5m (epicenter)\n• Explosion damage: enemies inside epicenter will take more damage, enemies between epicenter and max radius will take less damage depending on distance; base damage epicenter: 1500, base damage between epicenter and max radius: 600 (decreases to 0 at max radius); explosion damage is increased by 'rending' / 'brittleness', by Skullcrusher blessing debuff (while staggered), by Combat Stimm, and by damage buffs from Arbites Revelatum, Arbites Vigilant, Break the Line, Breaking Dissent (while staggered), Cower, Miscreants! (while suppressed), Execution Order, Justified Measures, Keeping Protocol (against monsters), Lone Wolf, Monstrosity Hunter (aga"
+    },
+    {
+      "id": "adamant_companion_coherency",
+      "name": "Part of the Squad",
+      "type": "aura",
+      "x": 3.59,
+      "y": 10.52,
+      "img": "icons/adamant/adamant_companion_coherency.png",
+      "exclusiveGroup": "aura_1",
+      "description": "Your Cyber-Mastiff counts towards unit Coherency. In addition, you and Allies in Coherency gain additional +7.5% Toughness Damage Reduction.",
+      "stats": {
+        "Toughness DR %": 7.5
+      },
+      "notes": "Starting version:\n\nstat buff: toughness_coherency_regen_rate_modifier\n\nMakes Cyber-Mastiff count as a coherency unit. This allows for a maximum amount of 7 allies in coherency (Arbitrator + 3 other Arbitrators + 4 Cyber-Mastiffs). The base amount of toughness regenerated from coherency can be increased by Toughness Regeneration Speed (TRS) from curios. Note that the proc conditions for coherency toughness regeneration (see 'Base Stats' section) still apply.\n\nAugmented version:\n\nstat buffs:\ntoughness_coherency_regen_rate_modifier\ntoughness_damage_taken_modifier\n\nIn addition to making Cyber-Mastiff count as a coherency unit, grants 7.5% toughness damage reduction for Arbitrator and allies who are in coherency with Arbitrator; stacks additively with small toughness damage reduction nodes, the sum stacks multiplicatively with other damage reduction buffs. This aura's toughness damage reducti"
+    },
+    {
+      "id": "adamant_reload_speed_aura",
+      "name": "Ruthless Efficiency",
+      "type": "aura",
+      "x": 5.8,
+      "y": 10.52,
+      "img": "icons/adamant/adamant_reload_speed_aura.png",
+      "exclusiveGroup": "aura_1",
+      "description": "You and Allies in Coherency gain additional +12.5% Reload Speed.",
+      "stats": {
+        "Reload Speed %": 12.5
+      },
+      "notes": "stat buff: reload_speed\n\nIncreases reload animation speed by 12.5% for Arbitrator and allies who are in coherency with Arbitrator. This also increases the speed of the loading special action of Exterminator Shotguns and Combat Shotguns. For Arbitrator, stacks additively with reload speed buff from Judicious Efficiency and Celerity Stimm. Does not stack with the same aura of another Arbitrator."
+    },
+    {
+      "id": "adamant_damage_vs_staggered_aura",
+      "name": "Breaking Dissent",
+      "type": "aura",
+      "x": 8.01,
+      "y": 10.52,
+      "img": "icons/adamant/adamant_damage_vs_staggered_aura.png",
+      "exclusiveGroup": "aura_1",
+      "description": "You and Allies in Coherency deal additional +10% Damage vs Staggered.",
+      "notes": "stat buff: damage_vs_staggered\n\nIncreases any damage against enemies who are staggered by 10% for Arbitrator and allies who are in coherency with Arbitrator; Cyber-Mastiff is unaffected. Stacks additively with other damage buffs, and multiplicatively with power level buffs. Does not stack with the same aura of another Arbitrator."
+    },
+    {
+      "id": "adamant_area_buff_drone_improved",
+      "name": "Nuncio-Aquila",
+      "type": "ability",
+      "x": 5.8,
+      "y": 15.27,
+      "img": "icons/adamant/adamant_area_buff_drone_improved.png",
+      "exclusiveGroup": "ability_1",
+      "description": "Deploy a Nuncio-Aquila in the target direction. Tapping the Ability will deploy it on your position and have it follow you.\n\nAllies within 7.5m Replenish 7.5% Toughness per second, gain +30% Suppression Dealt, and +30% Impact, -25% Recoil as well as are Immune to Stun, Slowdown, and Suppression.\n\nEnemies within 7.5m have +15% Damage Taken.\n\nLasts 20s. 60s Cooldown.",
+      "notes": "Deploys a drone that hovers above ground for 20s and creates an area of effect with a 7.5m radius. Briefly tapping the ability button makes the drone follow the player. Holding the ability button for at least 0.2s allows to preview deployment location and makes the drone stationary; preview can be block-canceled.\n\nbuff keywords:\nstun_immune\nslowdown_immune\nsuppression_immune\n\nstat buffs: \nsuppression_dealt\nimpact_modifier\nrecoil_modifier\ndamage_taken_multiplier\n\nfunction: recover_percentage_toughness\n\nStarting version:\n• to all enemies within drone radius, applies a debuff that increases their damage taken by 15%; the debuff is being applied as long as the enemy is within radius and remains applied for 1s after the enemy has left the radius; does not stack with the same debuff from another Arbitrator's drone; stacks multiplicatively with the damage taken debuff from Target the Weak and o"
+    },
+    {
+      "id": "adamant_stance",
+      "name": "Castigator's Stance",
+      "type": "ability",
+      "x": 2.49,
+      "y": 15.87,
+      "img": "icons/adamant/adamant_stance.png",
+      "exclusiveGroup": "ability_1",
+      "description": "Enter the Castigator's Stance for 10s, during which you have +15% Movement Speed, +70% Reduced Damage Taken, +20% Strength, 100% Reduced Movement Speed Penalty from Actions, but you cannot Sprint. On activation, you replenish all Toughness.\n\nBase Cooldown: 50s.",
+      "notes": "buff keyword:\nno_sprint\n\nstat buffs: \nmovement_speed\ndamage_taken_multiplier\npower_level_modifier\nalternate_fire_movement_speed_reduction_modifier\nweapon_action_movespeed_reduction_multiplier\n\nfunction: recover_max_toughness\n\nCastigator's Stance\n• Duration: 10s\n• Upon activation, sets Arbitrator's toughness to 100%\n• Increases movement speed by 15%; stacks additively with other movement speed buffs\n• Reduces both toughness and health damage taken by 70%; stacks multiplicatively with other damage reduction buffs\n• Increases the power level of melee and ranged attacks, explosions, and DoTs by 20%; Cyber-Mastiff is unaffected; stacks additively with other power level buffs, and multiplicatively with damage buffs; 'power level buffs' increase the base power of attacks which benefits damage, stagger, and cleave (where applicable)\n• Removes any movement speed penalty from weapon actions, e.g."
+    },
+    {
+      "id": "adamant_charge",
+      "name": "Break the Line",
+      "type": "ability",
+      "x": 9.12,
+      "y": 15.87,
+      "img": "icons/adamant/adamant_charge.png",
+      "exclusiveGroup": "ability_1",
+      "description": "Step forward and Bash, causing high Stagger to enemies in front of you, and gain +25% Damage, +50% Impact, for 6s. During the Bash you count as Blocking.\n\nBase Cooldown: 20s.",
+      "notes": "buff keywords:\ncount_as_blocking\ncount_as_blocking_vs_ranged\ncount_as_dodge_vs_chaos_hound_pounce\ncount_as_dodge_vs_netgunner\n\nstat buffs: \ndamage\nimpact_modifier\n\nCharge:\n• Range: 3.75m\n• Cannot be activated while jumping or falling\n• Upon activation, forces a swap to melee weapon\n• Can be canceled either by blocking or backwards movement input\n• Cannot change direction while charging\n• While charging, puts Arbitrator in is_blocking state against melee and ranged attacks which allows to proc talents Retaliatory Force and Shield Plates\n• While charging, allows Arbitrator to automatically dodge Pox Hound's pounce and Trapper's net\n• While charging, pushes smaller enemies away but stops on collision with elites, specials, monstrosties, and Captains/Twins\n• On charge impact, staggers all enemies (except for monstrosities and Captains/Twins); deals no damage on direct impact\n• On charge end,"
+    },
+    {
+      "id": "adamant_stance_ranged_kills_transfer_ammo",
+      "name": "Blessed Armament",
+      "type": "subnode",
+      "x": 0.0,
+      "y": 15.87,
+      "img": "icons/adamant/adamant_stance_ranged_kills_transfer_ammo.png",
+      "requiresAll": [
+        "adamant_stance"
+      ],
+      "description": "During Castigator's Stance, ranged kills replenish up to 10% of the total Ammo in your Clip from your Reserve, rounded up. Can occur once per Attack.",
+      "notes": "function: Ammo.transfer_from_reserve_to_clip\n\nDuring Castigator's Stance, killing an enemy with a ranged attack transfers up to 10% of a weapon's maximum ammo in clip from the current ammo in reserve to the clip; procs once per ranged attack regardless of how many enemies have been killed.\n\nFor example, Arbitrator with a weapon that has a max clip size of 6 bullets can transfer 6×0.1=0.6 bullets per proc which is rounded up to 1; alternatively, with a weapon that has a max clip size of 74, Arbitrator can transfer 74×0.1=7.4 bullets per proc which is rounded up to 8."
+    },
+    {
+      "id": "adamant_stance_elite_kills_stack_damage",
+      "name": "Writ of Execution",
+      "type": "subnode",
+      "x": 1.11,
+      "y": 15.87,
+      "img": "icons/adamant/adamant_stance_elite_kills_stack_damage.png",
+      "requiresAll": [
+        "adamant_stance"
+      ],
+      "description": "During Castigator's Stance, each Elite or Specialist Kill grants +7.5% Damage. Lasting 12s. 6 Max Stacks.",
+      "notes": "stat buff: damage\n\nDuring Castigator's Stance, killing elite or special enemies grants stacks (up to 6); stacks last for 12s and can be refreshed during active duration. Per stack, increases any damage by 7.5% (up to +45%); Cyber-Mastiff is unaffected. Stacks additively with other damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "adamant_drone_buff_talent",
+      "name": "Inspiring Recitation",
+      "type": "subnode",
+      "x": 4.7,
+      "y": 15.87,
+      "img": "icons/adamant/adamant_drone_buff_talent.png",
+      "requiresAll": [
+        "adamant_area_buff_drone_improved"
+      ],
+      "description": "Allies affected also gain 30% Toughness Damage Reduction, 30% Revive Speed, and 10% Attack Speed.",
+      "notes": "stat buffs: \ntoughness_damage_taken_multiplier\nrevive_speed_modifier\nattack_speed\n\nIn addition to the base drone buff, does three things for Arbitrator and allies within drone radius:\n\n(1) Grants 30% toughness damage reduction; stacks multiplicatively with other damage reduction buffs.\n\n(2) Increases interaction speed by 30% when reviving knocked down allies, rescuing respawned allies, pulling allies up from ledges, or freeing allies from nets; stacks additively with Revive Speed (Ally) from curios.\n\n(3) Increases attack animation speed of both ranged and melee weapons by 10%; stacks additively with related buff from Execution Order, Hammer of Judgement, Lone Wolf, Retaliatory Force, Targets Acquired, and Celerity Stimm."
+    },
+    {
+      "id": "adamant_drone_debuff_talent",
+      "name": "Fear of Justice",
+      "type": "subnode",
+      "x": 6.91,
+      "y": 15.87,
+      "img": "icons/adamant/adamant_drone_debuff_talent.png",
+      "requiresAll": [
+        "adamant_area_buff_drone_improved"
+      ],
+      "description": "The time between affected Enemies' Melee Attacks, is increased by 50%, and their Melee Attacks deal 25% less Damage.",
+      "notes": "In addition to the base drone debuff, applies one more debuff to enemies within drone radius which does not stack with the same debuff from another Arbitrator's drone. This drone debuff does two things:\n\n(1) Increases the time between animations of enemy melee attack actions (including kicks, punches, Bulwark shield pushes, etc) by 50% which effectively reduces their attack speed. Note that this also affects the timings related to recovery animations of enemies after an attack has been blocked by the player.\n\n(2) Reduces the damage of enemy melee attacks against toughness and health by 25%; stacks additively with the related debuff from Suppression Force and Psyker's Warp Rupture. This reduction of damage dealt stacks multiplicatively during calculation with any applicable damage reduction on the player side (talents, curios, etc)."
+    },
+    {
+      "id": "adamant_charge_toughness",
+      "name": "Commendation from Condemnation",
+      "type": "subnode",
+      "x": 10.5,
+      "y": 15.87,
+      "img": "icons/adamant/adamant_charge_toughness.png",
+      "requiresAll": [
+        "adamant_charge"
+      ],
+      "description": "Replenish 20% Toughness and 15% Stamina for each Elite, Specialist, or Monstrosity hit, up to 100% Toughness and 75% Stamina.",
+      "notes": "functions: \nrecover_percentage_toughness\nadd_stamina_percent\n\nOn charge end, for each elite, special, or monstrosity hit while charging, does two things:\n\n(1) Replenishes 20% of maximum toughness, up to 100% (=5 targets hit) per charge; the effectiveness of this toughness replenishment is affected by certain player debuffs like toxic gas.\n\n(2) Replenishes 15% of maximum stamina, up to 75% (=5 targets hit) per charge."
+    },
+    {
+      "id": "adamant_charge_cooldown_reduction",
+      "name": "Targeted Brutality",
+      "type": "subnode",
+      "x": 11.88,
+      "y": 15.87,
+      "img": "icons/adamant/adamant_charge_cooldown_reduction.png",
+      "requiresAll": [
+        "adamant_charge"
+      ],
+      "description": "Restore 0.5s Ability Cooldown for each hit, increased to 1 on Elite, Specialist, or Monstrosity. 5 Max Cooldown restored.",
+      "notes": "function: restore_ability_resource\n\nOn charge end, reduces the remaining ability cooldown of Break the Line by 1s for each elite, special, or monstrosity hit while charging or by 0.5s for any other enemy hit while charging. This cooldown reduction effect is capped at 5s per charge and procs twice per target (impact & shout). \n\nProcs separately from the remaining cooldown reduction effects of Malocator (0.5s per second) and Concentration Stimm (3s per second). This talent's flat cooldown decrease is not modified by curio stat Combat Ability Regeneration which only increases the base regen rate of a combat ability."
+    },
+    {
+      "id": "adamant_stance_dog_bloodlust",
+      "name": "Bloodlust",
+      "type": "subnode",
+      "x": 0.55,
+      "y": 16.76,
+      "img": "icons/adamant/adamant_stance_dog_bloodlust.png",
+      "requiresAll": [
+        "adamant_stance"
+      ],
+      "description": "During Castigator's Stance your Cyber-Mastiff has +75% Damage.",
+      "notes": "stat buff: companion_damage_modifier\n\nDuring Castigator's Stance, increases Cyber-Mastiff's damage by 75%; stacks additively with related buff from Execution Order, Go Get 'Em!, and Unleashed Brutality."
+    },
+    {
+      "id": "adamant_dog_damage_after_ability",
+      "name": "Kill Order",
+      "type": "subnode",
+      "x": 9.95,
+      "y": 16.76,
+      "img": "icons/adamant/adamant_dog_damage_after_ability.png",
+      "requiresAll": [
+        "adamant_charge"
+      ],
+      "description": "+50% Damage for your Cyber Mastiff, for 12s after using your Combat Ability.",
+      "notes": "stat buff: companion_damage_modifier\n\nUpon combat ability use, increases Cyber-Mastiff's damage by 50% for 12s; stacks additively with related buff from Execution Order, Go Get 'Em!, and Unleashed Brutality."
+    },
+    {
+      "id": "adamant_charge_longer_distance",
+      "name": "Engage",
+      "type": "subnode",
+      "x": 11.33,
+      "y": 16.76,
+      "img": "icons/adamant/adamant_charge_longer_distance.png",
+      "requiresAll": [
+        "adamant_charge"
+      ],
+      "description": "The distance of Break the Line is increased to 7.5m.",
+      "notes": "stat buff: lunge_distance\n\nIncreases Break the Line's base charge distance of 3.75m to 7.5m."
+    },
+    {
+      "id": "adamant_elite_special_kills_offensive_boost",
+      "name": "No Escape",
+      "type": "talent",
+      "x": 4.14,
+      "y": 1.6,
+      "img": "icons/adamant/adamant_elite_special_kills_offensive_boost.png",
+      "description": "+10% Damage and +10% Movement Speed on Elite or Specialist Kill. Lasts 4s.",
+      "notes": "stat buffs: \ndamage\nmovement_speed\n\nKilling an elite or a special does two things for 4s (can be refreshed during active duration):\n\n(1) Increases any damage by 10%; Cyber-Mastiff is unaffected. Stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\n(2) Increases movement speed by 10%; stacks additively with related buff from Castigator's Stance, March, Not Far Behind, and multiplicatively with sprint speed buff from Rapid Movement.\n\nThis talent also procs on kills by Cyber-Mastiff."
+    },
+    {
+      "id": "adamant_damage_after_reloading",
+      "name": "Withering Fire",
+      "type": "talent",
+      "x": 5.8,
+      "y": 1.6,
+      "img": "icons/adamant/adamant_damage_after_reloading.png",
+      "description": "+15% Ranged Damage for 5s after Reloading.",
+      "notes": "stat buff: ranged_damage\n\nUpon reload, increases the damage of ranged attacks by 15% for 5s; can be refreshed during active duration. Stacks additively with other related damage buffs, and multiplicatively with power level buffs.\n\nThe loading special action of Exterminator Shotguns and Combat Shotguns also procs this talent."
+    },
+    {
+      "id": "adamant_multiple_hits_attack_speed",
+      "name": "Hammer of Judgement",
+      "type": "talent",
+      "x": 7.46,
+      "y": 1.6,
+      "img": "icons/adamant/adamant_multiple_hits_attack_speed.png",
+      "description": "+10% Melee Attack Speed for 3s on hitting 3 or more enemies with a Melee Attack.",
+      "notes": "stat buff: melee_attack_speed\n\nHitting at least 3 enemies with a melee attack increases melee weapon attack animation speed by 10% for 3s; can be refreshed during active duration. Stacks additively with related buffs from Execution Order, Inspiring Recitation, Lone Wolf, Retaliatory Force, and Celerity Stimm."
+    },
+    {
+      "id": "adamant_dog_pounces_bleed_nearby",
+      "name": "Razor-Jaw Augment",
+      "type": "talent",
+      "x": 2.49,
+      "y": 2.79,
+      "img": "icons/adamant/adamant_dog_pounces_bleed_nearby.png",
+      "description": "Enemies knocked away by your Cyber Mastiff's Pounce have 6 Stack(s) of Bleed applied to them.",
+      "notes": "Cyber-Mastiff applies 6 stacks of Bleed to enemies under two conditions: \n\n(1) When Cyber-Mastiff disables ('pounces') a human-sized enemy, it creates a non-damaging explosion with a 2m radius. Enemies within radius receive Bleed stacks.\n\n(2) When Cyber-Mastiff jumps at any target, it applies Bleed stacks to the target on impact.\n\nCan apply up to 16 Bleed stacks max on a target; can apply Bleed through Bulwark/Vanguards shields (always), and Captains/Twins void shield (if pouncing a human-sized target that is within 2m). For details on Bleed, see 'Damage over Time Effects' section.\n\nNote that this talent's Bleed effect is unaffected by player buffs. Only rending debuffs ('brittleness') and damage taken debuffs on the target can increase Bleed damage."
+    },
+    {
+      "id": "adamant_elite_special_kills_replenish_toughness",
+      "name": "Target Neutralised",
+      "type": "talent",
+      "x": 4.14,
+      "y": 2.79,
+      "img": "icons/adamant/adamant_elite_special_kills_replenish_toughness.png",
+      "description": "Replenish 10% Toughness instantly, and 10% Toughness over 4s, on Elite or Specialist Kill.",
+      "notes": "function: recover_percentage_toughness\n\nKilling an elite or a special does two things:\n\n(1) Immediately replenishes 10% of maximum toughness per kill; can proc multiple times when cleaving. If it is a melee kill, this talent procs in addition to Arbitrator's base 5% of maximum toughness gained on melee kill.\n\n(2) Additionally per kill, replenishes 2.5% of maximum toughness per second for 4s. This replenishment over time effect can proc multiple times when cleaving and stacks without a cap (the default HUD displays only a limited amount of buff icons).\n\nThe effectiveness of this talent's toughness replenishment is affected by certain player debuffs like toxic gas.\n\nThis talent also procs on kills by Cyber-Mastiff."
+    },
+    {
+      "id": "adamant_close_kills_restore_toughness",
+      "name": "Up Close",
+      "type": "talent",
+      "x": 5.8,
+      "y": 2.79,
+      "img": "icons/adamant/adamant_close_kills_restore_toughness.png",
+      "description": "Replenish 5% Toughness on Close Kill.",
+      "notes": "function: recover_percentage_toughness\n\nKilling an enemy who is within 12.5m to Arbitrator with any attack (excluding DoT kills) replenishes 5% of maximum toughness. If it is a melee kill, this talent procs in addition to Arbitrator's base 5% of maximum toughness gained on melee kill. The effectiveness of this talent's toughness replenishment is affected by certain player debuffs like toxic gas.\n\nThis talent also procs on kills by Cyber-Mastiff."
+    },
+    {
+      "id": "adamant_staggers_replenish_toughness",
+      "name": "Force of Will",
+      "type": "talent",
+      "x": 7.46,
+      "y": 2.79,
+      "img": "icons/adamant/adamant_staggers_replenish_toughness.png",
+      "description": "Replenish 7.5% Toughness on Staggering Melee Attack.",
+      "notes": "function: recover_percentage_toughness\n\nHits with melee attacks and Break the Line (direct impact) that successfully stagger the target (including hits against already staggered targets) replenish 7.5% of maximum toughness; procs once per attack regardless of how many enemies have been staggered.\n\nThe effectiveness of this talent's toughness replenishment is affected by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "adamant_perfect_block_damage_boost",
+      "name": "Retaliatory Force",
+      "type": "talent",
+      "x": 9.12,
+      "y": 2.79,
+      "img": "icons/adamant/adamant_perfect_block_damage_boost.png",
+      "description": "Gain 15% Reduced Block Cost. On Perfect Block gain +15% Damage and +15% Attack Speed for 8s.",
+      "notes": "stat buffs: \nblock_cost_multiplier\ndamage\nattack_speed\n\nReduces the stamina cost when blocking melee or ranged attacks (shields only) by 15%; stacks multiplicatively with Block Efficiency from curios and melee weapon perks, with the Last Guard weapon blessing, and with the stamina cost reduction buff from Zealot's aura Zealous and Celerity Stimm. \n\nAdditionally, on perfect block, this talent does two things for 8s (can be refreshed during active duration):\n\n(1) Increases any damage by 15%; Cyber-Mastiff is unaffected. Stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\n(2) Increases attack animation speed of both ranged and melee weapons by 15%; stacks additively with related buff from Execution Order, Hammer of Judgement, Inspiring Recitation, Lone Wolf, Targets Acquired, and Celerity Stimm.\n\n'Perfect block' refers to perfect blocking. This is a bloc"
+    },
+    {
+      "id": "adamant_toughness_regen_near_companion",
+      "name": "Man and Cyber-Mastiff",
+      "type": "talent",
+      "x": 4.14,
+      "y": 3.98,
+      "img": "icons/adamant/adamant_toughness_regen_near_companion.png",
+      "description": "Replenish 5% Toughness per second while within 8m of your Cyber-Mastiff.",
+      "notes": "function: recover_percentage_toughness\n\nIf Cyber-Mastiff is within 8m to Arbitrator, replenishes 5% of maximum toughness per second. This effect is disabled while Arbitrator is disabled or knocked down. Does not interact with coherency toughness regeneration.\n\nThe effectiveness of this talent's toughness replenishment is affected by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "adamant_stamina_spent_replenish_toughness",
+      "name": "Walk It Off",
+      "type": "talent",
+      "x": 5.8,
+      "y": 3.98,
+      "img": "icons/adamant/adamant_stamina_spent_replenish_toughness.png",
+      "description": "Spending 1 Stamina replenishes 10% Toughness over 3s.",
+      "notes": "function: recover_percentage_toughness\n\nAfter spending at least 1 stamina by sprinting, pushing, blocking, jumping while sprinting, or dodge-canceling revved up attacks (1 spent stamina is equal to one fully depleted segment of the stamina bar, only if the 'Show Stamina with 25% dividers' setting is set to off in the game's 'Interface' options), replenishes 3.33% of maximum toughness per second for 3s; can be refreshed during active duration.\n\nThe effectiveness of this talent's toughness replenishment is affected by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "adamant_shield_plates",
+      "name": "Shield Plates",
+      "type": "talent",
+      "x": 7.46,
+      "y": 3.98,
+      "img": "icons/adamant/adamant_shield_plates.png",
+      "description": "On Block, replenish 15% Toughness over 3s. On Perfect Block, instantly replenish 10% Toughness. 1s Cooldown.",
+      "notes": "function: recover_percentage_toughness\n\nThis talent does two things:\n\n(1) Blocking a melee or ranged attack (shields only) always replenishes 5% of maximum toughness per second for 3 seconds; can be refreshed during active duration.\n\n(2) If an attack is blocked with a perfect block, immediately replenishes 10% of maximum toughness (in addition to the toughness replenishment over time effect); has an internal cooldown of 1s.\n\n'Perfect block' refers to perfect blocking. This is a blocking state which requires a successfully executed block action within 0.3s against an incoming attack. If the character has been blocking for longer than 0.3s when the to-be-blocked attack hits, it is not a perfect block. A perfect block has a distinct SFX. By default, a perfect block has no benefit. It is considered as a proc condition.\n\nThe effectiveness of this talent's toughness replenishment is affected b"
+    },
+    {
+      "id": "base_ranged_damage_node_buff_medium_1",
+      "name": "Ranged Damage Boost",
+      "type": "stat",
+      "x": 4.14,
+      "y": 5.17,
+      "img": "icons/adamant/base_ranged_damage_node_buff_medium_1.png",
+      "description": "+10% Ranged Damage.",
+      "stats": {
+        "Ranged Damage %": 10
+      },
+      "notes": "stat buff: ranged_damage\n\nIncreases the damage of ranged attacks by 10%. Stacks additively with other related damage buffs, and multiplicatively with power level buffs.\n\nAvailability on tree: 1"
+    },
+    {
+      "id": "base_toughness_damage_reduction_node_buff_medium_1",
+      "name": "Toughness Damage Reduction",
+      "type": "stat",
+      "x": 5.8,
+      "y": 5.17,
+      "img": "icons/adamant/base_toughness_damage_reduction_node_buff_medium_1.png",
+      "description": "+10% Toughness Damage Reduction.",
+      "stats": {
+        "Toughness DR %": 10
+      },
+      "notes": "stat buff: toughness_damage_taken_modifier\n\nGrants 10% toughness damage reduction. Stacks additively with Lone Wolf and Part of the Squad; the sum stacks multiplicatively with other damage reduction buffs.\n\nAvailability on tree: 1"
+    },
+    {
+      "id": "base_melee_damage_node_buff_medium_1",
+      "name": "Melee Damage Boost",
+      "type": "stat",
+      "x": 7.46,
+      "y": 5.17,
+      "img": "icons/adamant/base_melee_damage_node_buff_medium_1.png",
+      "description": "+10% Melee Damage.",
+      "stats": {
+        "Melee Damage %": 10
+      },
+      "notes": "stat buff: melee_damage\n\nIncreases the damage of melee attacks by 10%; Cyber-Mastiff is unaffected. Stacks additively with other related damage buffs, and multiplicatively with power level buffs.\n\nAvailability on tree: 1"
+    },
+    {
+      "id": "adamant_armor",
+      "name": "Arbitrator Armour",
+      "type": "talent",
+      "x": 5.8,
+      "y": 7.55,
+      "img": "icons/adamant/adamant_armor.png",
+      "description": "+25 Toughness.",
+      "stats": {
+        "Toughness": 25
+      },
+      "notes": "stat buff: toughness\n\nAdds 25 toughness to Arbitrator's base maximum toughness of 80 thereby increasing Arbitrator's max toughness; stacks additively with Plasteel Plates.\n\nCurrent max toughness is multiplied by the toughness percentage buffs from curios. For example, at 105 max toughness (Arbitrator's base 80 and 25 from this talent) with one +17% toughness curio with a +4% toughness perk, Arbitrator's max toughness of 105 is increased by 105×(0.17+0.04)=22.05 to 127.05 toughness (HUD rounds up: 128).\n\nA character's maximum toughness is the base value that is used in toughness replenished calculations of most talents and blessings."
+    },
+    {
+      "id": "adamant_dog_attacks_electrocute",
+      "name": "Voltaic Mandibles Augment",
+      "type": "talent",
+      "x": 3.59,
+      "y": 8.74,
+      "img": "icons/adamant/adamant_dog_attacks_electrocute.png",
+      "description": "Your Cyber-Mastiff Electrocutes enemies it attacks for 5s.",
+      "notes": "Cyber-Mastiff's attacks also apply Electrocution to the target; does not proc against Pack Master.\n\nElectrocution: lasts 5s; deals 57.5 base damage with decent armor damage modifiers across the board; deals damage and stagger in a tick interval between 0.3s and 0.8s (randomly chosen); staggers all enemies except Mutants, Poxburster, monstrosities and Captains/Twins; for details on Electrocution, see 'Damage over Time Effects' section.\n\nElectrocution damage is increased by 'rending' / 'brittleness', by perks of currently wielded weapons, by Combat Stimm, and by the following buffs from:"
+    },
+    {
+      "id": "adamant_ammo_belt",
+      "name": "Ammo Belt",
+      "type": "talent",
+      "x": 5.8,
+      "y": 8.74,
+      "img": "icons/adamant/adamant_ammo_belt.png",
+      "description": "+25% Ammo Capacity.",
+      "stats": {
+        "Ammo Reserve %": 25
+      },
+      "notes": "stat buff: ammo_reserve_capacity\n\nIncreases Arbitrator's maximum ammo in reserve by 25%, rounds down."
+    },
+    {
+      "id": "adamant_melee_weakspot_hits_count_as_stagger",
+      "name": "Concussive",
+      "type": "talent",
+      "x": 8.01,
+      "y": 8.74,
+      "img": "icons/adamant/adamant_melee_weakspot_hits_count_as_stagger.png",
+      "description": "Melee Weakspot hits make the enemy count as Staggered for 4s.",
+      "notes": "buff keyword: count_as_staggered\n\nMelee hits against enemy weakspots apply a debuff that makes the target count as being staggered for 4s; can be refreshed during active duration. Can also be applied with melee special actions of ranged weapons. This debuff allows Arbitrator's Breaking Dissent, Final Warning, Force of Will, Forceful, Hold the Line, Strike Down, Suppression Force, and Target the Weak to proc consistently against any debuffed target as if the target had been put into staggered state before. \n\nThe best use case is against targets that are hard (or impossible) to stagger by usual means like monstrosities, Captains/Twins, or enemies buffed by the Havoc mutator 'The Final Toll'.\n\nFor example, with Target the Weak, the first hit would apply Concussive's fake stagger debuff, the second hit would apply Target the Weak's damage taken debuff, and the third hit (and subsequent ones)"
+    },
+    {
+      "id": "adamant_pinning_dog_kills_buff_allies",
+      "name": "Canine Morale",
+      "type": "talent",
+      "x": 2.49,
+      "y": 9.63,
+      "img": "icons/adamant/adamant_pinning_dog_kills_buff_allies.png",
+      "description": "Klling Pounced Targets grants Allies in Coherency +20% Toughness Damage Reduction and +10% Toughness over 5s.",
+      "notes": "stat buff: toughness_damage_taken_multiplier\n\nfunction: recover_percentage_toughness\n\nWhen human-sized enemies who are disabled ('pounced') by Cyber-Mastiff are killed by Cyber-Mastiff or a player, does two things for Arbitrator and allies who are in coherency with Arbitrator:\n\n(1) Grants 20% toughness damage reduction for 5s; can be refreshed during active duration. Stacks multiplicatively with other damage reduction buffs.\n\n(2) Replenishes 2% of maximum toughness per second for 5 seconds; can be refreshed during active duration. The effectiveness of this toughness replenishment is affected by certain player debuffs like toxic gas.\n\nThese two effects do not stack with the same talent from another Arbitrator."
+    },
+    {
+      "id": "adamant_damage_reduction_after_elite_kill",
+      "name": "Imposing Force",
+      "type": "talent",
+      "x": 4.7,
+      "y": 9.63,
+      "img": "icons/adamant/adamant_damage_reduction_after_elite_kill.png",
+      "description": "Gain +25% Damage Resistance for 5s after Elite or Specialist Kill.",
+      "notes": "stat buff: damage_taken_multiplier\n\nKilling an elite or a special reduces both toughness and health damage taken by 25% for 5s; can be refreshed during active duration. Stacks multiplicatively with other damage reduction buffs.\n\nThis talent also procs on kills by Cyber-Mastiff."
+    },
+    {
+      "id": "adamant_staggered_enemies_deal_less_damage",
+      "name": "Suppression Force",
+      "type": "talent",
+      "x": 6.91,
+      "y": 9.63,
+      "img": "icons/adamant/adamant_staggered_enemies_deal_less_damage.png",
+      "description": "Staggering an Enemy makes them deal -20% Damage. Lasts 5s.",
+      "stats": {
+        "Damage %": -20
+      },
+      "notes": "Hits with melee attacks, pushes, and Break the Line (direct impact) that successfully stagger the target (including hits against already staggered targets) apply a debuff to enemies that reduces the damage of all their attacks against toughness and health by 20%; does not stack with the same debuff from another Arbitrator. Can also be applied with melee special actions of ranged weapons. The debuff lasts for 5s and can be refreshed during active duration. Stacks additively with the related debuff (only against enemy melee attacks) from Fear of Justice. This reduction of damage dealt stacks multiplicatively during calculation with any applicable damage reduction on the player side (talents, curios, etc)."
+    },
+    {
+      "id": "adamant_hitting_multiple_gives_tdr",
+      "name": "Suppression Protocols",
+      "type": "talent",
+      "x": 9.12,
+      "y": 9.63,
+      "img": "icons/adamant/adamant_hitting_multiple_gives_tdr.png",
+      "description": "Hitting 3 or more enemies with an Attack grants you +20% Toughness Damage Reduction for 5s.",
+      "notes": "stat buff: toughness_damage_taken_multiplier\n\nHitting at least 3 enemies with melee and ranged attacks, pushes, explosions, and Break the Line grants 20% toughness damage reduction for 5s; can be refreshed during active duration. Stacks multiplicatively with other damage reduction buffs.\n\nNote that this talent also procs on the push from the Last Guard weapon blessing and on hits from Cyber-Mastiff's pounced explosion (see 'Cyber-Mastiff' section)."
+    },
+    {
+      "id": "adamant_plasteel_plates",
+      "name": "Plasteel Plates",
+      "type": "talent",
+      "x": 5.8,
+      "y": 11.71,
+      "img": "icons/adamant/adamant_plasteel_plates.png",
+      "description": "+25 Toughness.",
+      "stats": {
+        "Toughness": 25
+      },
+      "notes": "stat buff: toughness\n\nAdds 25 toughness to Arbitrator's base maximum toughness of 80 thereby increasing Arbitrator's max toughness; stacks additively with Arbitrator Armour.\n\nCurrent max toughness is multiplied by the toughness percentage buffs from curios. For example, at 105 max toughness (Arbitrator's base 80 and 25 from this talent) with one +16% toughness curio with a +5% toughness perk, Arbitrator's max toughness of 105 is increased by 105×(0.16+0.05)=22.05 to 127.05  toughness (HUD rounds up: 128).\n\nA character's maximum toughness is the base value that is used in toughness replenished calculations of most talents and blessings."
+    },
+    {
+      "id": "base_cleave_node_buff_medium_1",
+      "name": "Cleave Boost",
+      "type": "stat",
+      "x": 4.42,
+      "y": 14.09,
+      "img": "icons/adamant/base_cleave_node_buff_medium_1.png",
+      "description": "+25% Cleave.",
+      "stats": {
+        "Cleave %": 25
+      },
+      "notes": "stat buffs: \nmax_hit_mass_attack_modifier\nmax_hit_mass_impact_modifier\n\nIncreases the maximum hit mass limit of melee and ranged attacks by 25%, thereby allowing attacks to cleave more enemies. Note that this small node affects both damage cleave and stagger cleave. Stacks additively with related buff from Drive them Back, Targets Acquired, Terminus Warrant, weapon blessings Devastating Strike, Savage Sweep, and Wrath, and multiplicatively with power level buffs.\n\nAvailability on tree: 1"
+    },
+    {
+      "id": "base_impact_node_buff_medium_1",
+      "name": "Impact Boost",
+      "type": "stat",
+      "x": 7.18,
+      "y": 14.09,
+      "img": "icons/adamant/base_impact_node_buff_medium_1.png",
+      "description": "+25% Impact.",
+      "stats": {
+        "Impact %": 25
+      },
+      "notes": "stat buff: impact_modifier\n\nIncreases the stagger strength of attacks by 25%; stacks additively with other stagger buffs, and multiplicatively with power level buffs.\n\nAvailability on tree: 1"
+    },
+    {
+      "id": "adamant_dodge_grants_damage",
+      "name": "Arbites Revelatum",
+      "type": "talent",
+      "x": 2.49,
+      "y": 17.35,
+      "img": "icons/adamant/adamant_dodge_grants_damage.png",
+      "description": "15% Damage for 5s after Successful Dodge.",
+      "notes": "stat buff: damage\n\nIncreases any damage by 15% for 5s; can be refreshed during active duration. Cyber-Mastiff is unaffected. Stacks additively with other damage buffs, and multiplicatively with power level buffs. \n\nProcs on successfully dodging enemy melee or ranged attacks (except Gunners, Reaper, Sniper), and disabler attacks (Pox Hound jump, Trapper net, Mutant grab). 'Successful dodge' means dodging an enemy attack that is locked on the player with an appropriately timed dodge or sliding action.\n\nThe Ghost, Hit & Run, and Stripped Down weapon blessings can proc this talent (only against ranged attacks)."
+    },
+    {
+      "id": "adamant_stacking_damage",
+      "name": "Justified Measures",
+      "type": "talent",
+      "x": 5.8,
+      "y": 17.35,
+      "img": "icons/adamant/adamant_stacking_damage.png",
+      "description": "+2% Damage on Successful Attack. 5 Max Stacks. Lasts 5s.",
+      "notes": "stat buff: damage\n\nHitting enemies with melee and ranged attacks, pushes, explosions, Break the Line, Voltaic Shock Mine, and Cyber-Mastiff grants stacks (up to 5); generates 1 stack per attack. Stacks last for 5s and can be refreshed during active duration. Per stack, increases any damage by 2% (up to +10%); Cyber-Mastiff is unaffected. Stacks additively with other damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "adamant_staggers_reduce_damage_taken",
+      "name": "Hold the Line",
+      "type": "talent",
+      "x": 9.12,
+      "y": 17.35,
+      "img": "icons/adamant/adamant_staggers_reduce_damage_taken.png",
+      "description": "Staggering an Enemy grants 1 stack(s) of +3% Damage Resistance, on the next Melee hit taken. Stacking 5 times and lasting 8s. Staggering Non-Human Sized Enemies grants 5 stack(s).",
+      "notes": "stat buff: damage_taken_multiplier\n\nHits with melee and ranged attacks, pushes, explosions, Break the Line (direct impact), Voltaic Shock Mine, and Cyber-Mastiff (only against human-sized enemies) that successfully stagger the target (including hits against already staggered targets) grant stacks (up to 5); stacks last for 8s or until taking a melee hit, and can be refreshed during active duration. Generates either 1 stack or 5 stacks depending on the staggered target:\n\nPer stack, reduces both toughness and health damage taken by 3%; the buff stacks multiplicatively with itself, up to ~14.1% damage reduction at max stacks (1-0.97⁵=0.1412), and with other damage reduction buffs."
+    },
+    {
+      "id": "adamant_elite_special_kills_reload_speed",
+      "name": "Judicious Efficiency",
+      "type": "talent",
+      "x": 1.38,
+      "y": 17.95,
+      "img": "icons/adamant/adamant_elite_special_kills_reload_speed.png",
+      "description": "20% Reload Speed on next reload after Elite Kill or Specialist Kill.",
+      "notes": "stat buff: reload_speed\n\nKilling an elite or a special increases reload animation speed by 20% for the next reload action; stacks additively with reload speed buff from Ruthless Efficiency and Celerity Stimm. This also increases the speed of the loading special action of Exterminator Shotguns and Combat Shotguns.\n\nThis talent also procs on kills by Cyber-Mastiff."
+    },
+    {
+      "id": "adamant_sprinting_sliding",
+      "name": "Rapid Movement",
+      "type": "talent",
+      "x": 3.59,
+      "y": 17.95,
+      "img": "icons/adamant/adamant_sprinting_sliding.png",
+      "description": "Sliding increases Sprint Speed by +5% for 5s. Kills restore +5% Stamina. 0.75s Cooldown.",
+      "notes": "stat buff: sprint_movement_speed\n\nfunction: add_stamina_percent\n\nThis talent does two things:\n\n(1) Sliding increases sprinting speed by 5% for 5s; can be refreshed during active duration. This sprint speed buff stacks multiplicatively with movement speed buffs from March, No Escape, Not Far Behind, and weapon blessings like Rev It Up.\n\n(2) Killing enemies replenishes 5% of maximum stamina; has an internal cooldown of 0.75s. This stamina replenishment also procs on kills by Cyber-Mastiff."
+    },
+    {
+      "id": "adamant_rebreather",
+      "name": "Rebreather",
+      "type": "talent",
+      "x": 4.7,
+      "y": 17.95,
+      "img": "icons/adamant/adamant_rebreather.png",
+      "description": "+20% Corruption Resistance and +75% Reduced Damage Taken from Toxic Gas.",
+      "stats": {
+        "Corruption Resistance %": 20
+      },
+      "notes": "stat buffs: \ncorruption_taken_multiplier\ndamage_taken_from_toxic_gas_multiplier\n\nReduces corruption damage taken from any enemy source that is dealing corruption damage by 20%; this includes Poxburster explosion, toxic gas, Poxwalker melee attacks, Pox Hound pounce, Beast of Nurgle vomit/slime/consumed, Daemonhost, grimoires, radiation (Expeditions mode), etc.\n\nAlso reduces corruption damage taken by toxic gas by 75%. Toxic gas is created by Dreg Tox Bomber grenades, the 'Pox Gas' mutator, and Karnak Twins events (ambush, boss fight).\n\nThese two damage reductions stack multiplicatively with each other (i.e. this talent by itself provides Arbitrator with 80% damage reduction against toxic gas; 1-0.8×0.25=0.8). They also stack multiplicatively with Corruption Resistance from curios, and other damage reduction buffs."
+    },
+    {
+      "id": "adamant_damage_vs_suppressed",
+      "name": "Cower, Miscreants!",
+      "type": "talent",
+      "x": 6.91,
+      "y": 17.95,
+      "img": "icons/adamant/adamant_damage_vs_suppressed.png",
+      "description": "+25% Damage vs Suppressed Enemies.",
+      "notes": "stat buff: damage_vs_suppressed\n\nIncreases any damage against enemies who are suppressed by 25%; Cyber-Mastiff is unaffected. Stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\nBreeds that can be suppressed: Armored Groaner, Groaner, Dreg Gunner, Dreg Stalker, Radio Operator, Reaper, Scab Gunner, Scab Shooter, Scab Stalker"
+    },
+    {
+      "id": "adamant_staggering_enemies_take_more_damage",
+      "name": "Target the Weak",
+      "type": "talent",
+      "x": 8.01,
+      "y": 17.95,
+      "img": "icons/adamant/adamant_staggering_enemies_take_more_damage.png",
+      "description": "Enemies staggered by your Melee Attacks take +15% more Melee Damage for 5s.",
+      "notes": "stat buff: melee_damage_taken_modifier\n\nHits with melee attacks, pushes and Break the Line (direct impact) that successfully stagger the target (including hits against already staggered targets) apply a debuff to enemies that increases their melee damage taken by 15%; does not stack with the same debuff from another Arbitrator. Can also be applied with melee special actions of ranged weapons. The debuff lasts for 5s and can be refreshed during active duration. Stacks additively with damage taken debuffs from Hive Scum's Virulent Strain, Ogryn's Hard Knocks, Soften Them Up, Pickaxe (weapon special), and Skitarius' Artificer Servo-Skull / Servo-Skull; and multiplicatively with the damage taken debuff from Nuncio-Aquila and others, with damage buffs, and with power level buffs."
+    },
+    {
+      "id": "adamant_first_melee_hit_increased_damage",
+      "name": "The Emperor's Fist",
+      "type": "talent",
+      "x": 10.22,
+      "y": 17.95,
+      "img": "icons/adamant/adamant_first_melee_hit_increased_damage.png",
+      "description": "+15% Melee Damage and +30% Impact on first Enemy hit with each attack.",
+      "notes": "stat buffs: \nmelee_damage\nimpact_modifier\n\nOnly against the first target hit by a melee attack, does two things:\n\n(1) Increases melee damage by 15%; stacks additively with other related damage buffs, and multiplicatively with power level buffs.\n\n(2) Increases the stagger strength by 30%; stacks additively with other stagger buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "adamant_crit_chance_on_kill",
+      "name": "Zealous Dedication",
+      "type": "talent",
+      "x": 2.49,
+      "y": 18.54,
+      "img": "icons/adamant/adamant_crit_chance_on_kill.png",
+      "description": "2% Critical Strike Chance on Kill. 8 Stacks. Lasts 10s.",
+      "notes": "stat buff: critical_strike_chance\n\nKilling enemies grants stacks (up to 8); stacks last for 10s and can be refreshed during active duration. Per stack, grants 2% additional crit chance to melee and ranged attacks; stacks additively with other sources of crit chance.\n\nThis talent also procs on kills by Cyber-Mastiff."
+    },
+    {
+      "id": "adamant_dodge_improvement",
+      "name": "Street Smarts",
+      "type": "talent",
+      "x": 5.8,
+      "y": 18.54,
+      "img": "icons/adamant/adamant_dodge_improvement.png",
+      "description": "Gain +1 Effective Dodges and +25% Dodge Duration.",
+      "stats": {
+        "Effective Dodges": 1,
+        "Dodge Duration %": 25
+      },
+      "notes": "stat buffs: \nextra_consecutive_dodges\ndodge_linger_time_modifier\n\nThis talent does two things:\n\n(1) Adds one effective dodge at all times; the total amount of effective dodges a character can perform varies depending on the dodge template of the currently wielded weapon or item.\n\n(2) Increases Arbitrator's base dodge linger time against melee attacks of 0.2s by 25% to 0.25s. 'Dodge linger time' refers to the time window in which a character is still considered to be in is_dodging state against an incoming attack after a dodge has technically ended. This makes the dodge window more forgiving in regard to player input timing."
+    },
+    {
+      "id": "adamant_cleave_after_push",
+      "name": "Drive them Back",
+      "type": "talent",
+      "x": 9.12,
+      "y": 18.54,
+      "img": "icons/adamant/adamant_cleave_after_push.png",
+      "description": "Pushing grants 75% Cleave for 5s.",
+      "notes": "stat buff: max_melee_hit_mass_attack_modifier\n\nPushing enemies increases the maximum hit mass limit of melee attacks by 75% for 5s, thereby allowing melee attacks to cleave more enemies; can be refreshed during active duration. The push action does not need to stagger the enemy (procs against monstrosities, Bulwark/Vanguards shields, Captains/Twins void shield). Stacks additively with related buff from Targets Acquired, the small cleave node, weapon blessings Devastating Strike, Savage Sweep, and Wrath, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "adamant_pinning_dog_elite_damage",
+      "name": "Target Selection",
+      "type": "talent",
+      "x": 1.38,
+      "y": 19.14,
+      "img": "icons/adamant/adamant_pinning_dog_elite_damage.png",
+      "description": "Killing a Pounced Elite / Specialist grants +15% Damage vs Elites and Specialists. Lasts 8s.",
+      "notes": "stat buffs: \ndamage_vs_elites\ndamage_vs_specials\n\nKilling human-sized elites or specials who are disabled ('pounced') by Cyber-Mastiff increases any damage against enemies with the elite or special tag by 15% for 8s; can be refreshed during active duration. Cyber-Mastiff is unaffected. Stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\nThis talent also procs on kills by Cyber-Mastiff.\n\nHuman-sized breeds with elite or special tag that can be 'pounced': Bombers, Flamers, Gunners, Mauler, Plasma Gunner, Radio Operator, Ragers, Shotgunners, Sniper, Trapper"
+    },
+    {
+      "id": "adamant_stacking_weakspot_strength",
+      "name": "Soulguilt Scan",
+      "type": "talent",
+      "x": 3.59,
+      "y": 19.14,
+      "img": "icons/adamant/adamant_stacking_weakspot_strength.png",
+      "description": "Weakspot Hits grant 2% Weakspot Strength. 8 Max Stacks. Lasts 10s.",
+      "notes": "stat buff: weakspot_power_level_modifier\n\nWeakspot hits with melee and ranged attacks grant stacks (up to 8); stacks last for 10s and can be refreshed during active duration. Per stack, increases the power level of melee and ranged attacks against weakspots by 2% (up to +16%); stacks additively with itself and with other power level buffs, and multiplicatively with damage buffs.\n\n'Power level buffs' increase the base power of attacks which benefits damage, stagger, and cleave (where applicable)."
+    },
+    {
+      "id": "adamant_clip_size",
+      "name": "Priority Endowment",
+      "type": "talent",
+      "x": 4.7,
+      "y": 19.14,
+      "img": "icons/adamant/adamant_clip_size.png",
+      "description": "+15% Clip Size, rounded up.",
+      "stats": {
+        "Clip Size %": 15
+      },
+      "notes": "stat buff: clip_size_modifier\n\nIncreases Arbitrator's maximum ammo in clip by 15%, rounds up. For example, Arbitrator with a weapon that has a max clip size of 2 bullets will now have a clip size of 2×1.15=2.3 bullets which is rounded up to 3."
+    },
+    {
+      "id": "adamant_increased_damage_to_high_health",
+      "name": "Target Priority",
+      "type": "talent",
+      "x": 6.91,
+      "y": 19.14,
+      "img": "icons/adamant/adamant_increased_damage_to_high_health.png",
+      "description": "15% Damage to Enemies above 75% Health.",
+      "notes": "stat buff: damage_vs_healthy\n\nAgainst enemies whose health is above 75%, increases any damage by 15%; Cyber-Mastiff is unaffected. Stacks additively with other damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "adamant_ranged_damage_on_melee_stagger",
+      "name": "Final Warning",
+      "type": "talent",
+      "x": 8.01,
+      "y": 19.14,
+      "img": "icons/adamant/adamant_ranged_damage_on_melee_stagger.png",
+      "description": "15% Ranged Damage on Melee Staggering Hits. Lasts 5s.",
+      "notes": "stat buff: ranged_damage\n\nHits with melee attacks, pushes and Break the Line (direct impact) that successfully stagger the target (including hits against already staggered targets) increase the damage of ranged attacks by 15% for 5s; can be refreshed during active duration. Stacks additively with other related damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "adamant_heavy_attacks_increase_damage",
+      "name": "Weight of the Lex",
+      "type": "talent",
+      "x": 10.22,
+      "y": 19.14,
+      "img": "icons/adamant/adamant_heavy_attacks_increase_damage.png",
+      "description": "Gain +15% Damage for 5s after Heavy Melee Attack.",
+      "notes": "stat buff: damage\n\nHitting an enemy with a heavy melee attack increases any damage by 15% for 5s; can be refreshed during active duration. Cyber-Mastiff is unaffected. Stacks additively with other damage buffs, and multiplicatively with power level buffs. Also procs against Bulwark/Vanguards shields and Captains/Twins void shield."
+    },
+    {
+      "id": "adamant_dog_applies_brittleness",
+      "name": "Serrated Maw",
+      "type": "talent",
+      "x": 1.38,
+      "y": 20.33,
+      "img": "icons/adamant/adamant_dog_applies_brittleness.png",
+      "description": "Your Cyber-Mastiff applies 6 Stacks of Brittleness on attack.",
+      "notes": "stat buff: rending_multiplier\n\nWhen Cyber-Mastiff attacks, the initial hit applies 6 rending debuff stacks ('brittleness') to the target boosting damage against armor types Carapace, Flak, Maniac, Unyielding; also boosts Cyber-Mastiff's damage.\n\nEach stack applies 2.5% rending (up to 40% max at 16 stacks), lasts 5s, and can be refreshed during active duration. Stacks additively with other rending debuffs ('brittleness'), and with rending buffs that only boost a character's own damage ('rending').\n\nThe following table lists all rending debuffs that are currently in the game. They stack separately with each other in regard to the maximum amount of rending on a target (100%):"
+    },
+    {
+      "id": "adamant_crits_rend",
+      "name": "Prosecution Blow",
+      "type": "talent",
+      "x": 3.59,
+      "y": 20.33,
+      "img": "icons/adamant/adamant_crits_rend.png",
+      "description": "+20% Rending on Ranged Critical Strike.",
+      "notes": "stat buff: ranged_critical_strike_rending_multiplier\n\nGrants 20% rending to critical ranged attacks boosting damage against armor types Carapace, Flak, Maniac, Unyielding. Only affects Arbitrator's own damage. Stacks additively with other rending buffs ('rending') and with rending debuffs that are applied to enemies ('brittleness')."
+    },
+    {
+      "id": "adamant_movement_speed_on_block",
+      "name": "March",
+      "type": "talent",
+      "x": 4.7,
+      "y": 20.33,
+      "img": "icons/adamant/adamant_movement_speed_on_block.png",
+      "description": "+15% Movement Speed on Ranged Hit. Lasts 3s.",
+      "notes": "stat buff: movement_speed\n\nHitting enemies with ranged attacks (including grenade/shock mine direct impact hits) increases movement speed by 15% for 3s; can be refreshed during active duration. Stacks additively with related buff from Castigator's Stance, No Escape, Not Far Behind, and multiplicatively with the sprint speed buff from Rapid Movement."
+    },
+    {
+      "id": "adamant_monster_hunter",
+      "name": "Monstrosity Hunter",
+      "type": "talent",
+      "x": 6.91,
+      "y": 20.33,
+      "img": "icons/adamant/adamant_monster_hunter.png",
+      "description": "+20% Damage to Ogryns and Monstrosities.",
+      "stats": {
+        "Damage vs Ogryns & Monsters %": 20
+      },
+      "notes": "stat buff: damage_vs_ogryn_and_monsters\n\nIncreases any damage by 20% against enemies with the ogryn tag (Bulwark, Crusher, Pack Master, Reaper) or against enemies with the monster tag (Beast of Nurgle, Chaos Spawn, Daemonhosts, Pack Master, Plague Ogryn, Prophet of Decay); Cyber-Mastiff is unaffected. Stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\nDoes not buff damage against Captains/Twins who do not have the monster tag."
+    },
+    {
+      "id": "adamant_melee_attacks_on_staggered_rend",
+      "name": "Strike Down",
+      "type": "talent",
+      "x": 8.01,
+      "y": 20.33,
+      "img": "icons/adamant/adamant_melee_attacks_on_staggered_rend.png",
+      "description": "+15% Melee Rending on Staggered Enemies.",
+      "notes": "stat buff: melee_rending_vs_staggered_multiplier\n\nAgainst enemies who are staggered, grants 15% rending to melee attacks boosting damage against armor types Carapace, Flak, Maniac, Unyielding. Only affects Arbitrator's own damage, Cyber-Mastiff is unaffected. Stacks additively with other rending buffs ('rending') and with rending debuffs that are applied to enemies ('brittleness')."
+    },
+    {
+      "id": "adamant_limit_dmg_taken_from_hits",
+      "name": "True Grit",
+      "type": "talent",
+      "x": 10.22,
+      "y": 20.33,
+      "img": "icons/adamant/adamant_limit_dmg_taken_from_hits.png",
+      "description": "Limit the maximum Health Damage Taken from an Attack to 50.",
+      "notes": "buff keyword: limit_health_damage_taken\n\nstat buff: max_health_damage_taken_per_hit\n\nLimits the maximum amount of health damage taken from any enemy attack to 50 (if the attack were to deal more than 50 health damage). Also applies to fall damage. Does not interact with any source of damage reduction. If an attack deals a portion of its damage as corruption damage (e.g. Poxwalker melee hits, Havoc enemies, etc), the appropriate amount of corruption damage will be dealt first, before the regular health damage amount, until the 50 damage limit."
+    },
+    {
+      "id": "adamant_companion_focus_elite",
+      "name": "Unleashed Brutality",
+      "type": "keystone",
+      "x": 4.14,
+      "y": 12.9,
+      "img": "icons/adamant/adamant_companion_focus_elite.png",
+      "exclusiveGroup": "dog_1",
+      "description": "Your Cyber-Mastiff prioritises Elite and Specialist Enemies, and deals +25% Damage against them.",
+      "notes": "stat buffs: \ncompanion_damage_vs_elites\ncompanion_damage_vs_special\n\nThis talent does two things: \n\n(1) Adds an alternative weight value during Cyber-Mastiff's target selection which manipulates the score calculation in favor of enemies with the elite or special tag to make it more likely that Cyber-Mastiff attacks them (prioritizing specials slightly over elites).\n\n(2) Increases Cyber-Mastiff's damage by 25% against enemies with the elite tag; stacks additively with Bloodlust, Execution Order, and Kill Order.\n\nBreeds with elite or special tag: Armoured Pox Hound, Bombers, Bulwark, Crusher, Flamers, Gunners, Maulers, Mutants, Plasma Gunner, Poxburster, Pox Hounds, Radio Operator, Ragers, Reaper, Shotgunners, Sniper, Trapper"
+    },
+    {
+      "id": "adamant_companion_focus_ranged",
+      "name": "Go Get 'Em!",
+      "type": "keystone",
+      "x": 7.46,
+      "y": 12.9,
+      "img": "icons/adamant/adamant_companion_focus_ranged.png",
+      "exclusiveGroup": "dog_1",
+      "description": "Your Cyber-Mastiff prioritises Ranged Enemies, and deals +50% Damage to them.",
+      "notes": "stat buff: companion_damage_vs_ranged\n\nThis talent does two things: \n\n(1) Adds an alternative weight value during Cyber-Mastiff's target selection which manipulates the score calculation in favor of enemies that are considered ranged to make it more likely that Cyber-Mastiff attacks them. Also increases the effective max range in which Cyber-Mastiff can automatically select potential targets from 16m to 45m.\n\n(2) Increases Cyber-Mastiff's damage by 50% against enemies that are considered ranged; stacks additively with Bloodlust, Execution Order, and Kill Order.\n\nBreeds that are considered ranged: Flamers, Gunners, Plasma Gunner, Shotgunners, Radio Operator, Reaper, Scab Shooter, Sniper, Stalkers"
+    },
+    {
+      "id": "adamant_disable_companion",
+      "name": "Lone Wolf",
+      "type": "keystone",
+      "x": 5.8,
+      "y": 13.19,
+      "img": "icons/adamant/adamant_disable_companion.png",
+      "description": "You are no longer accompanied by your Cyber-Mastiff. Gain +15% Toughness Damage Reduction, +10% Attack Speed, +20% Damage, and +1 increased Charges on your Blitz Abilities.\n\nYou also replenish charges of your Blitz Ability depending on the one chosen. Arbites Grenade every 45s, Voltaic Shock Mine every 90s.",
+      "notes": "stat buffs: \ntoughness_damage_taken_modifier\nattack_speed\ndamage\nextra_max_amount_of_grenades\n\nDisables Cyber-Mastiff. Additionally, does five things:\n\n(1) Grants 15% toughness damage reduction; stacks additively with the small toughness damage reduction node, the sum stacks multiplicatively with other damage reduction buffs.\n\n(2) Increases attack animation speed of both ranged and melee weapons by 10%; stacks additively with related buff from Execution Order, Hammer of Judgement, Inspiring Recitation, Retaliatory Force, Targets Acquired, and Celerity Stimm.\n\n(3) Increases any damage by 20%; stacks additively with other damage buffs, and multiplicatively with power level buffs.\n\n(4) Allows Arbitrator to carry 1 more grenade/shock mine; stacks additively with the 'Enhanced Blitz' difficulty mutator that adds another 2 grenades/shock mines to Arbitrator's maximum grenade/shock mine capacit"
+    },
+    {
+      "id": "adamant_execution_order",
+      "name": "Execution Order",
+      "type": "keystone",
+      "x": 2.49,
+      "y": 20.33,
+      "img": "icons/adamant/adamant_execution_order.png",
+      "exclusiveGroup": "keystone_1",
+      "description": "Periodically mark Elites, Specialists and Bosses for Mercy Sanction. Killing a marked enemy replenishes 15% Toughness.\n\nYour Cyber-Mastiff gains +150% Cyber-Mastiff Damage for 8s after attacking a marked enemy. You gain +10% Damage and +10% Attack Speed for 8s after killing a Marked Enemy.",
+      "notes": "stat buffs: \ncompanion_damage_modifier\ndamage\nattack_speed\n\nfunction: recover_percentage_toughness\n\nScans for targets within 40m to mark. Only marks targets who are inside Arbitrator's FOV and who have line of sight to Arbitrator. Valid targets are enemies with either the elite, the special, the monster, or the captain / cultist_captain tag; instantly marks monsters and captains within range, all other valid targets are marked one by one every 3s. There is no limit to how many total targets can be marked at the same time. Once marked, the outline remains on the target until it dies.\n\nKilling a marked enemy does four things:\n\n(1) Replenishes 15% of maximum toughness. The effectiveness of this toughness replenishment is affected by certain player debuffs like toxic gas.\n\n(2) Increases Cyber-Mastiff's damage by 150% for 8s; can be refreshed during active duration. Stacks additively with rel"
+    },
+    {
+      "id": "adamant_terminus_warrant",
+      "name": "Terminus Warrant",
+      "type": "keystone",
+      "x": 5.8,
+      "y": 20.33,
+      "img": "icons/adamant/adamant_terminus_warrant.png",
+      "exclusiveGroup": "keystone_1",
+      "description": "Ranged Attacks grant stacks of Melee Justice for each Enemy Hit (max 20), Weakspot hits grant 3 stacks. Wielding your Primary Weapon spends your Melee Justice stacks to grant you +10% Melee Strength and +20% Toughness Damage Reduction for 12s.\n\nMelee Hits grant stacks of Ranged Justice (max 20). Wielding your Secondary Weapon spends your Ranged Justice stacks to grant you +10% Ranged Strength, +50% Ranged Cleave and +50% Suppression for 12s.",
+      "notes": "Hitting enemies with ranged attacks (including grenade/shock mine direct impact hits) grants Melee Justice stacks (up to 20); generates 1 stack per enemy hit, weakspot hits generate 3 stacks. \n\nHitting enemies with melee attacks (Cyber-Mastiff attacks do not count) grants Ranged Justice stacks (up to 20); generates 1 stack per enemy hit. \n\nThese stacks of Melee Justice and Ranged Justice have no duration.\n\nMelee Justice\n\nstat buffs: \nmelee_power_level_modifier\ntoughness_damage_taken_multiplier\n\n• Starts when wielding the melee weapon, dropping all current stacks, and lasts for 12s \n• Increases the power level of melee attacks by 10%; stacks additively with other power level buffs, and multiplicatively with damage buffs; 'power level buffs' increase the base power of attacks which benefits damage, stagger, and cleave (where applicable)\n• Grants 20% toughness damage reduction; stacks multi"
+    },
+    {
+      "id": "adamant_forceful",
+      "name": "Forceful",
+      "type": "keystone",
+      "x": 9.12,
+      "y": 20.33,
+      "img": "icons/adamant/adamant_forceful.png",
+      "exclusiveGroup": "keystone_1",
+      "description": "Staggering Hits and Blocked Attacks grant Stacks of Forceful. Lasting 5s and stacking 10 times. Each stack gives +5% Impact and +2.5% Damage Resistance. Remove stack on damage taken.",
+      "notes": "stat buffs: \nimpact_modifier\ndamage_taken_multiplier\n\nHits with melee and ranged attacks, pushes, explosions, Break the Line (direct impact), and Electrocution (Voltaic Shock Mine, Voltaic Mandibles Augment) that successfully stagger the target (including hits against already staggered targets) as well as blocking melee and ranged attacks (shields only) grant stacks of Forceful (up to 10); generates 1 stack per attack, push, explosion, or block, can generate multiple stacks per charge action (Break the Line).\n\nForceful stacks last for 5s, can be refreshed during active duration, and are dropped one by one. Every instance of damage taken also removes one stack of Forceful (0.25s internal cooldown).\n\nPer Forceful stack, does two things:\n\n(1) Increases the stagger strength of attacks by 5% (up to +50%); stacks additively with other stagger buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "adamant_execution_order_crit",
+      "name": "Efficient Killer",
+      "type": "keystone_mod",
+      "x": 1.38,
+      "y": 21.52,
+      "img": "icons/adamant/adamant_execution_order_crit.png",
+      "requiresAll": [
+        "adamant_execution_order"
+      ],
+      "description": "Gain +10% Crit Chance and +25% Crit Damage on Marked Kill. Lasts 8s.",
+      "notes": "stat buffs: \ncritical_strike_chance\ncritical_strike_damage\n\nIn addition to Execution Order's base on kill effect, grants 10% additional crit chance to melee and ranged attacks; stacks additively with other sources of crit chance. Also increases critical hit damage of both melee and ranged attacks by 25%; stacks additively with other finesse damage buffs, and multiplicatively with non-finesse damage buffs and power level buffs."
+    },
+    {
+      "id": "adamant_execution_order_cdr",
+      "name": "Malocator",
+      "type": "keystone_mod",
+      "x": 2.49,
+      "y": 21.52,
+      "img": "icons/adamant/adamant_execution_order_cdr.png",
+      "requiresAll": [
+        "adamant_execution_order"
+      ],
+      "description": "+50% Cooldown Regeneration for 8s after Marked Kill.",
+      "notes": "function: restore_ability_resource\n\nIn addition to Execution Order's base on kill effect, reduces Arbitrator's remaining ability cooldown by 0.5s per second for 8 seconds in addition to Arbitrator's base combat ability cooldown rate of 1s per second. This results in a total cooldown reduction of 12s per proc by default (8s from base rate + 8×0.5s from talent). Can be refreshed during active duration.\n\nProcs separately from the base regen rate increase of curio stat Combat Ability Regeneration and the remaining cooldown reduction effects of Targeted Brutality (0.5s or 1s per hit) and Concentration Stimm (3s per second)."
+    },
+    {
+      "id": "adamant_execution_order_rending",
+      "name": "No Lenience",
+      "type": "keystone_mod",
+      "x": 3.59,
+      "y": 21.52,
+      "img": "icons/adamant/adamant_execution_order_rending.png",
+      "requiresAll": [
+        "adamant_execution_order"
+      ],
+      "description": "You gain +10% Rending for 8s after a Marked Kill.",
+      "notes": "stat buff: rending_multiplier\n\nIn addition to Execution Order's base on kill effect, grants 10% rending to all attacks boosting damage against armor types Carapace, Flak, Maniac, Unyielding (including damage of explosions and DoTs like Bleed and Burn applied by Arbitrator). Only affects Arbitrator's own damage, Cyber-Mastiff is unaffected. Stacks additively with other rending buffs ('rending') and with rending debuffs that are applied to enemies ('brittleness')."
+    },
+    {
+      "id": "adamant_terminus_warrant_cdr",
+      "name": "Obstinate",
+      "type": "keystone_mod",
+      "x": 4.7,
+      "y": 21.52,
+      "img": "icons/adamant/adamant_terminus_warrant_cdr.png",
+      "requiresAll": [
+        "adamant_terminus_warrant"
+      ],
+      "description": "Spending 20 stacks grants you +33% Ability Cooldown Regeneration, for 12s.",
+      "notes": "function: restore_ability_resource\n\nSwitching to the melee weapon with 20 stacks of Melee Justice or switching to the ranged weapon with 20 stacks of Ranged Justice reduces Arbitrator's remaining ability cooldown by 0.33s per second for 12 seconds in addition to Arbitrator's base combat ability cooldown rate of 1s per second. This results in a total cooldown reduction of 15.96s per proc by default (12s from base rate + 12×0.33s from talent). Can be refreshed during active duration.\n\nProcs separately from the base regen rate increase of curio stat Combat Ability Regeneration and the remaining cooldown reduction effects of Targeted Brutality (0.5s or 1s per hit) and Concentration Stimm (3s per second)."
+    },
+    {
+      "id": "adamant_terminus_warrant_support",
+      "name": "Terminal Decree",
+      "type": "keystone_mod",
+      "x": 6.91,
+      "y": 21.52,
+      "img": "icons/adamant/adamant_terminus_warrant_support.png",
+      "requiresAll": [
+        "adamant_terminus_warrant"
+      ],
+      "description": "For each stack you spend, replenish +1% Toughness to you and Allies in Coherency.",
+      "notes": "function: recover_percentage_toughness\n\nSwitching to the melee weapon with at least 1 stack of Melee Justice or switching to the ranged weapon with at least 1 stack of Ranged Justice replenishes 1% of maximum toughness per spent stack (up to 20%) to Arbitrator and to allies who are in coherency with Arbitrator. Does not stack with the same talent from another Arbitrator, each Arbitrator spreads their amounts separately. \n\nThe effectiveness of this talent's toughness replenishment is affected by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "adamant_forceful_stun_immune_and_block_all",
+      "name": "Adamant Will",
+      "type": "keystone_mod",
+      "x": 8.01,
+      "y": 21.52,
+      "img": "icons/adamant/adamant_forceful_stun_immune_and_block_all.png",
+      "requiresAll": [
+        "adamant_forceful"
+      ],
+      "description": "While at Max Stacks, and for 3s afterwards, Gain Stun Immunity, additionally, your perfect blocks can block all attacks.",
+      "notes": "buff keywords: \nstun_immune\nslowdown_immune\nblock_unblockable\n\nWhile having 10 stacks of Forceful and for 3s after dropping below 10 stacks of Forceful, does two things:\n\n(1) Grants immunity to stuns and slowdowns from both melee and ranged attacks.\n\n(2) On perfect block, allows Arbitrator to block any melee attack, including 'unblockable' attacks (e.g. Crusher or Mauler overheads, Plague Ogryn stomp, etc). This prevents any bleedthrough damage that would have happened otherwise; stamina damage taken is unaffected.\n\nNote that Arbitrator's Shock Maul & Shield and Shotpistol & Shield can block 'unblockable' melee or ranged attacks (Sniper shot) by default with all their blocking actions.\n\n'Perfect block' refers to perfect blocking. This is a blocking state which requires a successfully executed block action within 0.3s against an incoming attack. If the character has been blocking for long"
+    },
+    {
+      "id": "adamant_forceful_toughness_regen_per_stack",
+      "name": "Will of the Lex",
+      "type": "keystone_mod",
+      "x": 9.12,
+      "y": 21.52,
+      "img": "icons/adamant/adamant_forceful_toughness_regen_per_stack.png",
+      "requiresAll": [
+        "adamant_forceful"
+      ],
+      "description": "Replenish +0.5% Toughness each second per Stack.",
+      "notes": "function: recover_percentage_toughness\n\nPer Forceful stack, replenishes 0.5% of maximum toughness per second. This effect remains active while Arbitrator is disabled but is inactive while Arbitrator is knocked down. Does not interact with coherency toughness regeneration.\n\nThe effectiveness of this talent's toughness replenishment is affected by certain player debuffs like toxic gas."
+    },
+    {
+      "id": "adamant_forceful_offensive",
+      "name": "Targets Acquired",
+      "type": "keystone_mod",
+      "x": 10.22,
+      "y": 21.52,
+      "img": "icons/adamant/adamant_forceful_offensive.png",
+      "requiresAll": [
+        "adamant_forceful"
+      ],
+      "description": "While at Max Stacks, and for 3s afterwards, Gain +10% Attack Speed and +50% Cleave.",
+      "notes": "stat buffs: \nattack_speed\nmax_hit_mass_attack_modifier\n\nWhile having 10 stacks of Forceful and for 3s after dropping below 10 stacks of Forceful, does two things:\n\n(1) Increases attack animation speed of both ranged and melee weapons by 10%; stacks additively with related buff from Execution Order, Hammer of Judgement, Inspiring Recitation, Lone Wolf, Retaliatory Force, and Celerity Stimm.\n\n(2) Increases the maximum hit mass limit of melee and ranged attacks by 50%, thereby allowing attacks to cleave more enemies. Stacks additively with related buff from Drive them Back, the small cleave node, weapon blessings Devastating Strike, Savage Sweep, and Wrath, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "adamant_terminus_warrant_improved_combined",
+      "name": "Writ of Judgement",
+      "type": "keystone_mod",
+      "x": 5.8,
+      "y": 22.11,
+      "img": "icons/adamant/adamant_terminus_warrant_improved_combined.png",
+      "requiresAll": [
+        "adamant_terminus_warrant"
+      ],
+      "description": "Spending 20 stacks grants +10% Melee and Ranged Attack Speed as well as +10% Crit Chance for 12s.",
+      "notes": "stat buffs: \nmelee_attack_speed\nranged_attack_speed\ncritical_strike_chance\n\nWhen switching to the melee weapon with 20 stacks of Melee Justice or when switching to the ranged weapon with 20 stacks of Ranged Justice, this talent does three things, additionally to the base effects of Melee Justice and Ranged Justice:\n\n(1) Increases melee weapon attack animation speed by 10%. Stacks additively with related buffs from Hammer of Judgement, Inspiring Recitation, Lone Wolf, Retaliatory Force, and Celerity Stimm.\n\n(2) Increases ranged weapon attack animation speed by 10%. Stacks additively with related buffs from Inspiring Recitation, Lone Wolf, Retaliatory Force, and Celerity Stimm.\n\n(3) Grants 10% additional crit chance to melee and ranged attacks; stacks additively with other sources of crit chance.\n\nOnce procced, all buff effects remain active for 12s and can be refreshed during active durat"
+    },
+    {
+      "id": "adamant_execution_order_permastack",
+      "name": "Keeping Protocol",
+      "type": "keystone_mod",
+      "x": 1.93,
+      "y": 22.7,
+      "img": "icons/adamant/adamant_execution_order_permastack.png",
+      "requiresAll": [
+        "adamant_execution_order"
+      ],
+      "description": "Killing a Marked Enemy grants +1% Damage vs Monstrosities and +1% Damage Resistance vs Monstrosities. 30 Max Stacks. Lasts until the end of the Mission.",
+      "notes": "stat buffs: \ndamage_vs_monsters\nmonster_damage_taken_multiplier\n\nIn addition to Execution Order's base on kill effect, grants stacks (up to 30); stacks have no duration and are only dropped on player death. Per stack, does two things against enemies with the monster tag: \n\n(1) Increases any damage by 1% (up to +30%); Cyber-Mastiff is unaffected. Stacks additively with other damage buffs, and multiplicatively with power level buffs. \n\n(2) Reduces both toughness and health damage taken by 1%; the buff stacks multiplicatively with itself, up to ~26% damage reduction at max stacks (1-0.99³⁰=0.2602), and with other damage reduction buffs."
+    },
+    {
+      "id": "adamant_pinning_dog_bonus_moving_towards",
+      "name": "Not Far Behind",
+      "type": "keystone_mod",
+      "x": 3.04,
+      "y": 22.7,
+      "img": "icons/adamant/adamant_pinning_dog_bonus_moving_towards.png",
+      "requiresAll": [
+        "adamant_execution_order"
+      ],
+      "description": "Gain +10% Movement Speed and +10% Damage for 5s after Pounce.",
+      "notes": "stat buffs: \nmovement_speed\ndamage\n\nWhen Cyber-Mastiff disables ('pounces') human-sized enemies, does two things for 5s (can be refreshed during active duration):\n\n(1) Increases movement speed by 10%; stacks additively with related buff from Castigator's Stance, March, No Escape, and multiplicatively with the sprint speed buff from Rapid Movement.\n\n(2) Increases any damage by 10%; Cyber-Mastiff is unaffected. Stacks additively with other damage buffs, and multiplicatively with power level buffs."
+    },
+    {
+      "id": "adamant_forceful_ability_damage",
+      "name": "Arbites Vigilant",
+      "type": "keystone_mod",
+      "x": 8.57,
+      "y": 22.7,
+      "img": "icons/adamant/adamant_forceful_ability_damage.png",
+      "requiresAll": [
+        "adamant_forceful"
+      ],
+      "description": "On Combat Ability, Gain +2.5% Strength for each stack. Lasts 12s. Removes all Stacks.",
+      "notes": "stat buff: power_level_modifier\n\nUpon combat ability use, removes all current stacks of Forceful. Per removed stack of Forceful, increases the power level of melee and ranged attacks, explosions, and DoTs by 2.5% (up to +25%) for 12s; Cyber-Mastiff is unaffected. Stacks additively with other power level buffs, and multiplicatively with damage buffs.\n\n'Power level buffs' increase the base power of attacks which benefits damage, stagger, and cleave (where applicable)."
+    },
+    {
+      "id": "adamant_forceful_stagger_on_low_high",
+      "name": "Judicial Force",
+      "type": "keystone_mod",
+      "x": 9.67,
+      "y": 22.7,
+      "img": "icons/adamant/adamant_forceful_stagger_on_low_high.png",
+      "requiresAll": [
+        "adamant_forceful"
+      ],
+      "description": "Stagger nearby Enemies upon reaching 0 Stacks or 10 Stacks. 5s Cooldown (separate for each).",
+      "notes": "When reaching 10 stacks of Forceful or, alternatively, when reaching 0 stacks of Forceful, creates an explosion at Arbitrator's location that deals no damage but staggers surrounding enemies. The explosion has a radius of 2.5m and staggers all enemies except for Mutants, monstrosities, and Captains/Twins. Each explosion has a 5s internal cooldown that is tracked separately."
+    }
+  ],
+  "edges": [
+    [
+      "adamant_ammo_belt",
+      "adamant_armor"
+    ],
+    [
+      "adamant_ammo_belt",
+      "adamant_damage_reduction_after_elite_kill"
+    ],
+    [
+      "adamant_ammo_belt",
+      "adamant_staggered_enemies_deal_less_damage"
+    ],
+    [
+      "adamant_area_buff_drone_improved",
+      "adamant_drone_buff_talent"
+    ],
+    [
+      "adamant_area_buff_drone_improved",
+      "adamant_drone_debuff_talent"
+    ],
+    [
+      "adamant_area_buff_drone_improved",
+      "adamant_stacking_damage"
+    ],
+    [
+      "adamant_area_buff_drone_improved",
+      "base_cleave_node_buff_medium_1"
+    ],
+    [
+      "adamant_area_buff_drone_improved",
+      "base_impact_node_buff_medium_1"
+    ],
+    [
+      "adamant_armor",
+      "adamant_dog_attacks_electrocute"
+    ],
+    [
+      "adamant_armor",
+      "adamant_grenade_improved"
+    ],
+    [
+      "adamant_armor",
+      "adamant_melee_weakspot_hits_count_as_stagger"
+    ],
+    [
+      "adamant_armor",
+      "adamant_shock_mine"
+    ],
+    [
+      "adamant_armor",
+      "adamant_whistle"
+    ],
+    [
+      "adamant_charge",
+      "adamant_charge_toughness"
+    ],
+    [
+      "adamant_charge",
+      "adamant_dog_damage_after_ability"
+    ],
+    [
+      "adamant_charge",
+      "adamant_stacking_damage"
+    ],
+    [
+      "adamant_charge",
+      "adamant_staggers_reduce_damage_taken"
+    ],
+    [
+      "adamant_charge",
+      "base_impact_node_buff_medium_1"
+    ],
+    [
+      "adamant_charge_cooldown_reduction",
+      "adamant_charge_toughness"
+    ],
+    [
+      "adamant_charge_longer_distance",
+      "adamant_charge_toughness"
+    ],
+    [
+      "adamant_cleave_after_push",
+      "adamant_forceful"
+    ],
+    [
+      "adamant_cleave_after_push",
+      "adamant_heavy_attacks_increase_damage"
+    ],
+    [
+      "adamant_cleave_after_push",
+      "adamant_limit_dmg_taken_from_hits"
+    ],
+    [
+      "adamant_cleave_after_push",
+      "adamant_melee_attacks_on_staggered_rend"
+    ],
+    [
+      "adamant_cleave_after_push",
+      "adamant_ranged_damage_on_melee_stagger"
+    ],
+    [
+      "adamant_cleave_after_push",
+      "adamant_staggers_reduce_damage_taken"
+    ],
+    [
+      "adamant_clip_size",
+      "adamant_dodge_improvement"
+    ],
+    [
+      "adamant_clip_size",
+      "adamant_movement_speed_on_block"
+    ],
+    [
+      "adamant_clip_size",
+      "adamant_rebreather"
+    ],
+    [
+      "adamant_close_kills_restore_toughness",
+      "adamant_damage_after_reloading"
+    ],
+    [
+      "adamant_close_kills_restore_toughness",
+      "adamant_elite_special_kills_offensive_boost"
+    ],
+    [
+      "adamant_close_kills_restore_toughness",
+      "adamant_elite_special_kills_replenish_toughness"
+    ],
+    [
+      "adamant_close_kills_restore_toughness",
+      "adamant_multiple_hits_attack_speed"
+    ],
+    [
+      "adamant_close_kills_restore_toughness",
+      "adamant_shield_plates"
+    ],
+    [
+      "adamant_close_kills_restore_toughness",
+      "adamant_staggers_replenish_toughness"
+    ],
+    [
+      "adamant_close_kills_restore_toughness",
+      "adamant_stamina_spent_replenish_toughness"
+    ],
+    [
+      "adamant_close_kills_restore_toughness",
+      "adamant_toughness_regen_near_companion"
+    ],
+    [
+      "adamant_companion_coherency",
+      "adamant_damage_reduction_after_elite_kill"
+    ],
+    [
+      "adamant_companion_coherency",
+      "adamant_pinning_dog_kills_buff_allies"
+    ],
+    [
+      "adamant_companion_coherency",
+      "adamant_plasteel_plates"
+    ],
+    [
+      "adamant_companion_focus_elite",
+      "adamant_plasteel_plates"
+    ],
+    [
+      "adamant_companion_focus_elite",
+      "base_cleave_node_buff_medium_1"
+    ],
+    [
+      "adamant_companion_focus_ranged",
+      "adamant_plasteel_plates"
+    ],
+    [
+      "adamant_companion_focus_ranged",
+      "base_impact_node_buff_medium_1"
+    ],
+    [
+      "adamant_crit_chance_on_kill",
+      "adamant_crits_rend"
+    ],
+    [
+      "adamant_crit_chance_on_kill",
+      "adamant_dodge_grants_damage"
+    ],
+    [
+      "adamant_crit_chance_on_kill",
+      "adamant_dog_applies_brittleness"
+    ],
+    [
+      "adamant_crit_chance_on_kill",
+      "adamant_execution_order"
+    ],
+    [
+      "adamant_crit_chance_on_kill",
+      "adamant_pinning_dog_elite_damage"
+    ],
+    [
+      "adamant_crit_chance_on_kill",
+      "adamant_stacking_weakspot_strength"
+    ],
+    [
+      "adamant_crits_rend",
+      "adamant_execution_order"
+    ],
+    [
+      "adamant_crits_rend",
+      "adamant_stacking_weakspot_strength"
+    ],
+    [
+      "adamant_damage_after_reloading",
+      "start"
+    ],
+    [
+      "adamant_damage_reduction_after_elite_kill",
+      "adamant_dog_attacks_electrocute"
+    ],
+    [
+      "adamant_damage_reduction_after_elite_kill",
+      "adamant_reload_speed_aura"
+    ],
+    [
+      "adamant_damage_vs_staggered_aura",
+      "adamant_hitting_multiple_gives_tdr"
+    ],
+    [
+      "adamant_damage_vs_staggered_aura",
+      "adamant_plasteel_plates"
+    ],
+    [
+      "adamant_damage_vs_staggered_aura",
+      "adamant_staggered_enemies_deal_less_damage"
+    ],
+    [
+      "adamant_damage_vs_suppressed",
+      "adamant_increased_damage_to_high_health"
+    ],
+    [
+      "adamant_damage_vs_suppressed",
+      "adamant_stacking_damage"
+    ],
+    [
+      "adamant_disable_companion",
+      "adamant_plasteel_plates"
+    ],
+    [
+      "adamant_disable_companion",
+      "base_cleave_node_buff_medium_1"
+    ],
+    [
+      "adamant_disable_companion",
+      "base_impact_node_buff_medium_1"
+    ],
+    [
+      "adamant_dodge_grants_damage",
+      "adamant_elite_special_kills_reload_speed"
+    ],
+    [
+      "adamant_dodge_grants_damage",
+      "adamant_sprinting_sliding"
+    ],
+    [
+      "adamant_dodge_grants_damage",
+      "adamant_stacking_damage"
+    ],
+    [
+      "adamant_dodge_grants_damage",
+      "adamant_stance"
+    ],
+    [
+      "adamant_dodge_improvement",
+      "adamant_increased_damage_to_high_health"
+    ],
+    [
+      "adamant_dodge_improvement",
+      "adamant_monster_hunter"
+    ],
+    [
+      "adamant_dodge_improvement",
+      "adamant_movement_speed_on_block"
+    ],
+    [
+      "adamant_dodge_improvement",
+      "adamant_stacking_damage"
+    ],
+    [
+      "adamant_dodge_improvement",
+      "adamant_terminus_warrant"
+    ],
+    [
+      "adamant_dog_applies_brittleness",
+      "adamant_execution_order"
+    ],
+    [
+      "adamant_dog_applies_brittleness",
+      "adamant_pinning_dog_elite_damage"
+    ],
+    [
+      "adamant_dog_attacks_electrocute",
+      "adamant_pinning_dog_kills_buff_allies"
+    ],
+    [
+      "adamant_dog_pounces_bleed_nearby",
+      "adamant_elite_special_kills_offensive_boost"
+    ],
+    [
+      "adamant_dog_pounces_bleed_nearby",
+      "adamant_elite_special_kills_replenish_toughness"
+    ],
+    [
+      "adamant_dog_pounces_bleed_nearby",
+      "adamant_toughness_regen_near_companion"
+    ],
+    [
+      "adamant_elite_special_kills_offensive_boost",
+      "adamant_elite_special_kills_replenish_toughness"
+    ],
+    [
+      "adamant_elite_special_kills_offensive_boost",
+      "start"
+    ],
+    [
+      "adamant_elite_special_kills_reload_speed",
+      "adamant_pinning_dog_elite_damage"
+    ],
+    [
+      "adamant_elite_special_kills_replenish_toughness",
+      "adamant_toughness_regen_near_companion"
+    ],
+    [
+      "adamant_execution_order",
+      "adamant_execution_order_cdr"
+    ],
+    [
+      "adamant_execution_order",
+      "adamant_execution_order_crit"
+    ],
+    [
+      "adamant_execution_order",
+      "adamant_execution_order_rending"
+    ],
+    [
+      "adamant_execution_order_cdr",
+      "adamant_execution_order_permastack"
+    ],
+    [
+      "adamant_execution_order_cdr",
+      "adamant_pinning_dog_bonus_moving_towards"
+    ],
+    [
+      "adamant_execution_order_crit",
+      "adamant_execution_order_permastack"
+    ],
+    [
+      "adamant_execution_order_rending",
+      "adamant_pinning_dog_bonus_moving_towards"
+    ],
+    [
+      "adamant_first_melee_hit_increased_damage",
+      "adamant_heavy_attacks_increase_damage"
+    ],
+    [
+      "adamant_first_melee_hit_increased_damage",
+      "adamant_staggers_reduce_damage_taken"
+    ],
+    [
+      "adamant_forceful",
+      "adamant_forceful_offensive"
+    ],
+    [
+      "adamant_forceful",
+      "adamant_forceful_stun_immune_and_block_all"
+    ],
+    [
+      "adamant_forceful",
+      "adamant_forceful_toughness_regen_per_stack"
+    ],
+    [
+      "adamant_forceful",
+      "adamant_limit_dmg_taken_from_hits"
+    ],
+    [
+      "adamant_forceful",
+      "adamant_melee_attacks_on_staggered_rend"
+    ],
+    [
+      "adamant_forceful_ability_damage",
+      "adamant_forceful_stun_immune_and_block_all"
+    ],
+    [
+      "adamant_forceful_ability_damage",
+      "adamant_forceful_toughness_regen_per_stack"
+    ],
+    [
+      "adamant_forceful_offensive",
+      "adamant_forceful_stagger_on_low_high"
+    ],
+    [
+      "adamant_forceful_stagger_on_low_high",
+      "adamant_forceful_toughness_regen_per_stack"
+    ],
+    [
+      "adamant_grenade_improved",
+      "base_melee_damage_node_buff_medium_1"
+    ],
+    [
+      "adamant_grenade_improved",
+      "base_toughness_damage_reduction_node_buff_medium_1"
+    ],
+    [
+      "adamant_heavy_attacks_increase_damage",
+      "adamant_limit_dmg_taken_from_hits"
+    ],
+    [
+      "adamant_hitting_multiple_gives_tdr",
+      "adamant_melee_weakspot_hits_count_as_stagger"
+    ],
+    [
+      "adamant_increased_damage_to_high_health",
+      "adamant_monster_hunter"
+    ],
+    [
+      "adamant_melee_attacks_on_staggered_rend",
+      "adamant_ranged_damage_on_melee_stagger"
+    ],
+    [
+      "adamant_melee_weakspot_hits_count_as_stagger",
+      "adamant_staggered_enemies_deal_less_damage"
+    ],
+    [
+      "adamant_monster_hunter",
+      "adamant_terminus_warrant"
+    ],
+    [
+      "adamant_movement_speed_on_block",
+      "adamant_terminus_warrant"
+    ],
+    [
+      "adamant_multiple_hits_attack_speed",
+      "adamant_perfect_block_damage_boost"
+    ],
+    [
+      "adamant_multiple_hits_attack_speed",
+      "adamant_staggers_replenish_toughness"
+    ],
+    [
+      "adamant_multiple_hits_attack_speed",
+      "start"
+    ],
+    [
+      "adamant_perfect_block_damage_boost",
+      "adamant_shield_plates"
+    ],
+    [
+      "adamant_perfect_block_damage_boost",
+      "adamant_staggers_replenish_toughness"
+    ],
+    [
+      "adamant_plasteel_plates",
+      "adamant_reload_speed_aura"
+    ],
+    [
+      "adamant_plasteel_plates",
+      "base_cleave_node_buff_medium_1"
+    ],
+    [
+      "adamant_plasteel_plates",
+      "base_impact_node_buff_medium_1"
+    ],
+    [
+      "adamant_ranged_damage_on_melee_stagger",
+      "adamant_staggering_enemies_take_more_damage"
+    ],
+    [
+      "adamant_rebreather",
+      "adamant_stacking_damage"
+    ],
+    [
+      "adamant_reload_speed_aura",
+      "adamant_staggered_enemies_deal_less_damage"
+    ],
+    [
+      "adamant_shield_plates",
+      "adamant_staggers_replenish_toughness"
+    ],
+    [
+      "adamant_shield_plates",
+      "base_melee_damage_node_buff_medium_1"
+    ],
+    [
+      "adamant_shield_plates",
+      "base_toughness_damage_reduction_node_buff_medium_1"
+    ],
+    [
+      "adamant_shock_mine",
+      "base_toughness_damage_reduction_node_buff_medium_1"
+    ],
+    [
+      "adamant_sprinting_sliding",
+      "adamant_stacking_weakspot_strength"
+    ],
+    [
+      "adamant_stacking_damage",
+      "adamant_staggers_reduce_damage_taken"
+    ],
+    [
+      "adamant_stacking_damage",
+      "adamant_stance"
+    ],
+    [
+      "adamant_staggering_enemies_take_more_damage",
+      "adamant_staggers_reduce_damage_taken"
+    ],
+    [
+      "adamant_stamina_spent_replenish_toughness",
+      "base_toughness_damage_reduction_node_buff_medium_1"
+    ],
+    [
+      "adamant_stance",
+      "adamant_stance_elite_kills_stack_damage"
+    ],
+    [
+      "adamant_stance",
+      "base_cleave_node_buff_medium_1"
+    ],
+    [
+      "adamant_stance_dog_bloodlust",
+      "adamant_stance_elite_kills_stack_damage"
+    ],
+    [
+      "adamant_stance_elite_kills_stack_damage",
+      "adamant_stance_ranged_kills_transfer_ammo"
+    ],
+    [
+      "adamant_terminus_warrant",
+      "adamant_terminus_warrant_cdr"
+    ],
+    [
+      "adamant_terminus_warrant",
+      "adamant_terminus_warrant_improved_combined"
+    ],
+    [
+      "adamant_terminus_warrant",
+      "adamant_terminus_warrant_support"
+    ],
+    [
+      "adamant_toughness_regen_near_companion",
+      "base_ranged_damage_node_buff_medium_1"
+    ],
+    [
+      "adamant_toughness_regen_near_companion",
+      "base_toughness_damage_reduction_node_buff_medium_1"
+    ],
+    [
+      "adamant_whistle",
+      "base_ranged_damage_node_buff_medium_1"
+    ],
+    [
+      "adamant_whistle",
+      "base_toughness_damage_reduction_node_buff_medium_1"
+    ],
+    [
+      "base_cleave_node_buff_medium_1",
+      "base_impact_node_buff_medium_1"
+    ],
+    [
+      "base_melee_damage_node_buff_medium_1",
+      "base_toughness_damage_reduction_node_buff_medium_1"
+    ],
+    [
+      "base_ranged_damage_node_buff_medium_1",
+      "base_toughness_damage_reduction_node_buff_medium_1"
+    ]
+  ]
+}

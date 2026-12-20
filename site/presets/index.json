@@ -1,8 +1,18 @@
 [
   {
-    "id": "sn-1.14",
-    "name": "Darktide — Sister Novitiate (1.14.x)",
-    "file": "sister-novitiate-1.14.json"
+    "id": "arb-1.14",
+    "name": "Darktide — Arbitrator (1.14.x)",
+    "file": "arbitrator-1.14.json"
+  },
+  {
+    "id": "scum-1.14",
+    "name": "Darktide — Hive Scum (1.14.x)",
+    "file": "hive-scum-1.14.json"
+  },
+  {
+    "id": "og-1.14",
+    "name": "Darktide — Ogryn (1.14.x)",
+    "file": "ogryn-1.14.json"
   },
   {
     "id": "psy-1.14",
@@ -10,8 +20,23 @@
     "file": "psyker-1.14.json"
   },
   {
+    "id": "sk-1.14",
+    "name": "Darktide — Skitarius (1.14.x)",
+    "file": "skitarius-1.14.json"
+  },
+  {
+    "id": "sn-1.14",
+    "name": "Darktide — Sister Novitiate (1.14.x)",
+    "file": "sister-novitiate-1.14.json"
+  },
+  {
     "id": "vet-1.14",
     "name": "Darktide — Veteran (1.14.x)",
     "file": "veteran-1.14.json"
+  },
+  {
+    "id": "ze-1.14",
+    "name": "Darktide — Zealot (1.14.x)",
+    "file": "zealot-1.14.json"
   }
 ]
