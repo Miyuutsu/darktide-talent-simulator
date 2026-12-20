@@ -12,9 +12,7 @@
   ],
   "perks": [
     { "id": "hp5",   "label": "+5% Health",                 "stat": "Health", "pct": 5 },
-    { "id": "hp4",   "label": "+4% Health",                 "stat": "Health", "pct": 4 },
     { "id": "t5",    "label": "+5% Toughness",              "stat": "Toughness", "pct": 5 },
-    { "id": "t4",    "label": "+4% Toughness",              "stat": "Toughness", "pct": 4 },
     { "id": "cdr4",  "label": "+4% Combat Ability Regen",   "stat": "Ability Cooldown Reduction %", "flat": 4 },
     { "id": "sr12",  "label": "+12% Stamina Regeneration",  "stat": "Stamina Regen %", "flat": 12 },
     { "id": "tr30",  "label": "+30% Toughness Regen Speed", "stat": "Toughness Regen Speed %", "flat": 30 },
