@@ -519,3 +519,268 @@ dialog textarea {
   display: flex;
   justify-content: flex-end;
 }
+/* Disconnected / Orphaned Nodes (Darktide-style respec) */
+.node.active.orphaned {
+  border-color: #e05a5a !important;
+  box-shadow: 0 0 14px rgba(224, 90, 90, 0.7), inset 0 0 10px rgba(224, 90, 90, 0.35) !important;
+  background: rgba(90, 16, 16, 0.85) !important;
+}
+.node.active.orphaned .node-label {
+  color: #ffb3b0 !important;
+}
+.node.active.orphaned .node-img {
+  filter: saturate(0.75) brightness(0.95);
+}
+
+#summary-list li.orphaned-item {
+  border-left-color: #e05a5a;
+  background: rgba(224, 90, 90, 0.12);
+}
+
+.invalid-banner {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(58, 16, 16, 0.94);
+  border: 1px solid #e05a5a;
+  color: #ffd0ce;
+  font-size: 0.76rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+  pointer-events: auto;
+  white-space: nowrap;
+}
+.invalid-banner button {
+  padding: 2px 8px;
+  font-size: 0.72rem;
+}
+/* ============================================================================
+ * MOBILE LAYOUT & BOTTOM DRAWER (<= 900px — zero desktop impact)
+ * ============================================================================ */
+.mobile-only {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  html,
+  body {
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+
+  /* Compact, collapsible header */
+  .mobile-topbar {
+    padding: 6px 8px !important;
+    gap: 6px !important;
+  }
+  .mobile-topbar #tree-title {
+    font-size: 0.92rem !important;
+    line-height: 1.15;
+    margin: 0 !important;
+  }
+  .mobile-topbar #preset-select {
+    flex: 1 1 150px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 5px 8px;
+    font-size: 0.82rem;
+  }
+  .mobile-topbar #search-box {
+    font-size: 16px; /* Prevents mobile viewport auto-zoom on focus */
+  }
+  .mobile-tools-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  .mobile-topbar:not(.mobile-tools-open) #tree-subtitle,
+  .mobile-topbar:not(.mobile-tools-open) #search-box,
+  .mobile-topbar:not(.mobile-tools-open) #mode-play,
+  .mobile-topbar:not(.mobile-tools-open) #mode-edit,
+  .mobile-topbar:not(.mobile-tools-open) :has(> #mode-play):not(:has(#preset-select)),
+  .mobile-topbar:not(.mobile-tools-open) #btn-copy-code,
+  .mobile-topbar:not(.mobile-tools-open) #btn-apply-code,
+  .mobile-topbar:not(.mobile-tools-open) #btn-share-url,
+  .mobile-topbar:not(.mobile-tools-open) #btn-reset,
+  .mobile-topbar:not(.mobile-tools-open) #btn-edit-config,
+  .mobile-topbar:not(.mobile-tools-open) label:has(#file-load-config) {
+    display: none !important;
+  }
+
+  /* Give the talent tree canvas 100% width regardless of flex/grid parent */
+  #canvas-wrapper {
+    flex: 1 1 100% !important;
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    touch-action: none;
+  }
+
+  /* Compact zoom bar positioned above mobile dock */
+  .mobile-zoom-bar {
+    bottom: 58px !important;
+    left: 8px !important;
+    right: auto !important;
+    padding: 4px 6px !important;
+    gap: 4px !important;
+    z-index: 25;
+  }
+  .mobile-zoom-bar #btn-zoom-in,
+  .mobile-zoom-bar #btn-zoom-out,
+  .mobile-zoom-bar #btn-zoom-100,
+  .mobile-zoom-bar #zoom-readout {
+    display: none !important;
+  }
+
+  .invalid-banner {
+    max-width: calc(100% - 16px);
+    flex-wrap: wrap;
+    justify-content: center;
+    white-space: normal;
+  }
+
+  /* Slide-up bottom drawer for Inspector / Stats / Builds */
+  aside {
+    position: fixed !important;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 72dvh !important;
+    max-height: 72dvh !important;
+    z-index: 40;
+    border-left: none !important;
+    border-top: 1px solid var(--border);
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.88);
+    transform: translateY(105%);
+    transition: transform 0.22s ease;
+  }
+  aside.mobile-open {
+    transform: translateY(0);
+  }
+  aside .tab-pane.active {
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mobile-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 12px 5px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .mobile-drawer-pill {
+    width: 36px;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--border);
+    margin: 0 auto;
+  }
+  .mobile-drawer-close {
+    padding: 3px 10px;
+    font-size: 0.76rem;
+  }
+
+  .mobile-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 38;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .mobile-backdrop.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Floating bottom dock inside canvas */
+  .mobile-dock {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    z-index: 26;
+    pointer-events: none;
+  }
+  .mobile-sel-bar,
+  .mobile-dock-row {
+    pointer-events: auto;
+  }
+  .mobile-sel-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: rgba(18, 20, 26, 0.94);
+    border: 1px solid var(--border);
+    font-size: 0.78rem;
+  }
+  .mobile-sel-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mobile-sel-state {
+    color: var(--muted);
+    font-size: 0.72rem;
+  }
+  .mobile-sel-bar button {
+    padding: 3px 8px;
+    font-size: 0.74rem;
+    flex-shrink: 0;
+  }
+  .mobile-dock-row {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr 1fr;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 10px;
+    background: rgba(16, 18, 24, 0.94);
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+  }
+  .mobile-dock-row button {
+    padding: 7px 6px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  .mobile-dock-row button.tap-inspect {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  #toast {
+    bottom: 66px !important;
+    z-index: 60;
+    max-width: calc(100vw - 24px);
+    text-align: center;
+  }
+
+  dialog#config-modal {
+    width: calc(100vw - 20px);
+    max-width: none;
+    max-height: 88dvh;
+  }
+}

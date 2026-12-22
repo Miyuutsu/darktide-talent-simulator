@@ -117,6 +117,12 @@ let inspectedId = null;
 let hoveredId = null;
 let linkSourceId = null;
 let searchTerm = "";
+let mobileTapMode = "select"; // 'select' | 'inspect' (mobile only)
+let lastTouchDragAt = 0;
+
+function isMobileLayout() {
+  return window.matchMedia("(max-width: 900px)").matches;
+}
 
 const CELL_W = 136.8;
 const CELL_H = 127.2;
@@ -520,7 +526,7 @@ function getAllVisualConflicts(nodeId) {
   return out;
 }
 
-function evaluateAdd(nodeId, state = ranks) {
+function evaluateAdd(nodeId, state = ranks, invalidSet = null) {
   const node = nodeMap.get(nodeId);
   if (!node) return { ok: false, reason: "Unknown node." };
 
@@ -550,21 +556,24 @@ function evaluateAdd(nodeId, state = ranks) {
     return { ok: false, reason: `Requires ${node.minPointsSpent} points spent in earlier tiers.` };
   }
 
+  const invalid = invalidSet || findInvalidNodes(state);
+  const isConnected = id => getRank(id, state) > 0 && !invalid.has(id);
+
   if (node.requiresAll.length > 0) {
-    const missing = node.requiresAll.filter(id => getRank(id, state) === 0);
+    const missing = node.requiresAll.filter(id => !isConnected(id));
     if (missing.length > 0) {
       return { ok: false, reason: `Requires: ${missing.map(id => nodeMap.get(id)?.name || id).join(", ")}.` };
     }
   }
 
-  if (node.requiresAny.length > 0 && !node.requiresAny.some(id => getRank(id, state) > 0)) {
+  if (node.requiresAny.length > 0 && !node.requiresAny.some(id => isConnected(id))) {
     return { ok: false, reason: `Requires one of: ${node.requiresAny.map(id => nodeMap.get(id)?.name || id).join(" or ")}.` };
   }
 
   const neighbors = adjMap.get(nodeId);
   if (!node.isRoot && neighbors && neighbors.size > 0) {
-    if (![...neighbors].some(nb => getRank(nb, state) > 0)) {
-      return { ok: false, reason: "Must connect to an active adjacent node." };
+    if (![...neighbors].some(nb => isConnected(nb))) {
+      return { ok: false, reason: "Must connect to an active connected node." };
     }
   }
 
@@ -605,9 +614,15 @@ function findInvalidNodes(simState) {
 }
 
 window.tryAddRank = function tryAddRank(nodeId) {
-  const check = evaluateAdd(nodeId);
+  const prevBroken = findInvalidNodes(ranks);
+  const check = evaluateAdd(nodeId, ranks, prevBroken);
   if (!check.ok) { showToast(check.reason); return; }
   ranks[nodeId] = getRank(nodeId) + 1;
+  const nextBroken = findInvalidNodes(ranks);
+  const reconnected = [...prevBroken].filter(id => !nextBroken.has(id)).length;
+  if (reconnected > 0) {
+    showToast(`Reconnected ${reconnected} node${reconnected === 1 ? "" : "s"}.`);
+  }
   saveCurrentDraft();
   syncUrlHashQuiet();
   render();
@@ -619,28 +634,46 @@ window.tryRemoveRank = function tryRemoveRank(nodeId, cascade = false) {
   const cur = getRank(nodeId);
   if (cur <= 0) return;
 
+  const prevBroken = findInvalidNodes(ranks);
   const sim = { ...ranks, [nodeId]: cur - 1 };
   if (sim[nodeId] === 0) delete sim[nodeId];
 
   if (!cascade) {
-    const broken = findInvalidNodes(sim);
-    if (broken.size > 0) {
-      const names = [...broken].map(id => nodeMap.get(id).name).slice(0, 3).join(", ");
-      showToast(`Required by ${names}${broken.size > 3 ? "..." : ""}. Shift+Click to cascade-remove.`);
-      return;
-    }
     ranks = sim;
+    const broken = findInvalidNodes(ranks);
+    const newlyBroken = [...broken].filter(id => !prevBroken.has(id)).length;
+    if (newlyBroken > 0) {
+      showToast(`${newlyBroken} node${newlyBroken === 1 ? "" : "s"} disconnected (highlighted red). Reconnect or Shift+Click to cascade.`);
+    }
   } else {
     let broken = findInvalidNodes(sim);
-    while (broken.size > 0) {
-      for (const id of broken) delete sim[id];
+    let toDrop = [...broken].filter(id => !prevBroken.has(id));
+    while (toDrop.length > 0) {
+      for (const id of toDrop) delete sim[id];
       broken = findInvalidNodes(sim);
+      toDrop = [...broken].filter(id => !prevBroken.has(id));
     }
     ranks = sim;
   }
   saveCurrentDraft();
   syncUrlHashQuiet();
   render();
+};
+
+window.pruneDisconnected = function pruneDisconnected() {
+  const broken = findInvalidNodes(ranks);
+  if (!broken.size) return;
+  for (const id of broken) delete ranks[id];
+  saveCurrentDraft();
+  syncUrlHashQuiet();
+  render();
+  showToast(`Removed ${broken.size} disconnected node${broken.size === 1 ? "" : "s"}.`);
+};
+
+window.focusFirstDisconnected = function focusFirstDisconnected() {
+  const broken = findInvalidNodes(ranks);
+  const first = broken.values().next().value;
+  if (first) window.focusNode(first);
 };
 
 /* ============================================================================
@@ -657,7 +690,8 @@ function zoomAt(clientX, clientY, factor) {
   const rect = document.getElementById("canvas-wrapper").getBoundingClientRect();
   const mx = clientX - rect.left, my = clientY - rect.top;
   const wx = (mx - view.x) / view.scale, wy = (my - view.y) / view.scale;
-  const nextScale = Math.min(2.4, Math.max(0.28, view.scale * factor));
+  const minScale = isMobileLayout() ? 0.16 : 0.28;
+  const nextScale = Math.min(2.4, Math.max(minScale, view.scale * factor));
   view.x = mx - wx * nextScale;
   view.y = my - wy * nextScale;
   view.scale = nextScale;
@@ -679,18 +713,19 @@ function fitView(align = "fit") {
   const minY = Math.min(...ys) - 85,  maxY = Math.max(...ys) + 115;
   const w = maxX - minX, h = maxY - minY;
 
+  const mobile = isMobileLayout();
   if (align === "top" || align === "bottom") {
-    const scale = Math.min(1.0, Math.max(0.55, (rect.width - 40) / w));
+    const scale = Math.min(1.0, Math.max(mobile ? 0.34 : 0.55, (rect.width - 40) / w));
     view.scale = scale;
     view.x = (rect.width - w * scale) / 2 - minX * scale;
     view.y = align === "top"
       ? 24 - minY * scale
-      : (rect.height - 68) - maxY * scale;
+      : (rect.height - (mobile ? 116 : 68)) - maxY * scale;
   } else {
-    const scale = Math.min(1.2, Math.max(0.25, Math.min((rect.width - 40) / w, (rect.height - 80) / h)));
+    const scale = Math.min(1.2, Math.max(mobile ? 0.16 : 0.25, Math.min((rect.width - 40) / w, (rect.height - (mobile ? 130 : 80)) / h)));
     view.scale = scale;
     view.x = (rect.width - w * scale) / 2 - minX * scale;
-    view.y = (rect.height - h * scale) / 2 - minY * scale;
+    view.y = ((mobile ? rect.height - 60 : rect.height) - h * scale) / 2 - minY * scale;
   }
   applyTransform();
 }
@@ -722,6 +757,7 @@ function render() {
   emptyEl.classList.toggle("hidden", config.nodes.length > 0 || mode === "edit");
 
   const q = searchTerm.trim().toLowerCase();
+  const invalidNodes = findInvalidNodes(ranks);
 
   let svgHtml = "";
   for (const [aId, bId] of config.edges) {
@@ -729,16 +765,22 @@ function render() {
     if (!a || !b) continue;
     const pa = getCoords(a), pb = getCoords(b);
     const aAct = getRank(aId) > 0, bAct = getRank(bId) > 0;
+    const aInv = invalidNodes.has(aId), bInv = invalidNodes.has(bId);
 
     let stroke = "#2e2d2b", sw = 2.0;   // Unreachable (subdued neutral dark grey)
     if (aAct && bAct) {
-      const isGold = ["act", "ability", "blitz", "subnode"].includes(a.type) || ["act", "ability", "blitz", "subnode"].includes(b.type);
-      const isAura = a.type === "aura" || b.type === "aura";
-      const isPurple = a.type === "keystone" || b.type === "keystone" || a.type === "keystone_mod" || b.type === "keystone_mod";
-      stroke = isAura ? "#59c98d" : (isGold ? "#dfb647" : (isPurple ? "#b56bff" : "#5bc0eb"));
-      sw = 3.5;
-    } else if (aAct || bAct) {
-      stroke = "#5e5c57";               // Reachable (subdued stone grey, zero blue)
+      if (aInv || bInv) {
+        stroke = "#e05a5a";             // Disconnected active path
+        sw = 3.2;
+      } else {
+        const isGold = ["act", "ability", "blitz", "subnode"].includes(a.type) || ["act", "ability", "blitz", "subnode"].includes(b.type);
+        const isAura = a.type === "aura" || b.type === "aura";
+        const isPurple = a.type === "keystone" || b.type === "keystone" || a.type === "keystone_mod" || b.type === "keystone_mod";
+        stroke = isAura ? "#59c98d" : (isGold ? "#dfb647" : (isPurple ? "#b56bff" : "#5bc0eb"));
+        sw = 3.5;
+      }
+    } else if ((aAct && !aInv) || (bAct && !bInv)) {
+      stroke = "#5e5c57";               // Reachable from connected tree
       sw = 2.4;
     }
     svgHtml += `<line x1="${pa.px}" y1="${pa.py}" x2="${pb.px}" y2="${pb.py}" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" />`;
@@ -750,11 +792,15 @@ function render() {
   for (const node of config.nodes) {
     const { px, py } = getCoords(node);
     const r = getRank(node.id);
-    const addCheck = evaluateAdd(node.id);
+    const isOrphan = r > 0 && invalidNodes.has(node.id);
+    const addCheck = evaluateAdd(node.id, ranks, invalidNodes);
 
     const div = document.createElement("div");
     div.className = `node type-${node.type || "talent"}`;
-    if (r > 0) div.classList.add("active");
+    if (r > 0) {
+      div.classList.add("active");
+      if (isOrphan) div.classList.add("orphaned");
+    }
     else if (addCheck.ok) div.classList.add("available");
     else if (addCheck.blocked) div.classList.add("blocked");
 
@@ -783,8 +829,9 @@ function render() {
   }
 
   document.getElementById("points-spent").textContent = getTotalPoints();
-  renderSummary();
-  renderStatsTable();
+  renderInvalidBanner(invalidNodes);
+  renderSummary(invalidNodes);
+  renderStatsTable(invalidNodes);
   if (mode === "play" && (hoveredId || inspectedId)) renderInspector(hoveredId || inspectedId);
   else if (mode === "edit") populateNodeEditor(inspectedId);
 }
@@ -822,13 +869,13 @@ function renderConflictOverlay() {
 
 function attachNodeEvents(div, node) {
   div.addEventListener("mouseenter", () => {
-    if (mode !== "play") return;
+    if (mode !== "play" || isMobileLayout()) return;
     hoveredId = node.id;
     renderInspector(node.id);
     renderConflictOverlay();
   });
   div.addEventListener("mouseleave", () => {
-    if (mode !== "play") return;
+    if (mode !== "play" || isMobileLayout()) return;
     hoveredId = null;
     if (inspectedId) renderInspector(inspectedId);
     renderConflictOverlay();
@@ -844,13 +891,20 @@ function attachNodeEvents(div, node) {
   div.addEventListener("click", (e) => {
     e.stopPropagation();
     if (div._justDragged) { div._justDragged = false; return; }
+    if (Date.now() - lastTouchDragAt < 350) return;
     if (mode === "play") {
       inspectedId = node.id;
+      if (isMobileLayout() && mobileTapMode === "inspect") {
+        renderInspector(node.id);
+        openMobileDrawer("inspector");
+        return;
+      }
       const r = getRank(node.id);
       if (e.shiftKey && r > 0) tryRemoveRank(node.id, true);
       else if (node.maxRank === 1 && r > 0) tryRemoveRank(node.id, false);
       else tryAddRank(node.id);
       renderInspector(node.id);
+      if (isMobileLayout()) updateMobileSelectionBar(node.id);
     } else {
       handleEditorNodeClick(node.id);
     }
@@ -867,20 +921,44 @@ function attachNodeEvents(div, node) {
   });
 }
 
+function renderInvalidBanner(invalidNodes = findInvalidNodes(ranks)) {
+  const wrap = document.getElementById("canvas-wrapper");
+  if (!wrap) return;
+  let banner = document.getElementById("invalid-banner");
+  if (!banner) {
+    banner = document.createElement("div");
+    banner.id = "invalid-banner";
+    banner.className = "invalid-banner hidden";
+    wrap.appendChild(banner);
+  }
+  const show = mode === "play" && invalidNodes.size > 0;
+  banner.classList.toggle("hidden", !show);
+  if (!show) return;
+  banner.innerHTML = `
+    <span>&#9888; <strong>${invalidNodes.size}</strong> disconnected node${invalidNodes.size === 1 ? "" : "s"}</span>
+    <button type="button" onclick="focusFirstDisconnected()">Jump</button>
+    <button type="button" class="danger" onclick="pruneDisconnected()">Remove All</button>
+  `;
+}
+
 function renderInspector(nodeId) {
   const node = nodeMap.get(nodeId);
   const body = document.getElementById("inspector-body");
   if (!node) return;
 
+  const invalidNodes = findInvalidNodes(ranks);
   const r = getRank(node.id);
-  const check = evaluateAdd(node.id);
+  const isOrphan = r > 0 && invalidNodes.has(node.id);
+  const check = evaluateAdd(node.id, ranks, invalidNodes);
   const pairConflicts = [...getPairwiseConflicts(node.id)].map(id => nodeMap.get(id).name);
   const statEntries = Object.entries(node.stats || {});
 
-  const statusClass = (r > 0 || check.ok) ? "ok" : "error";
+  const statusClass = isOrphan ? "error" : ((r > 0 || check.ok) ? "ok" : "error");
   const statusText = node.autoActive
     ? "Always Active (Core Hub)"
-    : (r >= node.maxRank ? "Active" : (r > 0 ? `Rank ${r}/${node.maxRank} — ${check.reason}` : check.reason));
+    : (isOrphan
+      ? "Disconnected — reconnect to the tree or click to remove."
+      : (r >= node.maxRank ? "Active" : (r > 0 ? `Rank ${r}/${node.maxRank} — ${check.reason}` : check.reason)));
 
   const groupHtml = node.exclusiveGroup ? `<br/>Group: <strong>${escapeHtml(getGroupSpec(node.exclusiveGroup).label)}</strong>` : "";
   const conflictHtml = pairConflicts.length ? `<br/>Mutually exclusive with: <span style="color:#ff9c99">${escapeHtml(pairConflicts.join(", "))}</span>` : "";
@@ -913,7 +991,7 @@ function renderInspector(nodeId) {
   `;
 }
 
-function renderSummary() {
+function renderSummary(invalidNodes = findInvalidNodes(ranks)) {
   const ul = document.getElementById("summary-list");
   const picked = config.nodes.filter(n => getRank(n.id) > 0 && !n.autoActive);
   document.getElementById("selected-count").textContent = picked.length;
@@ -924,9 +1002,10 @@ function renderSummary() {
   ul.innerHTML = picked.map(n => {
     const r = getRank(n.id);
     const rk = n.maxRank > 1 ? ` (${r}/${n.maxRank})` : "";
-    return `<li class="cat-${escapeHtml(n.type)}" onclick="focusNode('${n.id}')">
+    const orphan = invalidNodes.has(n.id);
+    return `<li class="cat-${escapeHtml(n.type)}${orphan ? " orphaned-item" : ""}" onclick="focusNode('${n.id}')">
       <span><strong>${escapeHtml(n.name)}</strong>${rk}</span>
-      <span style="color:var(--muted); font-size:0.7rem;">${escapeHtml(n.type)}</span>
+      <span style="color:${orphan ? "#ff9c99" : "var(--muted)"}; font-size:0.7rem;">${orphan ? "disconnected" : escapeHtml(n.type)}</span>
     </li>`;
   }).join("");
 }
@@ -981,6 +1060,7 @@ window.focusNode = (id) => {
   const n = nodeMap.get(id);
   if (!n) return;
   inspectedId = id;
+  if (isMobileLayout()) closeMobileDrawer();
   const rect = document.getElementById("canvas-wrapper").getBoundingClientRect();
   const { px, py } = getCoords(n);
   view.x = rect.width / 2 - px * view.scale;
@@ -1091,7 +1171,7 @@ function computeCurioStats() {
   return out;
 }
 
-function renderStatsTable() {
+function renderStatsTable(invalidNodes = findInvalidNodes(ranks)) {
   const tbody = document.getElementById("stats-tbody");
   const havocControl = document.getElementById("havoc-control");
   const havocSummary = document.getElementById("havoc-summary");
@@ -1125,7 +1205,7 @@ function renderStatsTable() {
 
   for (const n of config.nodes) {
     const r = getRank(n.id);
-    if (r <= 0 || !n.stats) continue;
+    if (r <= 0 || !n.stats || invalidNodes.has(n.id)) continue;
     for (const [k, v] of Object.entries(n.stats)) {
       const num = Number(v);
       if (Number.isNaN(num)) continue;
@@ -1478,17 +1558,19 @@ window.deleteSavedBuild = i => {
 async function copyCurrentCode() {
   if (!config.nodes.length) { showToast("Load a tree first."); return; }
   const code = encodeBuildCode();
+  const bad = findInvalidNodes(ranks).size;
   document.getElementById("build-code-input").value = code;
   await navigator.clipboard.writeText(code);
-  showToast(`Copied code: ${code}`);
+  showToast(`Copied code: ${code}${bad ? ` (⚠ ${bad} disconnected)` : ""}`);
 }
 
 async function copyCurrentUrl() {
   if (!config.nodes.length) { showToast("Load a tree first."); return; }
   syncUrlHashQuiet();
+  const bad = findInvalidNodes(ranks).size;
   const url = `${location.href.split("#")[0]}#${encodeBuildCode()}`;
   await navigator.clipboard.writeText(url);
-  showToast("Shareable build link copied.");
+  showToast(`Shareable build link copied.${bad ? ` (⚠ ${bad} disconnected)` : ""}`);
 }
 
 /* ============================================================================
@@ -1768,3 +1850,185 @@ document.getElementById("btn-apply-code").addEventListener("click", () => {
   const code = prompt("Paste a build code or share link:");
   if (code) applyBuildCode(code);
 });
+/* ============================================================================
+ * MOBILE DRAWER & TOUCH PAN / PINCH-TO-ZOOM
+ * ============================================================================ */
+function openMobileDrawer(tabName) {
+  const aside = document.querySelector("aside");
+  const backdrop = document.getElementById("mobile-backdrop");
+  if (!aside) return;
+  if (tabName && mode === "play") {
+    document.querySelector(`#play-tabs button[data-tab="${tabName}"]`)?.click();
+  }
+  aside.classList.add("mobile-open");
+  backdrop?.classList.add("show");
+}
+
+function closeMobileDrawer() {
+  document.querySelector("aside")?.classList.remove("mobile-open");
+  document.getElementById("mobile-backdrop")?.classList.remove("show");
+}
+
+function updateMobileSelectionBar(nodeId) {
+  const bar = document.getElementById("mobile-sel-bar");
+  const node = nodeMap.get(nodeId);
+  if (!bar || !node) return;
+  const r = getRank(node.id);
+  const status = r > 0 ? (findInvalidNodes(ranks).has(node.id) ? "Disconnected" : "Active") : "Inactive";
+  bar.innerHTML = `
+    <span class="mobile-sel-name"><strong>${escapeHtml(node.name)}</strong> <span class="mobile-sel-state">(${status})</span></span>
+    <button type="button" onclick="openMobileDrawer('inspector')">Details &rsaquo;</button>
+  `;
+  bar.classList.remove("hidden");
+}
+
+window.openMobileDrawer = openMobileDrawer;
+window.closeMobileDrawer = closeMobileDrawer;
+
+(function initMobileUI() {
+  // 1. Tag header & zoom bar dynamically so index.html needs no edits
+  const presetEl = document.getElementById("preset-select");
+  const topbar = presetEl?.closest("header, .topbar, .header");
+  if (topbar) {
+    topbar.classList.add("mobile-topbar");
+    const toolsBtn = document.createElement("button");
+    toolsBtn.type = "button";
+    toolsBtn.id = "btn-mobile-tools";
+    toolsBtn.className = "mobile-only mobile-tools-btn";
+    toolsBtn.textContent = "Tools ▾";
+    toolsBtn.addEventListener("click", () => {
+      const open = topbar.classList.toggle("mobile-tools-open");
+      toolsBtn.textContent = open ? "Tools ▴" : "Tools ▾";
+    });
+    presetEl.insertAdjacentElement("afterend", toolsBtn);
+  }
+
+  const zoomBar = document.getElementById("btn-fit")?.parentElement;
+  if (zoomBar && zoomBar !== wrapper) zoomBar.classList.add("mobile-zoom-bar");
+
+  // 2. Drawer close bar + dimmed backdrop
+  const aside = document.querySelector("aside");
+  if (aside) {
+    const header = document.createElement("div");
+    header.className = "mobile-only mobile-drawer-header";
+    header.innerHTML = `<span style="width:52px"></span><div class="mobile-drawer-pill"></div><button type="button" class="mobile-drawer-close">✕ Close</button>`;
+    header.querySelector(".mobile-drawer-close").addEventListener("click", closeMobileDrawer);
+    aside.prepend(header);
+  }
+
+  const backdrop = document.createElement("div");
+  backdrop.id = "mobile-backdrop";
+  backdrop.className = "mobile-only mobile-backdrop";
+  backdrop.addEventListener("click", closeMobileDrawer);
+  document.body.appendChild(backdrop);
+
+  // 3. Floating bottom dock inside canvas
+  const dock = document.createElement("div");
+  dock.id = "mobile-dock";
+  dock.className = "mobile-only mobile-dock";
+  dock.innerHTML = `
+    <div id="mobile-sel-bar" class="mobile-sel-bar hidden"></div>
+    <div class="mobile-dock-row">
+      <button type="button" id="btn-mobile-tapmode" title="Switch tap action">Tap: Pick</button>
+      <button type="button" data-mobile-tab="inspector">Inspector</button>
+      <button type="button" data-mobile-tab="stats">Stats</button>
+      <button type="button" data-mobile-tab="builds">Builds</button>
+    </div>
+  `;
+  wrapper.appendChild(dock);
+
+  const tapBtn = dock.querySelector("#btn-mobile-tapmode");
+  tapBtn.addEventListener("click", () => {
+    mobileTapMode = mobileTapMode === "select" ? "inspect" : "select";
+    tapBtn.textContent = mobileTapMode === "inspect" ? "Tap: Info" : "Tap: Pick";
+    tapBtn.classList.toggle("tap-inspect", mobileTapMode === "inspect");
+    showToast(mobileTapMode === "inspect" ? "Tap any node to inspect details." : "Tap any node to select/remove.");
+  });
+
+  dock.querySelectorAll("button[data-mobile-tab]").forEach(btn => {
+    btn.addEventListener("click", () => openMobileDrawer(btn.dataset.mobileTab));
+  });
+
+  presetEl?.addEventListener("change", () => {
+    document.getElementById("mobile-sel-bar")?.classList.add("hidden");
+    topbar?.classList.remove("mobile-tools-open");
+    const tb = document.getElementById("btn-mobile-tools");
+    if (tb) tb.textContent = "Tools ▾";
+  });
+
+  document.getElementById("btn-reset")?.addEventListener("click", () => {
+    document.getElementById("mobile-sel-bar")?.classList.add("hidden");
+  });
+
+  window.addEventListener("resize", () => {
+    if (!isMobileLayout()) closeMobileDrawer();
+  });
+
+  // 4. Touch pan & 2-finger pinch-to-zoom on canvas
+  let touchState = null;
+
+  wrapper.addEventListener("touchstart", e => {
+    if (e.target.closest(".mobile-dock, .mobile-zoom-bar, #invalid-banner, #editor-hud, button, select, input, label")) {
+      touchState = null;
+      return;
+    }
+    if (e.touches.length === 1) {
+      const t = e.touches[0];
+      touchState = { kind: "pan", sx: t.clientX, sy: t.clientY, ox: view.x, oy: view.y, moved: false };
+    } else if (e.touches.length === 2) {
+      const [t1, t2] = [e.touches[0], e.touches[1]];
+      touchState = {
+        kind: "pinch",
+        dist: Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY) || 1,
+        mx: (t1.clientX + t2.clientX) / 2,
+        my: (t1.clientY + t2.clientY) / 2,
+      };
+      lastTouchDragAt = Date.now();
+    }
+  }, { passive: true });
+
+  wrapper.addEventListener("touchmove", e => {
+    if (!touchState) return;
+    if (touchState.kind === "pan" && e.touches.length === 1) {
+      const t = e.touches[0];
+      const dx = t.clientX - touchState.sx;
+      const dy = t.clientY - touchState.sy;
+      if (!touchState.moved && Math.hypot(dx, dy) < 8) return;
+      touchState.moved = true;
+      lastTouchDragAt = Date.now();
+      e.preventDefault();
+      view.x = touchState.ox + dx;
+      view.y = touchState.oy + dy;
+      applyTransform();
+    } else if (e.touches.length === 2) {
+      e.preventDefault();
+      const [t1, t2] = [e.touches[0], e.touches[1]];
+      const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY) || 1;
+      const mx = (t1.clientX + t2.clientX) / 2;
+      const my = (t1.clientY + t2.clientY) / 2;
+      if (touchState.kind !== "pinch") {
+        touchState = { kind: "pinch", dist, mx, my };
+        return;
+      }
+      view.x += mx - touchState.mx;
+      view.y += my - touchState.my;
+      zoomAt(mx, my, dist / touchState.dist);
+      touchState.dist = dist;
+      touchState.mx = mx;
+      touchState.my = my;
+      lastTouchDragAt = Date.now();
+    }
+  }, { passive: false });
+
+  wrapper.addEventListener("touchend", e => {
+    if (e.touches.length === 1 && touchState?.kind === "pinch") {
+      const t = e.touches[0];
+      touchState = { kind: "pan", sx: t.clientX, sy: t.clientY, ox: view.x, oy: view.y, moved: true };
+      lastTouchDragAt = Date.now();
+    } else if (e.touches.length === 0) {
+      touchState = null;
+    }
+  }, { passive: true });
+
+  wrapper.addEventListener("touchcancel", () => { touchState = null; }, { passive: true });
+})();
